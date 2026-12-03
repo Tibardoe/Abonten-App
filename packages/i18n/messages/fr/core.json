@@ -184,7 +184,8 @@
     "no_tickets": "Billets pas encore disponibles",
     "rsvp": "Réserver une place",
     "sold_out": "Complet",
-    "postponed": "Reporté"
+    "postponed": "Reporté",
+    "book_direct": "Réserver auprès de l'organisateur"
   },
   "eventDates": {
     "notice": "L'heure de début ou de fin doit être dans au moins {hours} heures",
@@ -1580,5 +1581,13 @@
     "hintSingle": "Le montant est de {min}.",
     "range": "{min} à {max}",
     "paidAtDoor": "Payé {amount}"
+  },
+  "bookDirectly": {
+    "link_missing": "Ajoutez le lien où les gens réservent.",
+    "link_invalid": "Saisissez une adresse web complète, comme votresite.com/billets ou wa.me/233…",
+    "link_too_long": "Ce lien est trop long. Utilisez-en un plus court (500 caractères au maximum).",
+    "price_missing": "Ajoutez le prix le plus bas (0 si c'est gratuit).",
+    "price_invalid": "Saisissez un prix de 0 ou plus.",
+    "with_tickets": "Un événement réservé auprès de l'organisateur ne peut pas aussi vendre des billets sur Abonten. Choisissez l'un des deux."
   }
 }

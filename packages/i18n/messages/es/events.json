@@ -618,5 +618,19 @@
   "rescheduleConfirmDateTitle": "¿Cambiar esta fecha de {title} al {when}?",
   "thisEventIsPostponed": "Este evento está aplazado. Habrá una nueva fecha: las entradas volverán a la venta entonces.",
   "showPostponed": "Aplazada",
-  "atPlaceName": "En {name}"
+  "atPlaceName": "En {name}",
+  "bookDirectly": {
+    "buttonSite": "Reservar en {host}",
+    "buttonWhatsApp": "Reservar por WhatsApp",
+    "note": "Se reserva directamente con el organizador. Abonten no vende entradas, no cobra pagos ni hace reembolsos para este evento.",
+    "chip": "Reserva directa",
+    "wizardHint": "La gente reserva en tu propio sitio web o por WhatsApp. Abonten muestra tu evento y la lleva a tu enlace. Abonten no vende entradas ni cobra pagos por él.",
+    "link": "Enlace de reserva",
+    "linkPlaceholder": "tusitio.com/entradas",
+    "priceFrom": "Precio desde ({currency})",
+    "priceHint": "El precio más bajo, que se muestra en Abonten. Pon 0 si es gratis.",
+    "reviewLine": "Se reserva con el organizador, desde {price}",
+    "opensBookingPage": "Abre la página de reservas del organizador",
+    "checkTheLink": "Revisa los datos de la reserva"
+  }
 }

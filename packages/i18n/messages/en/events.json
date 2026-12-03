@@ -618,5 +618,19 @@
   "rescheduleConfirmDateTitle": "Move this date of {title} to {when}?",
   "thisEventIsPostponed": "This event is postponed. A new date is to come: tickets go on sale again then.",
   "showPostponed": "Postponed",
-  "atPlaceName": "At {name}"
+  "atPlaceName": "At {name}",
+  "bookDirectly": {
+    "buttonSite": "Book on {host}",
+    "buttonWhatsApp": "Book on WhatsApp",
+    "note": "Booked directly with the organizer. Abonten doesn't sell tickets, take payment or give refunds for this event.",
+    "chip": "Book directly",
+    "wizardHint": "People book on your own website or WhatsApp. Abonten shows your event and sends them to your link. Abonten doesn't sell tickets or take payment for it.",
+    "link": "Booking link",
+    "linkPlaceholder": "yourwebsite.com/tickets",
+    "priceFrom": "Price from ({currency})",
+    "priceHint": "The lowest price people pay, shown on Abonten. Use 0 if it's free.",
+    "reviewLine": "Booked with the organizer, from {price}",
+    "opensBookingPage": "Opens the organizer's booking page",
+    "checkTheLink": "Check the booking details"
+  }
 }

@@ -108,6 +108,17 @@ function priceRange(tickets: { price: number; currency: string }[]): string {
   });
 }
 
+/** Booked with the organizer: their "from" price (book-directly.md). */
+function bookingPriceLabel(priceFrom: number, currency: string): string {
+  if (priceFrom === 0) return translatorFor("events")("free");
+  return translatorFor("events")("from", {
+    formatMoney: formatMoney(currency, priceFrom, {
+      trimZeroFraction: true,
+      locale: getCurrentLocale(),
+    }),
+  });
+}
+
 function InfoRow({
   icon,
   label,
@@ -270,7 +281,21 @@ export default function EventDetailScreen() {
     (m, t) => (m == null || t.price < m ? t.price : m),
     null,
   );
-  const approxPrice = estimate(lowest, event.currency ?? "");
+  // Booked directly with the organizer (docs/architecture/book-directly.md):
+  // nothing sold here, their "from" price and a button to their page.
+  const booking = event.booking_url
+    ? {
+        url: event.booking_url,
+        priceFrom: Number(event.booking_price_from ?? 0),
+      }
+    : null;
+  const priceLabel = booking
+    ? bookingPriceLabel(booking.priceFrom, event.currency ?? "")
+    : priceRange(event.ticket_type);
+  const approxPrice = estimate(
+    booking ? booking.priceFrom || null : lowest,
+    event.currency ?? "",
+  );
   // A postponed event has no date to show: its old one would mislead.
   const when = event.postponed_at
     ? { date: tc("postponedNewDateToCome"), time: "" }
@@ -381,10 +406,13 @@ export default function EventDetailScreen() {
     soldOut,
     ticketTypeCount: event.ticket_type.length,
     isFree,
+    bookDirectly: !!booking,
     attending: attendingIds.has(event.id) || rsvpFlow.done,
   });
   const onCta = () => {
-    if (cta.kind === "buy") router.push(`/(app)/buy/${event.id}`);
+    if (cta.kind === "book_direct" && booking)
+      void Linking.openURL(booking.url);
+    else if (cta.kind === "buy") router.push(`/(app)/buy/${event.id}`);
     else if (cta.kind === "rsvp") void rsvpFlow.submit();
     else if (cta.kind === "going") router.push("/(app)/tickets");
   };
@@ -442,7 +470,7 @@ export default function EventDetailScreen() {
               <View className="flex-row items-center gap-1 rounded-full bg-black/40 px-3 py-1">
                 <Icon name="pricetag" size={13} color="#fff" />
                 <AppText className="text-[12px] font-semibold text-white">
-                  {priceRange(event.ticket_type)}
+                  {priceLabel}
                   {approxPrice ? ` · ${approxPrice}` : ""}
                 </AppText>
               </View>
@@ -763,6 +791,16 @@ export default function EventDetailScreen() {
                   {t("soldOut")}
                 </AppText>
               </View>
+            ) : booking ? (
+              <View className="gap-2 rounded-xl border border-border bg-card p-4">
+                <AppText variant="caption">{t("tickets")}</AppText>
+                <AppText variant="cardTitle">
+                  {priceLabel}
+                  {approxPrice ? ` · ${approxPrice}` : ""}
+                </AppText>
+                {/* The button is the sticky bar at the foot of the page. */}
+                <AppText variant="meta">{t("bookDirectly.note")}</AppText>
+              </View>
             ) : event.ticket_type.length === 0 ? (
               <AppText variant="muted">{t("noTicketsHaveBeenSetUp")}</AppText>
             ) : isFree ? (
@@ -899,9 +937,7 @@ export default function EventDetailScreen() {
                       : t("ticketsUnavailable")}
                 </AppText>
                 <AppText variant="cardTitle" numberOfLines={1}>
-                  {event.ticket_type.length > 0
-                    ? priceRange(event.ticket_type)
-                    : "—"}
+                  {event.ticket_type.length > 0 || booking ? priceLabel : "—"}
                 </AppText>
               </>
             )}
@@ -921,7 +957,9 @@ export default function EventDetailScreen() {
                 ? t("opensTicketSelection")
                 : cta.kind === "rsvp"
                   ? t("reservesAFreeTicket")
-                  : undefined
+                  : cta.kind === "book_direct"
+                    ? t("bookDirectly.opensBookingPage")
+                    : undefined
             }
           />
         </View>

@@ -975,5 +975,12 @@
   "usernameTaken": "@{username} ist vergeben",
   "usernameSuggestions": "Probier einen davon:",
   "usernameCheckFailed": "Wir konnten diesen Benutzernamen gerade nicht prüfen. Du kannst ihn trotzdem speichern.",
-  "accountNoLongerOnAbonten": "Dieses Konto ist nicht mehr auf Abonten."
+  "accountNoLongerOnAbonten": "Dieses Konto ist nicht mehr auf Abonten.",
+  "bookDirectlyOption": "Direkt beim Veranstalter buchen",
+  "bookDirectlyHint": "Gebucht wird auf deiner eigenen Website oder über WhatsApp. Abonten zeigt dein Event und schickt die Leute zu deinem Link. Abonten verkauft dafür keine Tickets und nimmt keine Zahlungen an.",
+  "bookingLink": "Buchungslink",
+  "bookingLinkPlaceholder": "deinewebsite.de/tickets",
+  "bookingPriceFrom": "Preis ab",
+  "bookingPriceFromIn": "Preis ab ({currency})",
+  "bookingPriceFromHint": "Der niedrigste Preis, der auf Abonten angezeigt wird. Gib 0 ein, wenn es kostenlos ist."
 }

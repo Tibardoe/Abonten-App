@@ -657,7 +657,9 @@
     "thatSeatingPlanWasnTFound": "Dieser Saalplan wurde nicht gefunden.",
     "theSectionsAreNotInTheExpected": "Die Bereiche haben nicht die erwartete Form.",
     "thisEventWasnTFound": "Diese Veranstaltung wurde nicht gefunden.",
-    "ticketsAreBeingBoughtForThisEvent": "Gerade werden Tickets für diese Veranstaltung gekauft. Versuch es gleich noch einmal."
+    "ticketsAreBeingBoughtForThisEvent": "Gerade werden Tickets für diese Veranstaltung gekauft. Versuch es gleich noch einmal.",
+    "thisEventIsBookedDirectlyWithThe": "Dieses Event wird direkt beim Veranstalter gebucht und verkauft daher keine Tickets auf Abonten.",
+    "thisEventSellsTicketsOnAbontenRemove": "Dieses Event verkauft Tickets auf Abonten. Entferne seine Ticketarten, bevor direkt beim Veranstalter gebucht wird."
   },
   "defaultPaymentMethodUpdated": "Standard-Zahlungsmethode aktualisiert",
   "defaultPayoutAccountUpdated": "Standard-Auszahlungskonto aktualisiert",

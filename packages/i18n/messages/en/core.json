@@ -339,7 +339,8 @@
     "no_tickets": "Tickets not available yet",
     "rsvp": "Reserve spot",
     "buy": "Buy tickets",
-    "postponed": "Postponed"
+    "postponed": "Postponed",
+    "book_direct": "Book with the organizer"
   },
   "invite": {
     "share": "Join me on Abonten to find events and places near you: {url}",
@@ -1580,5 +1581,13 @@
     "hintSingle": "The amount is {min}.",
     "range": "{min} to {max}",
     "paidAtDoor": "Paid {amount}"
+  },
+  "bookDirectly": {
+    "link_missing": "Add the link where people book.",
+    "link_invalid": "Enter a full web address, like yourwebsite.com/tickets or wa.me/233…",
+    "link_too_long": "That link is too long. Use a shorter one (500 characters at most).",
+    "price_missing": "Add the lowest price (0 if it's free).",
+    "price_invalid": "Enter a price of 0 or more.",
+    "with_tickets": "An event booked with the organizer can't also sell tickets on Abonten. Choose one."
   }
 }

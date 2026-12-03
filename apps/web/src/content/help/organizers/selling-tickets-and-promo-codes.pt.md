@@ -2,7 +2,7 @@
 title: Vender bilhetes, códigos promocionais e comissão de promotores
 summary: Como funcionam as vendas e as reservas, criar códigos promocionais, oferecer uma comissão a promotores e ler as estatísticas das suas vendas.
 order: 2
-lastUpdated: 2026-11-23
+lastUpdated: 2026-12-03
 status: Draft
 owner: Abonten Hub
 ---
@@ -96,3 +96,17 @@ Use **Partilhar** na página do evento. Quando o programa Abonten Rewards estive
 ## Esgotado e listas de espera
 
 As vendas param automaticamente quando a quantidade de um tipo de bilhete é atingida, ou quando é atingida a lotação do evento. O Abonten não tem lista de espera. As quantidades e a lotação só podem ser aumentadas em **Editar** até ser confirmado o primeiro bilhete; depois disso ficam bloqueadas, tal como os próprios tipos de bilhete.
+
+## Deixar as pessoas reservarem diretamente consigo
+
+Se as pessoas já reservam consigo noutro lado (o seu site, outra bilheteira ou WhatsApp), pode publicar o evento na Abonten sem vender na Abonten. Ao criar o evento, ou mais tarde em **Editar** enquanto nenhum bilhete estiver confirmado, escolha **Reserva direta com o organizador** em vez de uma opção de bilhete gratuita ou paga, e adicione:
+
+- **Link de reserva**: a página onde as pessoas reservam, por exemplo `oseusite.com/bilhetes` ou um link do WhatsApp (`wa.me/233…`).
+- **Preço a partir de**: o preço mais baixo pago, na moeda do evento. Use 0 se for gratuito.
+
+A página do evento mostra então «Desde» esse preço e um botão **Reservar pelo WhatsApp** ou **Reservar em {o seu site}** que abre o seu link. As listas, a pesquisa e os filtros de preço usam esse mesmo preço, por isso um evento pago nunca aparece como gratuito.
+
+- A Abonten não vende bilhetes, não recebe pagamentos, não faz reembolsos nem controla entradas nestes eventos. A página do evento indica-o.
+- Um evento é de reserva direta ou vende bilhetes na Abonten, nunca as duas coisas: códigos promocionais, preços de grupo, lotação e política de reembolso não se aplicam.
+- Pode voltar a vender bilhetes na Abonten a partir de **Editar** quando quiser.
+- Pode continuar a destacar o evento, partilhá-lo e responder a mensagens sobre ele.

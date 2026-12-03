@@ -70,6 +70,9 @@ export const eventDraftPayloadSchema = z.object({
   singleTicket: z.number().nullable().optional(),
   singleTicketQuantity: z.number().nullable().optional(),
   multipleTickets: z.array(ticketSchema).optional(),
+  /** Booked directly with the organizer (docs/architecture/book-directly.md). */
+  bookingUrl: z.string().max(500).optional(),
+  bookingPriceFrom: z.number().min(0).max(1_000_000_000).nullable().optional(),
   groupDiscounts: z
     .array(
       z.object({

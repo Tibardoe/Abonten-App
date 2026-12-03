@@ -54,6 +54,8 @@ export type SubmitEventOnboardingInput = {
     /** Every date of an event on several days, the first included. */
     specificDates?: { startsAt: string; endsAt: string }[] | null;
     freeEvent: boolean;
+    /** Booked directly with the organiser (docs/architecture/book-directly.md). */
+    bookDirectly?: { url: string; priceFrom: number } | null;
     singleTicket?: { price: number; quantity: number | null } | null;
     multipleTickets?:
       | { type: string; price: number; quantity: number | null }[]
@@ -200,12 +202,15 @@ export async function submitEventOnboardingCore(
             })),
           }
         : { startsAt: input.event.startsAt, endsAt: input.event.endsAt }),
-      freeEvent: input.event.freeEvent,
-      ...(input.event.freeEvent
-        ? { singleTicket: null }
-        : input.event.multipleTickets && input.event.multipleTickets.length > 1
-          ? { multipleTickets: input.event.multipleTickets }
-          : { singleTicket: input.event.singleTicket ?? null }),
+      freeEvent: input.event.bookDirectly ? false : input.event.freeEvent,
+      ...(input.event.bookDirectly
+        ? { bookDirectly: input.event.bookDirectly, singleTicket: null }
+        : input.event.freeEvent
+          ? { singleTicket: null }
+          : input.event.multipleTickets &&
+              input.event.multipleTickets.length > 1
+            ? { multipleTickets: input.event.multipleTickets }
+            : { singleTicket: input.event.singleTicket ?? null }),
       flyerPublicId: input.event.flyer.publicId,
       flyerVersion: input.event.flyer.version,
       clientRequestId: row.client_request_id,

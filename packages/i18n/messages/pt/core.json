@@ -184,7 +184,8 @@
     "no_tickets": "Bilhetes ainda não disponíveis",
     "rsvp": "Reservar lugar",
     "sold_out": "Esgotado",
-    "postponed": "Adiado"
+    "postponed": "Adiado",
+    "book_direct": "Reservar com o organizador"
   },
   "eventDates": {
     "notice": "A hora de início ou de fim tem de ser pelo menos daqui a {hours} horas",
@@ -1580,5 +1581,13 @@
     "hintSingle": "O valor é {min}.",
     "range": "{min} a {max}",
     "paidAtDoor": "Pago {amount}"
+  },
+  "bookDirectly": {
+    "link_missing": "Adicione o link onde as pessoas reservam.",
+    "link_invalid": "Escreva um endereço web completo, como oseusite.com/bilhetes ou wa.me/233…",
+    "link_too_long": "Esse link é demasiado longo. Use um mais curto (500 caracteres no máximo).",
+    "price_missing": "Adicione o preço mais baixo (0 se for grátis).",
+    "price_invalid": "Escreva um preço de 0 ou mais.",
+    "with_tickets": "Um evento reservado com o organizador não pode também vender bilhetes no Abonten. Escolha um."
   }
 }

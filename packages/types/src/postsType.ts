@@ -60,6 +60,8 @@ export type PostsType = {
   draftId?: string;
   currency: string | null | undefined;
   freeEvents: string | null;
+  /** Booked directly with the organizer (docs/architecture/book-directly.md). */
+  bookDirectly?: { url: string; priceFrom: number } | null;
   singleTicket: number | null;
   singleTicketQuantity: number | null;
   multipleTickets: Ticket[];
@@ -100,6 +102,9 @@ export type EventDates = {
 };
 
 export type UserPostType = {
+  /** Booked directly with the organizer (docs/architecture/book-directly.md). */
+  booking_url?: string | null;
+  booking_price_from?: number | string | null;
   id: string;
   // `quantity` is remaining stock (create_ticket_checkout decrements it,
   // expire_stale_ticket_checkouts restocks it) and is null for an unlimited

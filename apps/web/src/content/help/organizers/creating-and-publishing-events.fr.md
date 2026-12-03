@@ -2,7 +2,7 @@
 title: Créer et publier un événement
 summary: Le cycle de vie d'un événement, du brouillon à la publication, le sens de chaque champ, les types de billets et les prix, les événements à plusieurs dates, et les modifications après publication.
 order: 1
-lastUpdated: 2026-11-20
+lastUpdated: 2026-12-03
 status: Draft
 owner: Abonten Hub
 ---
@@ -31,7 +31,7 @@ Votre progression est enregistrée au fur et à mesure comme **brouillon**. Les 
 | Dates et heures | Une seule date ou plusieurs **dates**. Pour les événements à plusieurs dates, les acheteurs choisissent la date au paiement. Un événement ne peut pas commencer dans le passé. |
 | Lieu et adresse | Choisissez l'adresse ou placez une épingle sur la carte ; l'événement apparaît dans les recherches par lieu et dans « près de chez vous » grâce à cela. |
 | Affiche | Une image, envoyée directement à notre hébergeur d'images avec une barre de progression. |
-| Types de billets | Gratuit (inscription seulement) ou payant. Pour chaque type payant : nom, prix (dans la monnaie de votre pays, en cedis au Ghana) et quantité disponible. Les quantités sont des limites strictes : les ventes s'arrêtent quand elles sont épuisées. |
+| Types de billets | Gratuit (inscription seulement) ou payant. Pour chaque type payant : nom, prix (dans la monnaie de votre pays, en cedis au Ghana) et quantité disponible. Les quantités sont des limites strictes : les ventes s'arrêtent quand elles sont épuisées. Ou **Réservation directe auprès de l'organisateur** : les gens réservent sur votre propre site ou sur WhatsApp et Abonten ne vend rien — voir [Vendre des billets](/help/organizers/selling-tickets-and-promo-codes). |
 | Visibilité | Publier maintenant ou garder en brouillon. |
 
 ## Plusieurs séances : une pièce, une série, une tournée

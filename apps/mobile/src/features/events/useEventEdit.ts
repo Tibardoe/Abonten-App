@@ -13,6 +13,10 @@ import type {
   UpdateEventTicketTypesResult,
   UpdateTicketTypeNotesResult,
 } from "@abonten/api-client";
+import {
+  bookDirectlyProblemMessage,
+  readBookDirectly,
+} from "@abonten/core/bookDirectly";
 import { eventCategoriesAndTypes } from "@abonten/core/eventCategoriesAndTypes";
 import {
   sameDateEntries,
@@ -187,6 +191,10 @@ export function useEventEdit(eventId: string) {
   // ticket types — a separate save, like the web ManageEventDetailsSection.
   // Read-only once the event has confirmed tickets (`locked`).
   const [ticketMode, setTicketMode] = useState<TicketMode>("single");
+  // Booked directly with the organizer (docs/architecture/book-directly.md).
+  const [bookingUrl, setBookingUrl] = useState("");
+  const [bookingPriceFrom, setBookingPriceFrom] = useState("");
+  const [savedBookDirectly, setSavedBookDirectly] = useState(false);
   const [ticketPrice, setTicketPrice] = useState("");
   const [ticketQuantity, setTicketQuantity] = useState("");
   const [tiers, setTiers] = useState<TicketTier[]>([]);
@@ -287,7 +295,16 @@ export function useEventEdit(eventId: string) {
     // Ticket types — mirrors the web inferInitialTicketState.
     const tt = event.ticket_type ?? [];
     setTicketCurrency(event.currency ?? tt[0]?.currency ?? "");
-    if (tt.length === 1 && tt[0].type === FREE_TICKET_TYPE) {
+    setSavedBookDirectly(!!event.booking_url);
+    if (event.booking_url) {
+      setTicketMode("book_direct");
+      setBookingUrl(event.booking_url);
+      setBookingPriceFrom(
+        event.booking_price_from == null
+          ? ""
+          : String(event.booking_price_from),
+      );
+    } else if (tt.length === 1 && tt[0].type === FREE_TICKET_TYPE) {
       setTicketMode("free");
     } else if (tt.length === 1 && tt[0].type === SINGLE_TICKET_TYPE) {
       setTicketMode("single");
@@ -605,14 +622,15 @@ export function useEventEdit(eventId: string) {
                 : Number(t.quantity) * admitsOf(t),
           }))
         : [];
-  const capacityProblem =
-    ticketMode === "free"
-      ? null
-      : ticketCapacityProblem(tc, capacityNumber, tiersForCapacity);
-  const capacityHint =
-    ticketMode === "free"
-      ? null
-      : ticketCapacityHint(tc, capacityNumber, tiersForCapacity);
+  const sellsHere =
+    (ticketMode === "single" || ticketMode === "multiple") &&
+    !savedBookDirectly;
+  const capacityProblem = sellsHere
+    ? ticketCapacityProblem(tc, capacityNumber, tiersForCapacity)
+    : null;
+  const capacityHint = sellsHere
+    ? ticketCapacityHint(tc, capacityNumber, tiersForCapacity)
+    : null;
 
   async function saveTicketTypes(): Promise<UpdateEventTicketTypesResult | null> {
     if (locked) return null;
@@ -626,6 +644,24 @@ export function useEventEdit(eventId: string) {
         eventId,
         currency: ticketCurrency,
         freeEvent: true,
+      });
+    }
+
+    if (ticketMode === "book_direct") {
+      const read = readBookDirectly({
+        url: bookingUrl,
+        priceFrom: bookingPriceFrom,
+      });
+      if (!read.ok) {
+        toast.error(t("bookDirectly.checkTheLink"), {
+          description: bookDirectlyProblemMessage(tc, read.problem),
+        });
+        return null;
+      }
+      return updateTickets.mutateAsync({
+        eventId,
+        currency: ticketCurrency,
+        bookDirectly: { url: read.url, priceFrom: read.priceFrom },
       });
     }
 
@@ -850,6 +886,11 @@ export function useEventEdit(eventId: string) {
     // ticket types
     ticketMode,
     setTicketMode,
+    bookingUrl,
+    setBookingUrl,
+    bookingPriceFrom,
+    setBookingPriceFrom,
+    savedBookDirectly,
     capacityProblem,
     capacityHint,
     /** The saved ticketing is the FREE tier (promo codes unavailable). */

@@ -184,7 +184,8 @@
     "no_tickets": "Tickets noch nicht verfügbar",
     "rsvp": "Platz reservieren",
     "sold_out": "Ausverkauft",
-    "postponed": "Verschoben"
+    "postponed": "Verschoben",
+    "book_direct": "Beim Veranstalter buchen"
   },
   "eventDates": {
     "notice": "Start- oder Endzeit muss mindestens {hours} Stunden in der Zukunft liegen",
@@ -1580,5 +1581,13 @@
     "hintSingle": "Der Betrag ist {min}.",
     "range": "{min} bis {max}",
     "paidAtDoor": "Bezahlt {amount}"
+  },
+  "bookDirectly": {
+    "link_missing": "Füge den Link hinzu, über den gebucht wird.",
+    "link_invalid": "Gib eine vollständige Webadresse ein, z. B. deinewebsite.com/tickets oder wa.me/233…",
+    "link_too_long": "Dieser Link ist zu lang. Verwende einen kürzeren (höchstens 500 Zeichen).",
+    "price_missing": "Gib den niedrigsten Preis an (0, wenn es kostenlos ist).",
+    "price_invalid": "Gib einen Preis von 0 oder mehr ein.",
+    "with_tickets": "Ein Event, das beim Veranstalter gebucht wird, kann nicht zusätzlich Tickets auf Abonten verkaufen. Wähle eines davon."
   }
 }

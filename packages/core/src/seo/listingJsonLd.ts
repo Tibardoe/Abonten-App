@@ -89,6 +89,9 @@ export type EventForJsonLd = {
   /** The event's currency (every tier carries it). */
   currency?: string | null;
   require_registration?: boolean | null;
+  /** Booked with the organiser: their link and "from" price (book-directly.md). */
+  booking_url?: string | null;
+  booking_price_from?: number | string | null;
   event_occurrence: { starts_at: string | null; ends_at: string | null }[];
   ticket_type: {
     type?: string | null;
@@ -143,7 +146,25 @@ export function eventJsonLd(
     ...(geo ? { geo } : {}),
   };
 
-  const offers = event.ticket_type.flatMap((t) => {
+  const bookingOffer =
+    event.booking_url &&
+    event.currency &&
+    event.booking_price_from !== null &&
+    event.booking_price_from !== undefined
+      ? [
+          {
+            "@type": "Offer",
+            price: toMajorString(
+              fromMajor(Number(event.booking_price_from), event.currency),
+            ),
+            priceCurrency: event.currency,
+            // Booked on the organiser's own page.
+            url: event.booking_url,
+            availability: "https://schema.org/InStock",
+          },
+        ]
+      : [];
+  const tierOffers = event.ticket_type.flatMap((t) => {
     const currency = t.currency || event.currency;
     if (!currency) return [];
     const gone = context.soldOut || (t.quantity !== null && t.quantity <= 0);
@@ -163,12 +184,15 @@ export function eventJsonLd(
       },
     ];
   });
-  // Free to attend: the FREE tier, or no tiers and no registration (walk in).
-  const free =
-    hasFreeRegistration(
-      event.ticket_type.map((t) => ({ type: t.type ?? null })),
-    ) ||
-    (event.ticket_type.length === 0 && !event.require_registration);
+  const offers = [...tierOffers, ...bookingOffer];
+  // Free to attend: the FREE tier, a free listing booked with the organiser,
+  // or no tiers, no booking link and no registration (walk in).
+  const free = event.booking_url
+    ? Number(event.booking_price_from ?? 0) === 0
+    : hasFreeRegistration(
+        event.ticket_type.map((t) => ({ type: t.type ?? null })),
+      ) ||
+      (event.ticket_type.length === 0 && !event.require_registration);
 
   const organizerName =
     event.user_info?.full_name?.trim() || event.user_info?.username;

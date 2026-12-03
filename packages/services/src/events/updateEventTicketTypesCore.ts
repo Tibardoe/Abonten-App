@@ -1,5 +1,10 @@
+import {
+  bookDirectlyProblemMessage,
+  readBookDirectly,
+} from "@abonten/core/bookDirectly";
 import { groupPricingProblemMessage } from "@abonten/core/groupPricing";
 import { logger } from "@abonten/core/logger";
+import { type CurrencyCode, fromMajor, toMajor } from "@abonten/core/money";
 import {
   type TicketAmountMode,
   openAmountTypeProblemMessage,
@@ -77,6 +82,17 @@ async function retireEventPromoCodes(
 export type UpdateEventTicketTypesCoreInput = {
   eventId: string;
   currency: string | null | undefined;
+  /**
+   * Booked directly with the organiser instead of selling here
+   * (docs/architecture/book-directly.md): the ticket types, promo codes and
+   * group prices go, and the listing points to this link. Like every ticket
+   * change, only before anyone holds a ticket. Saving ticket types later
+   * switches a listing back to selling on Abonten.
+   */
+  bookDirectly?: {
+    url: string | null;
+    priceFrom: number | string | null;
+  } | null;
   freeEvent: boolean;
   singleTicket: { price: number; quantity: number | null } | null;
   multipleTickets: {
@@ -112,10 +128,15 @@ export async function updateEventTicketTypesCore(
   userId: string,
   input: UpdateEventTicketTypesCoreInput,
 ): Promise<UpdateEventTicketTypesCoreResult> {
-  const { eventId, freeEvent, singleTicket } = input;
+  const { eventId, singleTicket } = input;
+  const bookDirectly = input.bookDirectly ?? null;
+  // Booking with the organiser sells nothing here: none of the tiers apply.
+  const freeEvent = bookDirectly ? false : input.freeEvent;
   // A type whose amount the buyer chooses is priced at its minimum and
   // admits one person, whatever the client sent.
-  const multipleTickets = (input.multipleTickets ?? []).map((tier) =>
+  const multipleTickets = (
+    bookDirectly ? [] : (input.multipleTickets ?? [])
+  ).map((tier) =>
     tier.amountMode === "open"
       ? { ...tier, price: tier.minAmount ?? 0, admits: 1 }
       : tier,
@@ -162,9 +183,23 @@ export async function updateEventTicketTypesCore(
       ? null
       : tier.quantity * Math.max(1, tier.admits ?? 1);
 
+  if (bookDirectly && singleTicket) {
+    return {
+      status: 400,
+      message: bookDirectlyProblemMessage(coreT(), "with_tickets"),
+    };
+  }
+  const booking = bookDirectly ? readBookDirectly(bookDirectly) : null;
+  if (booking && !booking.ok) {
+    return {
+      status: 400,
+      message: bookDirectlyProblemMessage(coreT(), booking.problem),
+    };
+  }
+
   const { data: event, error: eventError } = await supabase
     .from("event")
-    .select("id, capacity, currency")
+    .select("id, capacity, currency, booking_url")
     .eq("id", eventId)
     .eq("organizer_id", userId)
     .maybeSingle();
@@ -248,46 +283,48 @@ export async function updateEventTicketTypesCore(
     if (capacityProblem) return { status: 400, message: capacityProblem };
   }
 
-  const ticketTypesPayload = freeEvent
-    ? [
-        {
-          type: "FREE",
-          price: 0,
-          currency,
-          quantity: event.capacity ?? null,
-          admits: 1,
-          available_from: null,
-          available_until: null,
-        },
-      ]
-    : [
-        ...(singleTicket
-          ? [
-              {
-                type: SINGLE_TICKET_TYPE,
-                price: singleTicket.price,
-                currency,
-                quantity: singleTicket.quantity,
-                admits: 1,
-                available_from: null,
-                available_until: null,
-              },
-            ]
-          : []),
-        ...multipleTickets.map((ticket) => ({
-          type: ticket.type,
-          price: ticket.price,
-          quantity: places(ticket),
-          admits: Math.max(1, ticket.admits ?? 1),
-          available_from: toIso(ticket.availableFrom),
-          available_until: toIso(ticket.availableUntil),
-          currency,
-          description: normalizeTicketTypeNote(ticket.description),
-          ...openAmountColumns(ticket),
-        })),
-      ];
+  const ticketTypesPayload = booking
+    ? []
+    : freeEvent
+      ? [
+          {
+            type: "FREE",
+            price: 0,
+            currency,
+            quantity: event.capacity ?? null,
+            admits: 1,
+            available_from: null,
+            available_until: null,
+          },
+        ]
+      : [
+          ...(singleTicket
+            ? [
+                {
+                  type: SINGLE_TICKET_TYPE,
+                  price: singleTicket.price,
+                  currency,
+                  quantity: singleTicket.quantity,
+                  admits: 1,
+                  available_from: null,
+                  available_until: null,
+                },
+              ]
+            : []),
+          ...multipleTickets.map((ticket) => ({
+            type: ticket.type,
+            price: ticket.price,
+            quantity: places(ticket),
+            admits: Math.max(1, ticket.admits ?? 1),
+            available_from: toIso(ticket.availableFrom),
+            available_until: toIso(ticket.availableUntil),
+            currency,
+            description: normalizeTicketTypeNote(ticket.description),
+            ...openAmountColumns(ticket),
+          })),
+        ];
 
-  if (ticketTypesPayload.length === 0) {
+  if (!booking && ticketTypesPayload.length === 0) {
     return { status: 400, message: tr("atLeastOneTicketTypeIs") };
   }
 
@@ -356,9 +393,59 @@ export async function updateEventTicketTypesCore(
   // exists). Never-used codes are deleted; used ones are deactivated so the
   // redemption history they anchor stays intact — the same rule
   // deletePromoCodeCore applies.
-  if (freeEvent) {
+  if (freeEvent || booking) {
     const retire = await retireEventPromoCodes(supabase, eventId);
     if (retire) return retire;
+  }
+
+  // Booked with the organiser: no group prices, no capacity, and the link
+  // and "from" price written last (the database refuses them while ticket
+  // types remain, and refuses ticket types while they are set).
+  if (booking?.ok) {
+    const { error: groupError } = await getSupabaseServiceClient()
+      .from("event_group_discount")
+      .delete()
+      .eq("event_id", eventId);
+    if (groupError) {
+      logger.error(`Failed removing group prices: ${groupError.message}`);
+      return { status: 500, message: tr("somethingWentWrong") };
+    }
+    const { error: bookingError } = await supabase
+      .from("event")
+      .update({
+        booking_url: booking.url,
+        booking_price_from: toMajor(
+          fromMajor(booking.priceFrom, currency as CurrencyCode),
+        ),
+        capacity: null,
+        require_registration: false,
+      })
+      .eq("id", eventId)
+      .eq("organizer_id", userId);
+    if (bookingError) {
+      if (bookingError.code === CHECK_VIOLATION) {
+        return {
+          status: 400,
+          message: userFacingError("Book directly", bookingError),
+        };
+      }
+      logger.error(`Failed setting booking: ${bookingError.message}`);
+      return { status: 500, message: tr("somethingWentWrong") };
+    }
+    return { status: 200, message: tr("ticketTypesUpdatedSuccessfully") };
+  }
+
+  // Back to selling on Abonten: the booking link goes first.
+  if (event.booking_url) {
+    const { error: clearError } = await supabase
+      .from("event")
+      .update({ booking_url: null, booking_price_from: null })
+      .eq("id", eventId)
+      .eq("organizer_id", userId);
+    if (clearError) {
+      logger.error(`Failed clearing booking: ${clearError.message}`);
+      return { status: 500, message: tr("somethingWentWrong") };
+    }
   }
 
   // A type saved again by the name of a pass stays a pass; a type whose

@@ -113,6 +113,7 @@ export async function POST(req: Request) {
         ? (body.specificDates as { start: string; end: string }[])
         : null,
       freeEvent: body.freeEvent === true,
+      bookDirectly: readBookDirectlyBody(body.bookDirectly),
       singleTicket:
         body.singleTicket && typeof body.singleTicket === "object"
           ? (body.singleTicket as { price: number; quantity: number | null })
@@ -163,4 +164,20 @@ export async function POST(req: Request) {
       message: tr("somethingWentWrong"),
     });
   }
+}
+
+// Booked directly with the organizer (docs/architecture/book-directly.md):
+// { url, priceFrom } passed through; the service checks it.
+function readBookDirectlyBody(
+  value: unknown,
+): { url: string | null; priceFrom: number | string | null } | null {
+  if (!value || typeof value !== "object") return null;
+  const v = value as { url?: unknown; priceFrom?: unknown };
+  return {
+    url: typeof v.url === "string" ? v.url : null,
+    priceFrom:
+      typeof v.priceFrom === "number" || typeof v.priceFrom === "string"
+        ? v.priceFrom
+        : null,
+  };
 }

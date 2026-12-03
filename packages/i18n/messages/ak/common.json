@@ -975,5 +975,12 @@
   "usernameTaken": "@{username} is taken",
   "usernameSuggestions": "Try one of these:",
   "usernameCheckFailed": "We couldn't check this username just now. You can still save it.",
-  "accountNoLongerOnAbonten": "This account is no longer on Abonten."
+  "accountNoLongerOnAbonten": "This account is no longer on Abonten.",
+  "bookDirectlyOption": "Book directly with the organizer",
+  "bookDirectlyHint": "People book on your own website or WhatsApp. Abonten shows your event and sends them to your link. Abonten doesn't sell tickets or take payment for it.",
+  "bookingLink": "Booking link",
+  "bookingLinkPlaceholder": "yourwebsite.com/tickets",
+  "bookingPriceFrom": "Price from",
+  "bookingPriceFromIn": "Price from ({currency})",
+  "bookingPriceFromHint": "The lowest price people pay, shown on Abonten. Use 0 if it's free."
 }

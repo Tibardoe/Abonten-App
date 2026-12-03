@@ -2,7 +2,7 @@
 title: Tickets verkaufen, Promo-Codes und Promoter-Provision
 summary: Wie Verkäufe und Reservierungen ablaufen, Promo-Codes anlegen, eine Promoter-Provision anbieten und deine Verkaufsstatistiken lesen.
 order: 2
-lastUpdated: 2026-11-23
+lastUpdated: 2026-12-03
 status: Draft
 owner: Abonten Hub
 ---
@@ -96,3 +96,17 @@ Nutze **Teilen** auf der Event-Seite. Läuft das Programm Abonten Rewards, entha
 ## Ausverkauft und Wartelisten
 
 Der Verkauf endet automatisch, wenn die Menge einer Ticketart oder die Kapazität des Events erreicht ist. Abonten hat keine Warteliste. Mengen und Kapazität lassen sich über **Bearbeiten** nur erhöhen, bis das erste Ticket bestätigt ist; danach sind sie gesperrt, genau wie die Ticketarten selbst.
+
+## Direkt bei dir buchen lassen
+
+Wenn die Leute schon woanders bei dir buchen (deine Website, ein anderer Ticketanbieter oder WhatsApp), kannst du das Event auf Abonten zeigen, ohne auf Abonten zu verkaufen. Wähle beim Erstellen des Events, oder später unter **Bearbeiten**, solange noch kein Ticket bestätigt ist, **Direkt beim Veranstalter buchen** statt einer kostenlosen oder kostenpflichtigen Ticketoption, und gib an:
+
+- **Buchungslink**: die Seite, auf der gebucht wird, zum Beispiel `deinewebsite.de/tickets` oder ein WhatsApp-Link (`wa.me/233…`).
+- **Preis ab**: der niedrigste Preis, in der Währung des Events. Gib 0 ein, wenn es kostenlos ist.
+
+Die Eventseite zeigt dann „Ab“ diesem Preis und einen Button **Über WhatsApp buchen** oder **Auf {deiner Website} buchen**, der deinen Link öffnet. Listen, Suche und Preisfilter verwenden denselben Preis, ein kostenpflichtiges Event wird also nie als kostenlos angezeigt.
+
+- Abonten verkauft für diese Events keine Tickets, nimmt keine Zahlung an, erstattet nichts und macht keinen Einlass. Die Eventseite sagt das.
+- Ein Event wird entweder direkt gebucht oder verkauft Tickets auf Abonten, nie beides: Promo-Codes, Gruppenpreise, Kapazität und Erstattungsregel gelten nicht.
+- Unter **Bearbeiten** kannst du jederzeit wieder auf den Ticketverkauf auf Abonten umstellen.
+- Du kannst das Event weiterhin hervorheben, teilen und Nachrichten dazu beantworten.

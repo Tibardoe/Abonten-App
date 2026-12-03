@@ -108,7 +108,14 @@ export type ShareOffer =
   | { kind: "free" }
   | { kind: "none" };
 
-export function eventShareOffer(tiers: readonly ShareTier[]): ShareOffer {
+export function eventShareOffer(
+  tiers: readonly ShareTier[],
+  /** Booked with the organiser: its "from" price (book-directly.md). */
+  booking?: {
+    priceFrom: number | string | null;
+    currency: string | null;
+  } | null,
+): ShareOffer {
   const paid = tiers
     .filter((t) => t.type !== FREE_TICKET_TYPE && t.currency)
     .map((t) => ({
@@ -126,6 +133,18 @@ export function eventShareOffer(tiers: readonly ShareTier[]): ShareOffer {
     };
   }
   if (tiers.some((t) => t.type === FREE_TICKET_TYPE)) return { kind: "free" };
+  if (booking && booking.priceFrom !== null && booking.currency) {
+    const amount = Number(booking.priceFrom);
+    if (Number.isFinite(amount) && amount > 0) {
+      return {
+        kind: "tickets",
+        fromAmount: amount,
+        currency: booking.currency,
+        single: false,
+      };
+    }
+    if (amount === 0) return { kind: "free" };
+  }
   return { kind: "none" };
 }
 
@@ -139,7 +158,10 @@ export function eventShareOffer(tiers: readonly ShareTier[]): ShareOffer {
 export function eventShareAction(
   offer: ShareOffer,
   requireRegistration: boolean | null | undefined,
+  /** Booked with the organiser: nothing to buy or reserve on Abonten. */
+  bookDirectly = false,
 ): ShareOffer["kind"] {
+  if (bookDirectly) return "none";
   if (offer.kind === "free" && requireRegistration === false) return "none";
   return offer.kind;
 }

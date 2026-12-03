@@ -87,6 +87,10 @@ export const getUserPosts = withActionLocale(async function getUserPosts(
       );
       min_price = minTicket.price;
       currency = minTicket.currency;
+    } else if (event.booking_url) {
+      // Booked with the organizer: their "from" price (book-directly.md).
+      min_price = Number(event.booking_price_from ?? 0);
+      currency = event.currency ?? "";
     }
 
     return {

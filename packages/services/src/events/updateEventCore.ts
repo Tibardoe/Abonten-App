@@ -168,7 +168,7 @@ export async function updateEventCore(
   const { data: existingEvent, error: fetchError } = await supabase
     .from("event")
     .select(
-      "flyer_public_id, flyer_version, starts_at, ends_at, address, capacity, event_code, country_code, refund_policy, refund_cutoff_hours, event_occurrence(starts_at, ends_at), ticket_type(id, type, quantity)",
+      "flyer_public_id, flyer_version, starts_at, ends_at, address, capacity, event_code, country_code, refund_policy, refund_cutoff_hours, booking_url, event_occurrence(starts_at, ends_at), ticket_type(id, type, quantity)",
     )
     .eq("id", eventId)
     .eq("organizer_id", userId)
@@ -301,7 +301,8 @@ export async function updateEventCore(
       description,
       address: addressPayload,
       location: `POINT(${longitude} ${latitude})`,
-      capacity,
+      // Booked with the organiser: Abonten counts nobody in (book-directly.md).
+      capacity: existingEvent.booking_url ? null : capacity,
       website_url,
       event_category: category,
       // event.event_type is a plain text column, but create_event's RPC

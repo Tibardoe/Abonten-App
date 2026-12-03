@@ -106,6 +106,7 @@ export async function PUT(
       freeEvent: body.freeEvent === true,
       singleTicket,
       multipleTickets,
+      bookDirectly: readBookDirectlyBody(body.bookDirectly),
     };
 
     const result = await updateEventTicketTypesCore(
@@ -124,4 +125,20 @@ export async function PUT(
       message: tr("somethingWentWrong"),
     });
   }
+}
+
+// Booked directly with the organizer (docs/architecture/book-directly.md):
+// { url, priceFrom } passed through; the service checks it.
+function readBookDirectlyBody(
+  value: unknown,
+): { url: string | null; priceFrom: number | string | null } | null {
+  if (!value || typeof value !== "object") return null;
+  const v = value as { url?: unknown; priceFrom?: unknown };
+  return {
+    url: typeof v.url === "string" ? v.url : null,
+    priceFrom:
+      typeof v.priceFrom === "number" || typeof v.priceFrom === "string"
+        ? v.priceFrom
+        : null,
+  };
 }

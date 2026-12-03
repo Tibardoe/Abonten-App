@@ -14,6 +14,9 @@ export type FavoriteEvents = {
     description: string;
     caegory_id: number;
     price?: number;
+    /** Booked directly with the organizer (book-directly.md). */
+    booking_url?: string | null;
+    booking_price_from?: number | string | null;
     currency?: string;
     attendanceCount?: number | null;
     location: string;

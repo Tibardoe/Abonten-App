@@ -2,7 +2,7 @@
 title: Selling tickets, promo codes and promoter commission
 summary: How sales and holds work, creating promo codes, offering a promoter commission, and reading your sales insights.
 order: 2
-lastUpdated: 2026-11-23
+lastUpdated: 2026-12-03
 status: Draft
 owner: Abonten Hub
 ---
@@ -96,3 +96,17 @@ Use **Share** on the event page. When the Abonten Rewards programme is live, sha
 ## Sold out and waiting lists
 
 Sales stop automatically when a ticket type's quantity is reached, or when the event's capacity is. Abonten does not have a waiting list. Quantities and capacity can be raised from **Edit** only until the first ticket is confirmed; after that they are locked, like the ticket types themselves.
+
+## Booking directly with you instead
+
+If people already book with you elsewhere (your website, another ticketing site, or WhatsApp), you can list the event on Abonten without selling on Abonten. When you create the event, or later under **Edit** until the first ticket is confirmed, choose **Book directly with the organizer** instead of a free or paid ticket option, then add:
+
+- **Booking link**: the page where people book, for example `yourwebsite.com/tickets` or a WhatsApp link (`wa.me/233…`).
+- **Price from**: the lowest price people pay, in the event's currency. Use 0 if it's free.
+
+Your event page then shows "From" that price and a **Book on WhatsApp** or **Book on {your site}** button that opens your link. Lists, search and the price filters use the same price, so a paid event is never shown as free.
+
+- Abonten doesn't sell tickets, take payment, give refunds or check people in for these events. The event page says so.
+- An event is either booked directly or sells tickets on Abonten, never both: promo codes, group prices, capacity and the refund policy don't apply.
+- You can switch back to selling tickets on Abonten from **Edit** at any time.
+- You can still feature the event, share it and answer messages about it.

@@ -1305,7 +1305,14 @@
     "usernameTaken": "4dc86dbd",
     "usernameSuggestions": "94c0499e",
     "usernameCheckFailed": "081b8efb",
-    "accountNoLongerOnAbonten": "da0d3155"
+    "accountNoLongerOnAbonten": "da0d3155",
+    "bookDirectlyOption": "869e7948",
+    "bookDirectlyHint": "ae380957",
+    "bookingLink": "0c130c93",
+    "bookingLinkPlaceholder": "2df4f211",
+    "bookingPriceFrom": "7158db94",
+    "bookingPriceFromIn": "d094ddfa",
+    "bookingPriceFromHint": "41d2dbdf"
   },
   "core": {
     "content.spotlightTagline": "18cf31e2",
@@ -1536,6 +1543,7 @@
     "eventCta.rsvp": "f3825067",
     "eventCta.buy": "029ab126",
     "eventCta.postponed": "b444b460",
+    "eventCta.book_direct": "320cfcf2",
     "invite.share": "1c6ec49d",
     "invite.shareWithOffer": "0cd3abc5",
     "invite.shareWithOfferMin": "ab72d01d",
@@ -2383,7 +2391,13 @@
     "openAmount.hint": "d614b302",
     "openAmount.hintSingle": "cf2f83ac",
     "openAmount.range": "54bad51a",
-    "openAmount.paidAtDoor": "cbda9bf5"
+    "openAmount.paidAtDoor": "cbda9bf5",
+    "bookDirectly.link_missing": "ce44a451",
+    "bookDirectly.link_invalid": "45164e9d",
+    "bookDirectly.link_too_long": "cbf81d78",
+    "bookDirectly.price_missing": "bc844dfd",
+    "bookDirectly.price_invalid": "b630b471",
+    "bookDirectly.with_tickets": "224ca8a4"
   },
   "discovery": {
     "aboutNewPostsFrom": "c0cd83e2",
@@ -3156,7 +3170,19 @@
     "rescheduleConfirmDateTitle": "2550ce8e",
     "thisEventIsPostponed": "8e9c7b3c",
     "showPostponed": "b444b460",
-    "atPlaceName": "06bb94e0"
+    "atPlaceName": "06bb94e0",
+    "bookDirectly.buttonSite": "f6cf39a0",
+    "bookDirectly.buttonWhatsApp": "a0495dc5",
+    "bookDirectly.note": "b0f035b6",
+    "bookDirectly.chip": "da16c78c",
+    "bookDirectly.wizardHint": "ae380957",
+    "bookDirectly.link": "0c130c93",
+    "bookDirectly.linkPlaceholder": "2df4f211",
+    "bookDirectly.priceFrom": "d094ddfa",
+    "bookDirectly.priceHint": "41d2dbdf",
+    "bookDirectly.reviewLine": "483178d7",
+    "bookDirectly.opensBookingPage": "c756dfd2",
+    "bookDirectly.checkTheLink": "c811b96a"
   },
   "explore": {
     "abontenHasnTLaunchedHereYet": "b1e552b7",
@@ -3897,7 +3923,11 @@
     "noCodeOrDidItRunOut": "83255091",
     "sendMeANewCode": "cd19b596",
     "weSentYouANewCode": "a1617a70",
-    "couldNotSendANewCode": "35687a48"
+    "couldNotSendANewCode": "35687a48",
+    "bookDirectlyToggle": "0a9b677b",
+    "bookingLink": "0c130c93",
+    "bookingLinkPlaceholder": "4bc90c28",
+    "bookingPriceFromGh": "74a114e8"
   },
   "finances": {
     "account": "85dfa32c",
@@ -6935,6 +6965,7 @@
     "db.thisEventHasAlreadyStartedSoIt": "c16fc296",
     "db.thisEventHasNoFreeRegistrationAvailable": "e0fcadba",
     "db.thisEventIsAlreadyPostponed": "a105a954",
+    "db.thisEventIsBookedDirectlyWithThe": "c4856795",
     "db.thisEventIsNoLongerAcceptingRsvps": "2b39265b",
     "db.thisEventIsNotCurrentlyOnSale": "62a13ec3",
     "db.thisEventIsNotOn": "b707ce65",
@@ -6943,6 +6974,7 @@
     "db.thisEventIsOver": "4e828d38",
     "db.thisEventIsPostponedTicketsGoOn": "144c9cc0",
     "db.thisEventIsSoldOut": "ff986453",
+    "db.thisEventSellsTicketsOnAbontenRemove": "867ec3a8",
     "db.thisEventStillHasActivePromoCodes": "587aaa37",
     "db.thisEventWasCancelled": "7deba8ab",
     "db.thisEventWasnTFound": "a728595d",

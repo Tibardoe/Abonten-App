@@ -181,22 +181,25 @@ export default function EditEventScreen() {
         </Field>
       ) : null}
 
-      <Field
-        label={t("capacity2")}
-        error={w.textErrors.capacity}
-        hint={
-          w.locked
-            ? t("lockedThisEventHasConfirmedTickets")
-            : t("optionalTotalAttendeesAllowed")
-        }
-      >
-        <Input
-          value={w.capacity}
-          onChangeText={w.setCapacity}
-          keyboardType="number-pad"
-          editable={!w.locked}
-        />
-      </Field>
+      {/* Booked with the organizer: Abonten counts nobody in. */}
+      {w.savedBookDirectly ? null : (
+        <Field
+          label={t("capacity2")}
+          error={w.textErrors.capacity}
+          hint={
+            w.locked
+              ? t("lockedThisEventHasConfirmedTickets")
+              : t("optionalTotalAttendeesAllowed")
+          }
+        >
+          <Input
+            value={w.capacity}
+            onChangeText={w.setCapacity}
+            keyboardType="number-pad"
+            editable={!w.locked}
+          />
+        </Field>
+      )}
 
       <Field
         label={t("website")}
@@ -213,20 +216,26 @@ export default function EditEventScreen() {
         />
       </Field>
 
-      <View className="flex-row items-center justify-between rounded-xl border border-border bg-card p-3">
-        <View className="flex-1 pr-3">
-          <AppText variant="bodyStrong">{t("requireRegistration")}</AppText>
-          <AppText variant="meta">{t("attendeesMustRegisterEvenForA")}</AppText>
+      {w.savedBookDirectly ? null : (
+        <View className="flex-row items-center justify-between rounded-xl border border-border bg-card p-3">
+          <View className="flex-1 pr-3">
+            <AppText variant="bodyStrong">{t("requireRegistration")}</AppText>
+            <AppText variant="meta">
+              {t("attendeesMustRegisterEvenForA")}
+            </AppText>
+          </View>
+          <Switch
+            value={w.requireRegistration}
+            onValueChange={w.setRequireRegistration}
+          />
         </View>
-        <Switch
-          value={w.requireRegistration}
-          onValueChange={w.setRequireRegistration}
-        />
-      </View>
+      )}
 
       {/* When online sales close: editable at any time, it only changes
           sales still to come. */}
-      <SalesClosePicker value={w.salesClose} onChange={w.setSalesClose} />
+      {w.savedBookDirectly ? null : (
+        <SalesClosePicker value={w.salesClose} onChange={w.setSalesClose} />
+      )}
 
       {/* Refunds: still editable after the first sale, but then only
           towards more generous (the server refuses the rest). */}
@@ -492,27 +501,63 @@ export default function EditEventScreen() {
           </AppText>
         ) : (
           <>
-            <View className="flex-row gap-2">
-              {(["free", "single", "multiple"] as const).map((m) => (
-                <Chip
-                  key={m}
-                  label={
-                    m === "free"
-                      ? t("free")
-                      : m === "single"
-                        ? t("onePrice")
-                        : t("multipleTypes")
-                  }
-                  selected={w.ticketMode === m}
-                  onPress={() => w.setTicketMode(m)}
-                />
-              ))}
+            <View className="flex-row flex-wrap gap-2">
+              {(["free", "single", "multiple", "book_direct"] as const).map(
+                (m) => (
+                  <Chip
+                    key={m}
+                    label={
+                      m === "free"
+                        ? t("free")
+                        : m === "single"
+                          ? t("onePrice")
+                          : m === "multiple"
+                            ? t("multipleTypes")
+                            : tEvents("bookDirectly.chip")
+                    }
+                    selected={w.ticketMode === m}
+                    onPress={() => w.setTicketMode(m)}
+                  />
+                ),
+              )}
             </View>
 
             {w.ticketMode === "free" ? (
               <AppText variant="muted">
                 {t("attendeesReserveAFreeTicketCapacity")}
               </AppText>
+            ) : null}
+
+            {/* Booked directly with the organizer (book-directly.md). */}
+            {w.ticketMode === "book_direct" ? (
+              <View className="gap-3">
+                <AppText variant="muted">
+                  {tEvents("bookDirectly.wizardHint")}
+                </AppText>
+                <Field label={tEvents("bookDirectly.link")}>
+                  <Input
+                    value={w.bookingUrl}
+                    onChangeText={w.setBookingUrl}
+                    keyboardType="url"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    placeholder={tEvents("bookDirectly.linkPlaceholder")}
+                  />
+                </Field>
+                <Field
+                  label={tEvents("bookDirectly.priceFrom", {
+                    currency: w.ticketCurrency ?? "",
+                  })}
+                  hint={tEvents("bookDirectly.priceHint")}
+                >
+                  <Input
+                    value={w.bookingPriceFrom}
+                    onChangeText={w.setBookingPriceFrom}
+                    keyboardType="decimal-pad"
+                    placeholder="0"
+                  />
+                </Field>
+              </View>
             ) : null}
 
             {w.ticketMode === "single" ? (

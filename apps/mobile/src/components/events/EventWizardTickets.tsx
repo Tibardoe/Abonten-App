@@ -43,8 +43,8 @@ export function EventWizardTickets({ w }: { w: EventWizard }) {
 
   return (
     <View className="gap-4">
-      <View className="flex-row gap-2">
-        {(["free", "single", "multiple"] as const).map((m) => (
+      <View className="flex-row flex-wrap gap-2">
+        {(["free", "single", "multiple", "book_direct"] as const).map((m) => (
           <Chip
             key={m}
             label={
@@ -52,7 +52,9 @@ export function EventWizardTickets({ w }: { w: EventWizard }) {
                 ? t("free")
                 : m === "single"
                   ? t("onePrice")
-                  : t("multipleTypes")
+                  : m === "multiple"
+                    ? t("multipleTypes")
+                    : t("bookDirectly.chip")
             }
             selected={w.ticketMode === m}
             onPress={() => w.setTicketMode(m)}
@@ -64,6 +66,35 @@ export function EventWizardTickets({ w }: { w: EventWizard }) {
         <AppText variant="muted">
           {t("attendeesReserveAFreeTicketCapacity")}
         </AppText>
+      ) : null}
+
+      {/* Booked directly with the organizer (book-directly.md): their link
+          and the lowest price; nothing is sold here. */}
+      {w.ticketMode === "book_direct" ? (
+        <View className="gap-3">
+          <AppText variant="muted">{t("bookDirectly.wizardHint")}</AppText>
+          <Field label={t("bookDirectly.link")}>
+            <Input
+              value={w.bookingUrl}
+              onChangeText={w.setBookingUrl}
+              keyboardType="url"
+              autoCapitalize="none"
+              autoCorrect={false}
+              placeholder={t("bookDirectly.linkPlaceholder")}
+            />
+          </Field>
+          <Field
+            label={t("bookDirectly.priceFrom", { currency: w.currency ?? "" })}
+            hint={t("bookDirectly.priceHint")}
+          >
+            <Input
+              value={w.bookingPriceFrom}
+              onChangeText={w.setBookingPriceFrom}
+              keyboardType="decimal-pad"
+              placeholder="0"
+            />
+          </Field>
+        </View>
       ) : null}
 
       {w.ticketMode === "single" ? (
@@ -194,10 +225,12 @@ export function EventWizardTickets({ w }: { w: EventWizard }) {
 
       {/* When online sales close: free registrations and paid tickets
           alike. */}
-      <SalesClosePicker value={w.salesClose} onChange={w.setSalesClose} />
+      {w.ticketMode !== "book_direct" ? (
+        <SalesClosePicker value={w.salesClose} onChange={w.setSalesClose} />
+      ) : null}
 
       {/* Refunds -- only paid tickets have a price to give back. */}
-      {w.ticketMode !== "free" ? (
+      {w.ticketMode === "single" || w.ticketMode === "multiple" ? (
         <RefundPolicyPicker
           value={w.refundPolicy}
           onChange={w.setRefundPolicy}
@@ -205,7 +238,8 @@ export function EventWizardTickets({ w }: { w: EventWizard }) {
       ) : null}
 
       {/* Automatic group prices: paid events, for organizers it is on for. */}
-      {w.ticketMode !== "free" && (groupPricing || w.groupPrices.length > 0) ? (
+      {(w.ticketMode === "single" || w.ticketMode === "multiple") &&
+      (groupPricing || w.groupPrices.length > 0) ? (
         <GroupPricesEditor
           value={w.groupPrices}
           onChange={w.setGroupPrices}

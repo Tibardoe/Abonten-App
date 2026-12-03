@@ -25,6 +25,7 @@ complianceReviewRequired: no
 | [identity-verification.md](identity-verification.md) | Identity verification: government ID and live selfie through Smile ID, what is kept, duplicates across accounts, requirements, the Safety link, staff access, retention, rollout |
 | [event-reschedule.md](event-reschedule.md) | Moving an event that has tickets to a new date or venue, one date of several, or postponing it: every holder told, keep the ticket or a full refund with the fee |
 | [show-passes.md](show-passes.md) | Passes for several shows of a run: sold on every show, the holder chooses the other shows from the ticket, cancelled together |
+| [book-directly.md](book-directly.md) | Book directly with the organizer: a listing that sends people to the organizer's own booking page or WhatsApp with a "from" price, sells nothing on Abonten, and is never shown as free |
 | [complimentary-tickets.md](complimentary-tickets.md) | Complimentary tickets: an organizer gives real tickets of a type to a named person, from the stock and seats, with no money moved |
 | [assigned-seats.md](assigned-seats.md) | Assigned seats: seating plans, ticket types selling sections, the database seating every issued ticket (an order side by side), seats for tickets sold before the seating was set, freeing and guards |
 | [ticket-sales-window.md](ticket-sales-window.md) | When a session of an event can be sold: the one rule (TypeScript and SQL), the organizer's choice to keep selling while it's on (same-day sales), every place that enforces it, what does not change |

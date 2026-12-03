@@ -2,7 +2,7 @@
 title: Creating and publishing an event
 summary: The event lifecycle from draft to published, what each field means, ticket types and pricing, multi-date events, editing after publishing.
 order: 1
-lastUpdated: 2026-11-20
+lastUpdated: 2026-12-03
 status: Draft
 owner: Abonten Hub
 ---
@@ -31,7 +31,7 @@ Your progress is saved as a **draft** as you go. Drafts live under Manage › Dr
 | Dates and times | A single date or several **occurrences**. For multi-date events buyers pick the date at checkout. An event cannot start in the past. |
 | Venue and location | Pick the address or drop a pin on the map; the event appears in location searches and "near you" using this. |
 | Flyer | One image, uploaded straight to our image host with a progress bar. |
-| Ticket types | Free (register only) or paid. For each paid type: name, price (in your country's currency, Ghana cedis in Ghana) and quantity available. Quantities are hard limits — sales stop when they run out. |
+| Ticket types | Free (register only) or paid. For each paid type: name, price (in your country's currency, Ghana cedis in Ghana) and quantity available. Quantities are hard limits — sales stop when they run out. Or **Book directly with the organizer**: people book on your own website or WhatsApp and Abonten sells nothing — see [Selling tickets](/help/organizers/selling-tickets-and-promo-codes). |
 | Visibility | Publish now or keep as a draft. |
 
 ## Several shows: a play, a run, a tour

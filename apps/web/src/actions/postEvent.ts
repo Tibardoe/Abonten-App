@@ -84,6 +84,11 @@ export const postEvent = withActionLocale(async function postEvent(
     endsAt: formData.ends_at ?? null,
     specificDates: formData.specific_dates ?? null,
     freeEvent: formData.freeEvents === TICKET_MODE.free,
+    // Booked with the organizer: nothing sold here (book-directly.md).
+    bookDirectly:
+      formData.freeEvents === TICKET_MODE.bookDirectly
+        ? (formData.bookDirectly ?? { url: null, priceFrom: null })
+        : null,
     singleTicket:
       formData.singleTicket != null
         ? {

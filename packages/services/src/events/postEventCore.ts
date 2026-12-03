@@ -1,3 +1,7 @@
+import {
+  bookDirectlyProblemMessage,
+  readBookDirectly,
+} from "@abonten/core/bookDirectly";
 import type { GroupDiscountTier } from "@abonten/core/checkoutPricing";
 import { generateEventCode } from "@abonten/core/eventCodeGenerator";
 import { parseSalesClose } from "@abonten/core/eventPurchaseEligibility";
@@ -8,6 +12,7 @@ import {
 } from "@abonten/core/geo/address";
 import { groupPricingProblemMessage } from "@abonten/core/groupPricing";
 import { logger } from "@abonten/core/logger";
+import { type CurrencyCode, fromMajor, toMajor } from "@abonten/core/money";
 import {
   type TicketAmountMode,
   openAmountTypeProblemMessage,
@@ -84,6 +89,16 @@ export type PostEventCoreInput = {
   capacity?: number | null;
   websiteUrl?: string | null;
   requireRegistration: boolean;
+  /**
+   * Booked directly with the organiser (docs/architecture/book-directly.md):
+   * their booking link and the lowest price (0 = free). The listing then
+   * sells nothing on Abonten: no ticket types, promo codes or group prices,
+   * no registration and no capacity.
+   */
+  bookDirectly?: {
+    url: string | null;
+    priceFrom: number | string | null;
+  } | null;
   // Schedule — a single start/end range OR a list of specific date entries
   // (occurrences), never both. Each value is either an instant (ISO string
   // with a zone, or a Date) or a wall-clock "yyyy-mm-ddTHH:MM" in the
@@ -186,6 +201,34 @@ export async function postEventCore(
     return { status: 400, message: userFacingError("Create event", resolved) };
   const { location } = resolved;
   const currency = location.market?.defaultCurrency as string;
+  // Booked with the organiser: never together with anything sold here.
+  let booking: { url: string; priceFrom: number } | null = null;
+  if (input.bookDirectly) {
+    if (
+      input.freeEvent ||
+      input.singleTicket ||
+      (input.multipleTickets?.length ?? 0) > 0 ||
+      (input.promoCodes?.length ?? 0) > 0 ||
+      (input.groupDiscounts?.length ?? 0) > 0
+    ) {
+      return {
+        status: 400,
+        message: bookDirectlyProblemMessage(coreT(), "with_tickets"),
+      };
+    }
+    const read = readBookDirectly(input.bookDirectly);
+    if (!read.ok) {
+      return {
+        status: 400,
+        message: bookDirectlyProblemMessage(coreT(), read.problem),
+      };
+    }
+    booking = {
+      url: read.url,
+      // Stored in the currency's own precision (no fractions of a franc).
+      priceFrom: toMajor(fromMajor(read.priceFrom, currency as CurrencyCode)),
+    };
+  }
   const toInstant = (value: DateInput | null | undefined): Date | null =>
     value == null
       ? null
@@ -422,13 +465,14 @@ export async function postEventCore(
         p_latitude: input.latitude,
         p_longitude: input.longitude,
         p_address: addressPayload,
-        p_capacity: input.capacity ?? null,
+        // Abonten counts nobody in for a listing booked elsewhere.
+        p_capacity: booking ? null : (input.capacity ?? null),
         p_website_url: input.websiteUrl ?? null,
         p_flyer_public_id: input.flyerPublicId,
         p_flyer_version: String(input.flyerVersion),
         p_starts_at: eventStartDate?.toISOString() ?? null,
         p_ends_at: eventEndDate?.toISOString() ?? null,
-        p_require_registration: input.requireRegistration,
+        p_require_registration: booking ? false : input.requireRegistration,
         // Featuring an event happens only through the paid Promotion flow.
         p_featured: false,
         p_specific_dates: specificDatesPayload,
@@ -440,6 +484,8 @@ export async function postEventCore(
         p_country_code: location.countryCode,
         p_timezone: location.timeZone,
         p_currency: currency,
+        p_booking_url: booking?.url ?? null,
+        p_booking_price_from: booking?.priceFrom ?? null,
       } as unknown as Database["public"]["Functions"]["create_event"]["Args"],
     );
     eventId = result.data;

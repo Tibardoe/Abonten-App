@@ -32,6 +32,9 @@ export type EventDetail = {
   /** The venue's point, PostGIS geography as WKB hex (`*` selects it). */
   location: string | null;
   website_url: string | null;
+  /** Booked directly with the organizer (docs/architecture/book-directly.md). */
+  booking_url?: string | null;
+  booking_price_from?: number | string | null;
   capacity: number | null;
   flyer_public_id: string;
   flyer_version: string;

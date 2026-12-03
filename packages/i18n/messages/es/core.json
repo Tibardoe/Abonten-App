@@ -184,7 +184,8 @@
     "no_tickets": "Entradas aún no disponibles",
     "rsvp": "Reservar plaza",
     "sold_out": "Agotado",
-    "postponed": "Aplazado"
+    "postponed": "Aplazado",
+    "book_direct": "Reservar con el organizador"
   },
   "eventDates": {
     "notice": "La hora de inicio o de fin debe ser al menos dentro de {hours} horas",
@@ -1580,5 +1581,13 @@
     "hintSingle": "El importe es de {min}.",
     "range": "{min} a {max}",
     "paidAtDoor": "Pagado {amount}"
+  },
+  "bookDirectly": {
+    "link_missing": "Añade el enlace donde la gente reserva.",
+    "link_invalid": "Escribe una dirección web completa, como tusitio.com/entradas o wa.me/233…",
+    "link_too_long": "Ese enlace es demasiado largo. Usa uno más corto (500 caracteres como máximo).",
+    "price_missing": "Añade el precio más bajo (0 si es gratis).",
+    "price_invalid": "Escribe un precio de 0 o más.",
+    "with_tickets": "Un evento que se reserva con el organizador no puede vender también entradas en Abonten. Elige una opción."
   }
 }

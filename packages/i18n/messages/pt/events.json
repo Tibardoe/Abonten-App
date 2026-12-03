@@ -618,5 +618,19 @@
   "rescheduleConfirmDateTitle": "Mudar esta data de {title} para {when}?",
   "thisEventIsPostponed": "Este evento foi adiado. Haverá uma nova data: os bilhetes voltam à venda nessa altura.",
   "showPostponed": "Adiada",
-  "atPlaceName": "Em {name}"
+  "atPlaceName": "Em {name}",
+  "bookDirectly": {
+    "buttonSite": "Reservar em {host}",
+    "buttonWhatsApp": "Reservar pelo WhatsApp",
+    "note": "Reserva direta com o organizador. O Abonten não vende bilhetes, não recebe pagamentos nem faz reembolsos para este evento.",
+    "chip": "Reserva direta",
+    "wizardHint": "As pessoas reservam no seu próprio site ou pelo WhatsApp. O Abonten mostra o seu evento e envia-as para o seu link. O Abonten não vende bilhetes nem recebe pagamentos por ele.",
+    "link": "Link de reserva",
+    "linkPlaceholder": "oseusite.com/bilhetes",
+    "priceFrom": "Preço a partir de ({currency})",
+    "priceHint": "O preço mais baixo, mostrado no Abonten. Use 0 se for grátis.",
+    "reviewLine": "Reserva com o organizador, a partir de {price}",
+    "opensBookingPage": "Abre a página de reservas do organizador",
+    "checkTheLink": "Verifique os dados da reserva"
+  }
 }

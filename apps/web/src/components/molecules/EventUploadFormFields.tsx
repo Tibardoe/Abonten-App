@@ -2,6 +2,7 @@ import DateTimeSelectorBtn from "@/components/atoms/DateTimeSelectorBtn";
 import PostAutoComplete from "@/components/atoms/PostAutoComplete";
 import PostInput from "@/components/atoms/PostInput";
 import PromoCodeBtn from "@/components/atoms/PromoCodeBtn";
+import BookDirectlyFields from "@/components/molecules/BookDirectlyFields";
 import CategoryFilter from "@/components/molecules/CategoryFilter";
 import DateTimePicker from "@/components/molecules/DateTimePicker";
 import GroupDiscountInputs from "@/components/molecules/GroupDiscountInputs";
@@ -59,6 +60,12 @@ type EventUploadFormFieldsProps = Pick<
   | "promoCodes"
   | "groupDiscounts"
   | "handleGroupDiscountsChange"
+  | "bookingUrl"
+  | "handleBookingUrl"
+  | "bookingPriceFrom"
+  | "handleBookingPriceFrom"
+  | "bookingProblem"
+  | "currency"
   | "capacityProblem"
   | "capacityHint"
   | "showPromoCodeFormPopup"
@@ -120,6 +127,12 @@ export default function EventUploadFormFields({
   promoCodes,
   groupDiscounts,
   handleGroupDiscountsChange,
+  bookingUrl,
+  handleBookingUrl,
+  bookingPriceFrom,
+  handleBookingPriceFrom,
+  bookingProblem,
+  currency,
   capacityProblem,
   capacityHint,
   showPromoCodeFormPopup,
@@ -306,33 +319,37 @@ export default function EventUploadFormFields({
           <div className="space-y-4 text-sm">
             <h2>{t("eventDetails")}</h2>
 
-            <FormField
-              control={control}
-              name="capacity"
-              render={({ field }) => (
-                <FormItem className="space-y-1.5">
-                  <FormLabel className="text-sm font-medium">
-                    {t("capacity")}
-                  </FormLabel>
-                  <FormControl>
-                    <PostInput
-                      type="number"
-                      inputPlaceholder={t("capacity")}
-                      {...field}
-                      onChange={(e) =>
-                        field.onChange(
-                          (e.target as HTMLInputElement).valueAsNumber,
-                        )
-                      }
-                    />
-                  </FormControl>
-                  <p className="text-xs text-muted-foreground">
-                    {t("leaveBlankForUnlimitedCapacity")}
-                  </p>
-                  <FormMessage className="text-sm" />
-                </FormItem>
-              )}
-            />
+            {/* Abonten counts nobody in when people book with the
+                organizer (book-directly.md). */}
+            {ticket === TICKET_MODE.bookDirectly ? null : (
+              <FormField
+                control={control}
+                name="capacity"
+                render={({ field }) => (
+                  <FormItem className="space-y-1.5">
+                    <FormLabel className="text-sm font-medium">
+                      {t("capacity")}
+                    </FormLabel>
+                    <FormControl>
+                      <PostInput
+                        type="number"
+                        inputPlaceholder={t("capacity")}
+                        {...field}
+                        onChange={(e) =>
+                          field.onChange(
+                            (e.target as HTMLInputElement).valueAsNumber,
+                          )
+                        }
+                      />
+                    </FormControl>
+                    <p className="text-xs text-muted-foreground">
+                      {t("leaveBlankForUnlimitedCapacity")}
+                    </p>
+                    <FormMessage className="text-sm" />
+                  </FormItem>
+                )}
+              />
+            )}
 
             <FormField
               control={control}
@@ -376,6 +393,17 @@ export default function EventUploadFormFields({
               />
             )}
 
+            {ticket === TICKET_MODE.bookDirectly && (
+              <BookDirectlyFields
+                url={bookingUrl}
+                priceFrom={bookingPriceFrom}
+                onUrlChange={handleBookingUrl}
+                onPriceFromChange={handleBookingPriceFrom}
+                currency={currency}
+                problem={bookingProblem}
+              />
+            )}
+
             {ticket === TICKET_MODE.multiple && (
               <TicketInputs
                 ticketType={ticket}
@@ -399,7 +427,7 @@ export default function EventUploadFormFields({
 
             {/* When online sales close: free registrations and paid
                 tickets alike. */}
-            {ticket ? (
+            {ticket && ticket !== TICKET_MODE.bookDirectly ? (
               <SalesCloseSelect
                 value={salesClose}
                 onChange={handleSalesClose}
@@ -407,7 +435,9 @@ export default function EventUploadFormFields({
             ) : null}
 
             {/* Refunds -- only paid tickets have a price to give back. */}
-            {ticket !== TICKET_MODE.free && ticket ? (
+            {ticket !== TICKET_MODE.free &&
+            ticket !== TICKET_MODE.bookDirectly &&
+            ticket ? (
               <RefundPolicySelect
                 value={refundPolicy}
                 onChange={handleRefundPolicy}
@@ -418,7 +448,7 @@ export default function EventUploadFormFields({
           {/* Promo codes -- optional, relates directly to ticket purchasing.
               A free event has no price to discount, so the section is not
               offered at all (and the hook drops any drafted codes). */}
-          {ticket === "Free" ? (
+          {ticket === TICKET_MODE.bookDirectly ? null : ticket === "Free" ? (
             <p className="text-xs text-muted-foreground">
               {t("promoCodesArenTAvailableOn")}
             </p>
@@ -442,6 +472,7 @@ export default function EventUploadFormFields({
               never on a free event. */}
           {ticket &&
             ticket !== TICKET_MODE.free &&
+            ticket !== TICKET_MODE.bookDirectly &&
             (groupPricing || groupDiscounts.length > 0) && (
               <div className="space-y-2 text-sm font-normal">
                 <h2>{t("groupPrices")}</h2>

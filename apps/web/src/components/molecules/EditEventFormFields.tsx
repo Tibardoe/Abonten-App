@@ -58,6 +58,12 @@ type EditEventFormFieldsProps = Pick<
   // (the standalone create-adjacent EditEventModal.tsx never had this
   // concept and has been superseded by that page).
   restrictedLocked?: boolean;
+  /**
+   * Booked directly with the organizer (book-directly.md): Abonten counts
+   * nobody in and sells nothing, so capacity, when sales close and the
+   * registration switch don't apply.
+   */
+  bookDirectly?: boolean;
 };
 
 // Edit-mode counterpart to EventUploadFormFields. Deliberately omits
@@ -93,6 +99,7 @@ export default function EditEventFormFields({
   onSubmit,
   className,
   restrictedLocked = false,
+  bookDirectly = false,
 }: EditEventFormFieldsProps) {
   const t = useTranslations("common");
 
@@ -247,44 +254,51 @@ export default function EditEventFormFields({
               )}
             />
 
-            <FormField
-              control={control}
-              name="capacity"
-              render={({ field }) => (
-                <FormItem className="space-y-1.5">
-                  <fieldset
-                    disabled={restrictedLocked}
-                    className={
-                      restrictedLocked ? "opacity-60 space-y-1" : "space-y-1"
-                    }
-                  >
-                    <FormLabel className="text-sm font-medium">
-                      {t("capacity")}
-                    </FormLabel>
-                    <FormControl>
-                      <PostInput
-                        type="number"
-                        inputPlaceholder={t("capacity")}
-                        {...field}
-                        onChange={(e) =>
-                          field.onChange(
-                            (e.target as HTMLInputElement).valueAsNumber,
-                          )
-                        }
-                      />
-                    </FormControl>
-                    <p className="text-xs text-muted-foreground">
-                      {t("leaveBlankForUnlimitedCapacity")}
-                    </p>
-                  </fieldset>
-                  <FormMessage className="text-sm" />
-                </FormItem>
-              )}
-            />
+            {bookDirectly ? null : (
+              <FormField
+                control={control}
+                name="capacity"
+                render={({ field }) => (
+                  <FormItem className="space-y-1.5">
+                    <fieldset
+                      disabled={restrictedLocked}
+                      className={
+                        restrictedLocked ? "opacity-60 space-y-1" : "space-y-1"
+                      }
+                    >
+                      <FormLabel className="text-sm font-medium">
+                        {t("capacity")}
+                      </FormLabel>
+                      <FormControl>
+                        <PostInput
+                          type="number"
+                          inputPlaceholder={t("capacity")}
+                          {...field}
+                          onChange={(e) =>
+                            field.onChange(
+                              (e.target as HTMLInputElement).valueAsNumber,
+                            )
+                          }
+                        />
+                      </FormControl>
+                      <p className="text-xs text-muted-foreground">
+                        {t("leaveBlankForUnlimitedCapacity")}
+                      </p>
+                    </fieldset>
+                    <FormMessage className="text-sm" />
+                  </FormItem>
+                )}
+              />
+            )}
 
             {/* Outside the locked fieldset: it only changes sales still to
                 come. */}
-            <SalesCloseSelect value={salesClose} onChange={handleSalesClose} />
+            {bookDirectly ? null : (
+              <SalesCloseSelect
+                value={salesClose}
+                onChange={handleSalesClose}
+              />
+            )}
 
             {/* Outside the locked fieldset: after the first sale the policy
                 may still become more generous. */}
@@ -296,15 +310,17 @@ export default function EditEventFormFields({
               />
             ) : null}
 
-            <label className="flex justify-between items-center font-semibold text-foreground cursor-pointer">
-              <span>{t("requireRegistration")}</span>
-              <input
-                type="checkbox"
-                checked={checked}
-                onChange={handleChecked}
-                className="h-5 w-5 accent-primary"
-              />
-            </label>
+            {bookDirectly ? null : (
+              <label className="flex justify-between items-center font-semibold text-foreground cursor-pointer">
+                <span>{t("requireRegistration")}</span>
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  onChange={handleChecked}
+                  className="h-5 w-5 accent-primary"
+                />
+              </label>
+            )}
 
             <hr className="border-border" />
           </div>

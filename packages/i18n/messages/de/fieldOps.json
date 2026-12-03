@@ -567,5 +567,9 @@
   "noCodeOrDidItRunOut": "Kein Code angekommen oder abgelaufen?",
   "sendMeANewCode": "Neuen Code senden",
   "weSentYouANewCode": "Wir haben Ihnen einen neuen Code gesendet.",
-  "couldNotSendANewCode": "Wir konnten keinen neuen Code senden. Versuchen Sie es in einer Minute erneut."
+  "couldNotSendANewCode": "Wir konnten keinen neuen Code senden. Versuchen Sie es in einer Minute erneut.",
+  "bookDirectlyToggle": "Gebucht wird direkt beim Veranstalter (Website oder WhatsApp), nicht auf Abonten",
+  "bookingLink": "Buchungslink",
+  "bookingLinkPlaceholder": "website.de/tickets",
+  "bookingPriceFromGh": "Preis ab (GH₵, 0 wenn kostenlos)"
 }
