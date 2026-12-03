@@ -323,7 +323,7 @@ export default function ManageEventDetailsSection({
           <p className="text-sm text-muted-foreground">
             {hasConfirmedParticipation
               ? t("thisEventAlreadyHasConfirmedTickets")
-              : t("freeEntryASinglePaidTicket")}
+              : t("ticketOptionsIntro")}
           </p>
         </div>
 
@@ -447,18 +447,22 @@ export default function ManageEventDetailsSection({
           </>
         )}
 
-      <hr className="border-border" />
+      {initialTicketState.mode === TICKET_MODE.bookDirectly ? null : (
+        <>
+          <hr className="border-border" />
 
-      <div>
-        <h2 className="font-semibold text-lg mb-2">{t("promoCodes")}</h2>
-        {initialTicketState.mode === TICKET_MODE.free ? (
-          <p className="text-sm text-muted-foreground">
-            {t("promoCodesArenTAvailableOn")}
-          </p>
-        ) : (
-          <ManagePromoCodesButton eventId={event.id} />
-        )}
-      </div>
+          <div>
+            <h2 className="font-semibold text-lg mb-2">{t("promoCodes")}</h2>
+            {initialTicketState.mode === TICKET_MODE.free ? (
+              <p className="text-sm text-muted-foreground">
+                {t("promoCodesArenTAvailableOn")}
+              </p>
+            ) : (
+              <ManagePromoCodesButton eventId={event.id} />
+            )}
+          </div>
+        </>
+      )}
     </div>
   );
 }

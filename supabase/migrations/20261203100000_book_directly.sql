@@ -49,6 +49,7 @@ comment on column public.event.booking_price_from is
 create or replace function public.guard_event_booking_mode()
 returns trigger
 language plpgsql
+security definer
 set search_path = ''
 as $$
 begin
@@ -73,6 +74,7 @@ create trigger trg_event_booking_mode
 create or replace function public.guard_ticket_type_booking_mode()
 returns trigger
 language plpgsql
+security definer
 set search_path = ''
 as $$
 begin
@@ -91,6 +93,37 @@ create trigger trg_ticket_type_booking_mode
 
 revoke all on function public.guard_event_booking_mode() from public, anon, authenticated;
 revoke all on function public.guard_ticket_type_booking_mode() from public, anon, authenticated;
+
+-- A promo code discounts an Abonten ticket; these listings sell none. An
+-- active code is refused like on a free event (guard_promo_code_free_event);
+-- switching a listing to booking retires its codes first
+-- (updateEventTicketTypesCore).
+create or replace function public.guard_promo_code_booking_mode()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if new.is_active
+     and (tg_op = 'INSERT'
+          or not old.is_active
+          or new.event_id is distinct from old.event_id)
+     and exists (select 1 from public.event e
+                 where e.id = new.event_id and e.booking_url is not null) then
+    raise exception 'Promo codes aren''t available on an event booked directly with the organizer.'
+      using errcode = 'check_violation';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_promo_code_booking_mode on public.promo_code;
+create trigger trg_promo_code_booking_mode
+  before insert or update of is_active, event_id on public.promo_code
+  for each row execute function public.guard_promo_code_booking_mode();
+
+revoke all on function public.guard_promo_code_booking_mode() from public, anon, authenticated;
 
 -- ---------------------------------------------------------------------------
 -- 3. The "from" price is the listing's price everywhere.

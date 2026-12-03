@@ -659,7 +659,8 @@
     "thisEventWasnTFound": "No se encontró este evento.",
     "ticketsAreBeingBoughtForThisEvent": "Se están comprando entradas para este evento ahora mismo. Inténtalo de nuevo en un momento.",
     "thisEventIsBookedDirectlyWithThe": "Este evento se reserva directamente con el organizador, así que no vende entradas en Abonten.",
-    "thisEventSellsTicketsOnAbontenRemove": "Este evento vende entradas en Abonten. Elimina sus tipos de entrada antes de que la gente reserve directamente con el organizador."
+    "thisEventSellsTicketsOnAbontenRemove": "Este evento vende entradas en Abonten. Elimina sus tipos de entrada antes de que la gente reserve directamente con el organizador.",
+    "promoCodesArenTAvailableOnAn": "Los códigos promocionales no están disponibles en un evento que se reserva directamente con el organizador."
   },
   "defaultPaymentMethodUpdated": "Método de pago predeterminado actualizado",
   "defaultPayoutAccountUpdated": "Cuenta de cobro predeterminada actualizada",

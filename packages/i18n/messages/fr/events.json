@@ -122,7 +122,6 @@
   "flyerFor": "Affiche de {title}",
   "free": "Gratuit",
   "freeEntry": "Entrée gratuite",
-  "freeEntryASinglePaidTicket": "Entrée gratuite, billet payant unique ou plusieurs catégories de billets.",
   "freeEntryNoTicketOrRegistration": "Entrée gratuite. Aucun billet ni inscription nécessaire.",
   "from": "À partir de {formatMoney}",
   "fromPrice": "À partir de {price}",
@@ -632,5 +631,6 @@
     "reviewLine": "Réservation auprès de l'organisateur, à partir de {price}",
     "opensBookingPage": "Ouvre la page de réservation de l'organisateur",
     "checkTheLink": "Vérifiez les informations de réservation"
-  }
+  },
+  "ticketOptionsIntro": "Entrée gratuite, billet payant unique, plusieurs catégories de billets, ou réservation directe auprès de vous."
 }

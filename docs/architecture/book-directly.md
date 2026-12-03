@@ -25,7 +25,7 @@ complianceReviewRequired: no
 3. Every list, card, search result and weekly edition shows the "from" price, and the price filters answer by it: "Free" finds only those at 0, "Under 50" those from 50 or less.
 4. Share images say "Tickets from {price}" (or "Free entry") with the button "See it on Abonten"; structured data offers the price at the organizer's link.
 
-Abonten takes no money for these listings and handles no refunds, check-in, transfers or reminders about tickets: there are no tickets. People can still save, share, follow, review and message the organizer, and the organizer can still pay to feature the listing.
+Abonten takes no money for these listings and handles no refunds, check-in, transfers or reminders about tickets: there are no tickets. The organizer's Manage page (website) and event screen (app) leave out what only applies to tickets sold here: promo codes, free tickets, seating, passes, promoter commission, Pay small small and ticket transfers. People can still save, share, follow, review and message the organizer, and the organizer can still pay to feature the listing.
 
 ## 2. How it is stored
 
@@ -36,8 +36,9 @@ Abonten takes no money for these listings and handles no refunds, check-in, tran
 | `event_booking_pair` | The two are set together or not at all. |
 | `trg_event_booking_mode` | When the link is set, `require_registration` is forced false (nobody registers on Abonten). Switching an existing event to it while it still has ticket types is refused. |
 | `trg_ticket_type_booking_mode` | No ticket type may be added to an event with a link. |
+| `trg_promo_code_booking_mode` | No active promo code on an event with a link (switching to it retires the codes first). |
 
-Both triggers raise `check_violation` with a message the services pass on through `userFacingError` (translated in `server.json` `db`). `capacity` is written null for these listings: nobody is counted on Abonten.
+The guards are `SECURITY DEFINER` (they must see the event whoever writes) and raise `check_violation` with a message the services pass on through `userFacingError` (translated in `server.json` `db`). `capacity` is written null for these listings: nobody is counted on Abonten.
 
 ## 3. The price everywhere
 

@@ -109,6 +109,10 @@ export default function ManageEventView({
       : (allowed[0] ?? "details");
 
   const [activeTab, setActiveTab] = useState<Tab>(initialTab);
+  // Booked directly with the organizer (book-directly.md): nothing is sold
+  // here, so the seating, free-ticket, pass, commission, Pay small small and
+  // transfer cards have nothing to act on.
+  const bookedDirectly = !!event.booking_url;
 
   const refresh = () => router.refresh();
 
@@ -159,7 +163,7 @@ export default function ManageEventView({
                 />
               </div>
             )}
-            {event.status === "published" && (
+            {event.status === "published" && !bookedDirectly && (
               <div className="mt-8">
                 <ManageEventSeatingCard eventId={event.id} />
               </div>
@@ -174,12 +178,14 @@ export default function ManageEventView({
                 />
               </div>
             )}
-            {event.status === "published" && event.series_id && (
-              <div className="mt-8">
-                <ManageEventPassCard event={event} />
-              </div>
-            )}
-            {event.status === "published" && (
+            {event.status === "published" &&
+              event.series_id &&
+              !bookedDirectly && (
+                <div className="mt-8">
+                  <ManageEventPassCard event={event} />
+                </div>
+              )}
+            {event.status === "published" && !bookedDirectly && (
               <div className="mt-8">
                 <GiveComplimentaryCard event={event} />
               </div>
@@ -207,10 +213,12 @@ export default function ManageEventView({
                   derivedStatus={derivedStatus}
                   soldOut={soldOut}
                 />
-                <PromoterCommissionCard eventId={event.id} />
+                {bookedDirectly ? null : (
+                  <PromoterCommissionCard eventId={event.id} />
+                )}
               </>
             ) : null}
-            {covers(teamRole, "events.manage") ? (
+            {covers(teamRole, "events.manage") && !bookedDirectly ? (
               <>
                 <PaySmallSmallCard eventId={event.id} />
                 <TicketTransferOrganizerCard eventId={event.id} />

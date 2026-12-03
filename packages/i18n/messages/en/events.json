@@ -121,7 +121,6 @@
   "flyerFor": "Flyer for {title}",
   "free": "Free",
   "freeEntry": "Free entry",
-  "freeEntryASinglePaidTicket": "Free entry, a single paid ticket, or several ticket categories.",
   "freeEntryNoTicketOrRegistration": "Free entry. No ticket or registration needed.",
   "from": "From {formatMoney}",
   "fromPrice": "From {price}",
@@ -632,5 +631,6 @@
     "reviewLine": "Booked with the organizer, from {price}",
     "opensBookingPage": "Opens the organizer's booking page",
     "checkTheLink": "Check the booking details"
-  }
+  },
+  "ticketOptionsIntro": "Free entry, a single paid ticket, several ticket categories, or people book directly with you."
 }

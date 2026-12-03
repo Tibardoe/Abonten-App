@@ -122,7 +122,6 @@
   "flyerFor": "Flyer von {title}",
   "free": "Kostenlos",
   "freeEntry": "Eintritt frei",
-  "freeEntryASinglePaidTicket": "Freier Eintritt, ein einzelnes bezahltes Ticket oder mehrere Ticketkategorien.",
   "freeEntryNoTicketOrRegistration": "Freier Eintritt. Kein Ticket und keine Anmeldung nötig.",
   "from": "Ab {formatMoney}",
   "fromPrice": "Ab {price}",
@@ -632,5 +631,6 @@
     "reviewLine": "Buchung beim Veranstalter, ab {price}",
     "opensBookingPage": "Öffnet die Buchungsseite des Veranstalters",
     "checkTheLink": "Prüfe die Buchungsangaben"
-  }
+  },
+  "ticketOptionsIntro": "Kostenloser Eintritt, ein einzelnes kostenpflichtiges Ticket, mehrere Ticketkategorien, oder die Leute buchen direkt bei dir."
 }

@@ -122,7 +122,6 @@
   "flyerFor": "Cartel de {title}",
   "free": "Gratis",
   "freeEntry": "Entrada gratuita",
-  "freeEntryASinglePaidTicket": "Entrada gratuita, una única entrada de pago o varias categorías de entrada.",
   "freeEntryNoTicketOrRegistration": "Entrada gratuita. No hace falta entrada ni registro.",
   "from": "Desde {formatMoney}",
   "fromPrice": "Desde {price}",
@@ -632,5 +631,6 @@
     "reviewLine": "Se reserva con el organizador, desde {price}",
     "opensBookingPage": "Abre la página de reservas del organizador",
     "checkTheLink": "Revisa los datos de la reserva"
-  }
+  },
+  "ticketOptionsIntro": "Entrada gratis, una sola entrada de pago, varias categorías de entrada, o la gente reserva directamente contigo."
 }

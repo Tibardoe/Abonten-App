@@ -11,6 +11,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 //   3. the ticket editor switches a listing to it and back, before anyone
 //      holds a ticket.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { postEventCore } from "../events/postEventCore";
 import { updateEventTicketTypesCore } from "../events/updateEventTicketTypesCore";
 import {
   type TestUser,
@@ -192,6 +193,26 @@ describe("book directly with the organiser", () => {
     } as never);
     expect(error?.code).toBe("23514");
 
+    // Also from the organizer's own session (the guards see the event
+    // whoever writes), and no promo code to discount a ticket not sold here.
+    const own = await organizerSession.from("ticket_type").insert({
+      event_id: priced,
+      type: "General",
+      price: 50,
+      currency: "GHS",
+      quantity: 10,
+    } as never);
+    expect(own.error).not.toBeNull();
+    const promo = await organizerSession.from("promo_code").insert({
+      event_id: priced,
+      promo_code: "DIRECT",
+      discount_percentage: 10,
+      max_uses: 5,
+      expires_at: new Date(Date.now() + 86_400_000).toISOString(),
+      is_active: true,
+    } as never);
+    expect(promo.error?.message).toMatch(/booked directly with the organizer/);
+
     const withTickets = await makeEvent({
       title: `${TOKEN} Sells Here`,
       tickets: true,
@@ -267,6 +288,57 @@ describe("book directly with the organiser", () => {
     expect(selling.data?.ticket_type?.map((t) => Number(t.price))).toEqual([
       60,
     ]);
+  });
+
+  it("is created through the service like any listing, and refused with tickets", async () => {
+    process.env.NEXT_PUBLIC_SUPABASE_URL = process.env.SUPABASE_TEST_URL;
+    process.env.SUPABASE_SERVICE_ROLE_KEY =
+      process.env.SUPABASE_TEST_SERVICE_ROLE_KEY;
+    const start = new Date(Date.now() + 3 * 86_400_000);
+    const base = {
+      title: `${TOKEN} Service Created`,
+      description: "Created by the book directly suite through postEventCore.",
+      category: "Music & Concerts",
+      types: ["Live Concerts"],
+      address: "Independence Avenue, Accra",
+      addressDetails: { country_code: "GH", city: "Accra" },
+      latitude: 5.5566,
+      longitude: -0.1969,
+      capacity: null,
+      requireRegistration: false,
+      startsAt: start.toISOString(),
+      endsAt: new Date(start.getTime() + 3 * 3_600_000).toISOString(),
+      singleTicket: null,
+      flyerPublicId: "test/flyer",
+      flyerVersion: "1",
+    };
+
+    const created = await postEventCore(organizer.client, organizer.id, {
+      ...base,
+      clientRequestId: crypto.randomUUID(),
+      bookDirectly: { url: "wa.me/233200000000", priceFrom: 99.999 },
+    });
+    expect(created.status, created.message).toBe(200);
+    if (created.status !== 200) return;
+    eventIds.push(created.eventId);
+    const { data } = await service
+      .from("event")
+      .select("booking_url, booking_price_from, status, ticket_type(id)")
+      .eq("id", created.eventId)
+      .single();
+    expect(data?.booking_url).toBe("https://wa.me/233200000000");
+    // Rounded with the currency's precision (GHS: 2 places).
+    expect(Number(data?.booking_price_from)).toBe(100);
+    expect(data?.status).toBe("published");
+    expect(data?.ticket_type).toEqual([]);
+
+    const both = await postEventCore(organizer.client, organizer.id, {
+      ...base,
+      clientRequestId: crypto.randomUUID(),
+      singleTicket: { price: 20, quantity: 10 },
+      bookDirectly: { url: "example.com/book", priceFrom: 20 },
+    });
+    expect(both.status).toBe(400);
   });
 
   it("refuses a link it cannot use, in the organiser's words", async () => {

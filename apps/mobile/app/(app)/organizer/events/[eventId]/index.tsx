@@ -1,4 +1,5 @@
 import { QueryUnavailable } from "@/components/app/QueryUnavailable";
+import { useEventBookedDirectly } from "@/features/organizer/useEventBookedDirectly";
 import { useEventInsights } from "@/features/organizer/useEventInsights";
 import { useEventTicketNotes } from "@/features/organizer/useEventTicketNotes";
 import { PromoterCommissionSection } from "@/features/rewards/PromoterCommissionSection";
@@ -529,6 +530,7 @@ function EventInsightsScreen() {
   const [period, setPeriod] = useState<OrganizerDashboardPeriod>("all");
   const q = useEventInsights(eventId ?? "", period);
   const ticketTypeExtras = useEventTicketNotes(eventId ?? "").data;
+  const bookedDirectly = useEventBookedDirectly(eventId ?? "");
 
   const result = q.data;
   const insights = result && result.status === 200 ? result.data : null;
@@ -597,7 +599,7 @@ function EventInsightsScreen() {
               label={t("attendeesCheckIn")}
             />
           ) : null}
-          {can("promo.manage") ? (
+          {can("promo.manage") && !bookedDirectly ? (
             <TeamNavRow
               href={`/(app)/organizer/events/${eventId}/promo-codes`}
               label={t("managePromoCodes")}
@@ -615,7 +617,7 @@ function EventInsightsScreen() {
               label={tEvents("showsAndCopies")}
             />
           ) : null}
-          {can("events.manage") ? (
+          {can("events.manage") && !bookedDirectly ? (
             <TeamNavRow
               href={`/(app)/organizer/events/${eventId}/comps`}
               label={tEvents("giveFreeTickets")}
@@ -636,7 +638,7 @@ function EventInsightsScreen() {
         <ShareKitSection kind="events" id={eventId} />
       ) : null}
 
-      {eventId && (!current || can("promotions.buy")) ? (
+      {eventId && (!current || can("promotions.buy")) && !bookedDirectly ? (
         <PromoterCommissionSection eventId={eventId} />
       ) : null}
 
@@ -735,6 +737,7 @@ function TeamEventPanel() {
   }>();
   const id = eventId ?? "";
   const { can } = useActingTeams();
+  const bookedDirectly = useEventBookedDirectly(id);
 
   return (
     <ScrollView
@@ -762,7 +765,7 @@ function TeamEventPanel() {
             label={tt("checkInTitle")}
           />
         ) : null}
-        {can("promo.manage") ? (
+        {can("promo.manage") && !bookedDirectly ? (
           <TeamNavRow
             href={`/(app)/organizer/events/${id}/promo-codes`}
             label={t("managePromoCodes")}
@@ -780,7 +783,7 @@ function TeamEventPanel() {
             label={tEvents("showsAndCopies")}
           />
         ) : null}
-        {can("events.manage") ? (
+        {can("events.manage") && !bookedDirectly ? (
           <TeamNavRow
             href={`/(app)/organizer/events/${id}/comps`}
             label={tEvents("giveFreeTickets")}

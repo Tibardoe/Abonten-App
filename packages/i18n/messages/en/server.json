@@ -463,6 +463,7 @@
     "promoCodeHasReachedItsUsageLimit": "Promo code has reached its usage limit!",
     "promoCodeNoLongerExists": "Promo code no longer exists",
     "promoCodesArenTAvailableOnA": "Promo codes aren't available on a free event. Remove them, or make the event paid.",
+    "promoCodesArenTAvailableOnAn": "Promo codes aren't available on an event booked directly with the organizer.",
     "ratingFilterMustBe1To5": "Rating filter must be 1 to 5",
     "recordTheTransferReference": "Record the transfer reference",
     "refundAmountMustBePositive": "Refund amount must be positive",
