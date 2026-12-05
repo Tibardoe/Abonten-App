@@ -128,6 +128,7 @@
   "closeCheckout": "Close checkout",
   "closeImageViewer": "Close image viewer",
   "closePhotoViewer": "Close photo viewer",
+  "photoPosition": "{current, number} of {total, number}",
   "collapsePaymentSection": "Collapse payment section",
   "comingInALaterPhase": "Coming in a later phase.",
   "completeYourPaymentInTheSecure": "Complete your payment in the secure payment window…",

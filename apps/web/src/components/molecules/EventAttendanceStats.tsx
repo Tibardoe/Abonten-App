@@ -70,12 +70,12 @@ export function EventAttendanceHeroBadges({
   return (
     <>
       {attendanceCount > 0 && (
-        <span className="px-3 py-1.5 md:px-4 md:py-2 bg-black/30 backdrop-blur-sm rounded-full text-white text-sm md:text-base">
+        <span className="px-3 py-1.5 bg-white/15 backdrop-blur-sm rounded-full text-white text-sm">
           {t("going2", { attendanceCount: attendanceCount })}
         </span>
       )}
       {soldOut && (
-        <span className="px-3 py-1.5 md:px-4 md:py-2 bg-destructive rounded-full text-destructive-foreground font-bold text-sm md:text-base">
+        <span className="px-3 py-1.5 bg-destructive rounded-full text-destructive-foreground font-bold text-sm">
           {t("soldOut")}
         </span>
       )}

@@ -43,6 +43,16 @@ describe("buildCloudinaryUrl", () => {
     expect(url).toContain("/q_auto,f_jpg,w_1080,c_limit,");
     expect(url).not.toContain("f_auto");
   });
+
+  it("blurs a backdrop copy on Cloudinary's side", () => {
+    const url = buildCloudinaryUrl("event_flyers/abc", "123", {
+      width: 120,
+      blur: true,
+    });
+    expect(url).toBe(
+      `https://res.cloudinary.com/abonten/image/upload/q_auto,f_auto,w_240,c_limit,e_blur:1200,d_${IMAGE_FALLBACK_ID}/v123/event_flyers/abc.jpg`,
+    );
+  });
 });
 
 describe("buildAvatarUrl", () => {

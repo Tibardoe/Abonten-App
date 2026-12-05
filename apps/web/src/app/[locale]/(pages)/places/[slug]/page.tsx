@@ -6,6 +6,7 @@ import JsonLd from "@/components/atoms/JsonLd";
 import StarRatingDisplay from "@/components/atoms/Rating";
 import EventCard from "@/components/molecules/EventCard";
 import LocationMapPreview from "@/components/molecules/LocationMapPreview";
+import PhotoStrip from "@/components/molecules/PhotoStrip";
 import SubscribeBell from "@/discovery/molecules/SubscribeBell";
 import PlacePromptHost from "@/discovery/organisms/PlacePromptHost";
 import { languageAlternates } from "@/i18n/alternates";
@@ -496,32 +497,20 @@ export default async function page({
                 <h2 className="text-lg md:text-xl font-semibold mb-3 md:mb-4 text-card-foreground">
                   {t("photos")}
                 </h2>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 md:gap-3">
-                  {galleryPhotos.map(
+                <PhotoStrip
+                  photos={galleryPhotos.map(
                     (photo: {
                       id: string;
                       public_id: string;
                       version: string;
-                    }) => (
-                      <div
-                        key={photo.id}
-                        className="relative aspect-square rounded-lg overflow-hidden"
-                      >
-                        <Image
-                          src={buildCloudinaryUrl(
-                            photo.public_id,
-                            photo.version,
-                            { width: 300, height: 300 },
-                          )}
-                          alt={t("photo", { name: place.name })}
-                          fill
-                          className="object-cover"
-                          sizes="(max-width: 768px) 50vw, 25vw"
-                        />
-                      </div>
-                    ),
+                    }) => ({
+                      id: photo.id,
+                      public_id: photo.public_id,
+                      version: photo.version,
+                      alt: t("photo", { name: place.name }),
+                    }),
                   )}
-                </div>
+                />
               </div>
             )}
 

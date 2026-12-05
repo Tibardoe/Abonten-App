@@ -4,7 +4,7 @@ purpose: How an event shows up to eight photos besides its flyer (about this eve
 audience: Engineering, operations and support
 scope: public.event_photo and public.event_photos_set (migration 20261205150000); @abonten/core/eventPhotos; @abonten/services/events/eventPhotosCore; the website's Manage page, event page and Field Ops event wizard; the app's event screen and organizer Photos screen; Admin › Events.
 status: Review required
-version: 1.1
+version: 1.2
 lastReviewed: 2026-12-05
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
@@ -19,7 +19,8 @@ complianceReviewRequired: no
 ## 1. What it does
 
 - Besides its flyer, an event can carry up to **8 photos** (`MAX_EVENT_PHOTOS`), each marked **About this event** (`event`: the venue, the lineup, another flyer) or **From a past edition** (`past_edition`).
-- The **event page** (website and app) shows a **Photos** section when there is at least one: the whole flyer first (the hero crops it), then the photos in the organizer's order, past-edition ones tagged. A tap opens the full-screen viewer (website: `ReviewPhotoLightbox` with per-photo descriptions; app: `PhotoGallery` → `MediaViewer`).
+- The **event page** (website and app) opens on the **poster stage**: the flyer whole, at its own shape, on a blurred copy of itself (Cloudinary `e_blur`, `buildCloudinaryUrl({ blur: true })`), beside the title, when, where, price and who's going (website `EventPosterStage` + `EventHeroFlyer`, app `features/events/EventPosterStage`). Nearly every flyer is a tall poster (45 of 48 sampled on 2026-12-05, none wide), so the old banner crop showed about a third of it. A tap on the flyer opens it full screen followed by the photos; an "N photos" pill opens the photos.
+- Below, a **Photos** section when there is at least one: a row of the photos shown whole at their own shape and one height (website `PhotoStrip`, app `PhotoGallery`), in the organizer's order, past-edition ones tagged; the flyer is not repeated there. A tap opens the full-screen viewer (website: `ReviewPhotoLightbox`, now with "3 of 6", each photo's tag and small copies to jump to, drawn on `document.body`; app: `MediaViewer`). Place pages and "Last time" use the same row.
 - **Everywhere else the flyer stays the event's one picture**: lists, cards, search, share images, structured data and Abonten Weekly do not read photos. Lists stay as light as before.
 - Photos never change what was sold, so they are **not locked by ticket sales**.
 

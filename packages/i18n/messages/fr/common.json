@@ -128,6 +128,7 @@
   "closeCheckout": "Fermer la commande",
   "closeImageViewer": "Fermer la visionneuse d'images",
   "closePhotoViewer": "Fermer la visionneuse de photos",
+  "photoPosition": "{current, number} sur {total, number}",
   "collapsePaymentSection": "Réduire la section de paiement",
   "comingInALaterPhase": "Disponible dans une prochaine étape.",
   "completeYourPaymentInTheSecure": "Finalisez votre paiement dans la fenêtre de paiement sécurisée…",

@@ -339,6 +339,7 @@
     "events:dates",
     "events:datesCount",
     "events:description",
+    "events:eventPhotos.count",
     "events:eventPhotos.title",
     "events:promoterUsernamePlaceholder",
     "events:reminderLead.m10",

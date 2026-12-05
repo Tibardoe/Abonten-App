@@ -635,6 +635,7 @@
   "ticketOptionsIntro": "Entrada gratis, una sola entrada de pago, varias categorías de entrada, o la gente reserva directamente contigo.",
   "eventPhotos": {
     "title": "Fotos",
+    "count": "{count, plural, one {# foto} other {# fotos}}",
     "flyer": "Cartel",
     "pastEdition": "Edición anterior",
     "flyerAlt": "Cartel de {title}",

@@ -24,6 +24,12 @@ type CloudinaryImageOptions = {
    * `f_auto` may answer it with WebP or AVIF.
    */
   format?: "jpg" | "png";
+  /**
+   * A heavily blurred copy, for a backdrop behind the image itself (the
+   * event page's poster stage). Blurred by Cloudinary, so a small width is
+   * enough: the browser or phone only stretches a few kilobytes.
+   */
+  blur?: boolean;
 };
 
 /**
@@ -47,7 +53,14 @@ export const IMAGE_FALLBACK_ID = "branding:image-fallback.png";
 export function buildCloudinaryUrl(
   publicId: string | null | undefined,
   version: string | number | null | undefined,
-  { width, height, lossless = false, fallback, format }: CloudinaryImageOptions,
+  {
+    width,
+    height,
+    lossless = false,
+    fallback,
+    format,
+    blur = false,
+  }: CloudinaryImageOptions,
 ): string {
   const targetWidth = Math.round(width * 2); // 2x for retina displays
   const transformParts = lossless
@@ -61,6 +74,7 @@ export function buildCloudinaryUrl(
   } else {
     transformParts.push("c_limit");
   }
+  if (blur) transformParts.push("e_blur:1200");
 
   const defaultImage =
     fallback === undefined ? (lossless ? null : IMAGE_FALLBACK_ID) : fallback;
