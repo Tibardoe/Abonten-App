@@ -720,7 +720,8 @@
     "eventListedFor": "Événement référencé pour le {date}",
     "ownerCodeSent": "Code envoyé au propriétaire",
     "ownerVerified": "Le propriétaire a vérifié son téléphone",
-    "started": "Démarré"
+    "started": "Démarré",
+    "addedUnderOwnerCode": "Ajouté avec le code déjà saisi par le propriétaire"
   },
   "flyerUploadFailed": "Échec de l'envoi de l'affiche.",
   "flyerUploadToCloudinaryFailed": "Échec de l'envoi de l'affiche vers Cloudinary.",
@@ -1621,5 +1622,10 @@
   "youAlreadyManageThisPlace": "Vous gérez déjà ce lieu.",
   "disputeTooSoon": "L'équipe Abonten a déjà examiné votre dernière demande pour ce lieu. Vous pourrez en envoyer une nouvelle à partir du {date}.",
   "tellUsHowTheBusinessIsYours": "Un autre compte gère ce lieu. Expliquez-nous en quoi l'établissement vous appartient.",
-  "thisOwnerMustWaitToClaimAgain": "L'équipe Abonten a refusé la dernière demande de ce propriétaire pour cette fiche. Il pourra la renouveler à partir du {date}."
+  "thisOwnerMustWaitToClaimAgain": "L'équipe Abonten a refusé la dernière demande de ce propriétaire pour cette fiche. Il pourra la renouveler à partir du {date}.",
+  "theOwnerHasnTEnteredTheirCode": "Le propriétaire n'a pas encore saisi son code. Vous pourrez ajouter d'autres événements ensuite.",
+  "thisOnboardingWasWithdrawnOrRejected": "Cette intégration a été retirée ou refusée : elle ne permet plus d'ajouter d'autres événements. Commencez plutôt une nouvelle intégration.",
+  "moreEventsCanBeAddedOnly": "D'autres événements ne peuvent être ajoutés que dans les {days, plural, one {# jour} other {# jours}} qui suivent la saisie du code par le propriétaire. Commencez une nouvelle intégration et envoyez-lui un nouveau code.",
+  "theOwnerSAccountCanTTake": "Le compte du propriétaire ne peut pas recevoir de nouvelles annonces pour le moment.",
+  "fieldOpsSmsEventAddedUnderYourCode": "Abonten : « {title} » est maintenant publié sur votre compte, comme convenu avec notre équipe. Voir : {link} Un problème ? Écrivez à support@abontenhub.com"
 }

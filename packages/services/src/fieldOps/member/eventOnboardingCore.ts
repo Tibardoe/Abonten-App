@@ -24,6 +24,7 @@ import {
   mapOnboarding,
   readProgramSettings,
 } from "../shared/onboardingRows";
+import { textOwnerAboutAddedEvent } from "../shared/ownerListingText";
 import { TIMELINE_NOTE } from "../shared/timelineNotes";
 
 // Onboarding an event works exactly like a place: the organiser proves the
@@ -318,6 +319,17 @@ export async function submitEventOnboardingCore(
       route: `/field/lead/review/${row.id}`,
     },
   );
+  // Added under the owner's earlier code: they get a text with the link, as
+  // no code told them about this one. Only on the first submission, not on
+  // a resubmission after the lead asked for changes.
+  if (row.consent_from_onboarding_id && row.status === "draft") {
+    await textOwnerAboutAddedEvent(supabase, {
+      onboardingId: row.id,
+      ownerUserId: row.owner_user_id,
+      ownerPhoneE164: row.owner_phone_e164,
+      eventId,
+    });
+  }
   logger.info(`fieldOps event onboarding submitted: ${eventId}`);
 
   const { data: fresh } = await supabase

@@ -128,8 +128,13 @@ export async function reviewOnboardingCore(
       (row.mode === "offline"
         ? "place_onboarding_offline"
         : "place_onboarding_online");
+    // An event added under the owner's earlier code earns nothing: one
+    // owner, one commission (@abonten/core/fieldOps/followUp). With no rule
+    // the commission step records nothing, and nothing is invented later.
     const [rule, settings, { data: campaign }] = await Promise.all([
-      liveRuleFor(supabase, row.campaign_id, activityKey),
+      row.consent_from_onboarding_id
+        ? Promise.resolve(null)
+        : liveRuleFor(supabase, row.campaign_id, activityKey),
       readProgramSettings(supabase),
       supabase
         .from("fieldops_campaign")

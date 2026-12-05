@@ -1381,7 +1381,8 @@
     "ownerCodeSent": "Owner code sent",
     "ownerVerified": "Owner verified their phone",
     "claimFiledFor": "Claim filed for {name}",
-    "eventListedFor": "Event listed for {date}"
+    "eventListedFor": "Event listed for {date}",
+    "addedUnderOwnerCode": "Added under the owner's earlier code"
   },
   "thatPlaceCouldNotBeFound": "That place could not be found. Pick another suggestion.",
   "confirmThisNumberWithA": "Confirm this number with the code we text to it. If you don't see where to enter a code, close the app and open it again to update it.",
@@ -1621,5 +1622,10 @@
   "youAlreadyManageThisPlace": "You already manage this place.",
   "disputeTooSoon": "Abonten staff have already reviewed your last request for this place. You can send a new one from {date}.",
   "tellUsHowTheBusinessIsYours": "Another account manages this place. Tell us how the business is yours.",
-  "thisOwnerMustWaitToClaimAgain": "Abonten staff turned down this owner's last request for that listing. They can ask again from {date}."
+  "thisOwnerMustWaitToClaimAgain": "Abonten staff turned down this owner's last request for that listing. They can ask again from {date}.",
+  "theOwnerHasnTEnteredTheirCode": "The owner hasn't entered their code yet. You can add more events once they have.",
+  "thisOnboardingWasWithdrawnOrRejected": "This onboarding was withdrawn or rejected, so it can't be used to add more events. Start a new onboarding instead.",
+  "moreEventsCanBeAddedOnly": "More events can be added only in the {days, plural, one {# day} other {# days}} after the owner entered their code. Start a new onboarding and send them a new code.",
+  "theOwnerSAccountCanTTake": "The owner's account can't take new listings right now.",
+  "fieldOpsSmsEventAddedUnderYourCode": "Abonten: \"{title}\" is now listed under your account, as agreed with our team. See it: {link} Not right? Write to support@abontenhub.com"
 }

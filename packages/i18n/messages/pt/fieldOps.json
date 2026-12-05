@@ -1,7 +1,7 @@
 {
   "aBusinessPlace": "Um negócio / local",
   "aCodeGoesToTheOwner": "É enviado um código para o telefone do proprietário. Ao introduzi-lo, ele aceita publicar o seu negócio no Abonten. Tem de ser o número dele, não o seu.",
-  "aCodeGoesToTheS": "{party, select, organiser {É enviado um código para o telefone do organizador.} other {É enviado um código para o telefone do proprietário.}} Ao introduzi-lo, essa pessoa aceita ser listada no Abonten. Tem de ser o número dela, não o seu.",
+  "aCodeGoesToTheS": "{party, select, organiser {É enviado um código para o telefone do organizador.} other {É enviado um código para o telefone do proprietário.}} Ao introduzi-lo, essa pessoa aceita ser listada no Abonten, incluindo outros eventos que lhe peça para adicionar nos {days, plural, one {# dia} other {# dias}} seguintes. Tem de ser o número dela, não o seu.",
   "aCommissionIsConfirmedAfterThe": "Uma comissão é confirmada após o período de retenção, quando uma verificação automática confirma que o negócio continua publicado e pertence ao proprietário que verificou o telefone. Os ganhos confirmados são pagos pelo escritório em lotes semanais.",
   "aMember": "um membro",
   "activeMembers": "Membros ativos",
@@ -53,7 +53,7 @@
   "businessesYouHaveOnboardedAndWhere": "Os negócios que integrou e em que ponto está cada um.",
   "by": "até {date}",
   "by2": " · até {date}",
-  "byEnteringTheCodeYouAgree": "Ao introduzir o código, aceita publicar o seu negócio no Abonten e os <link>Termos e Condições do Abonten</link>. Nada é cobrado.",
+  "byEnteringTheCodeYouAgree": "Ao introduzir o código, aceita os <link>Termos e Condições do Abonten</link> e publicar o seu negócio no Abonten, bem como os eventos que pedir à nossa equipa para adicionar nos {days, plural, one {# dia} other {# dias}} seguintes. Nada é cobrado.",
   "callBackLater": "Ligar mais tarde",
   "cancel": "Cancelar",
   "cancelAssignment": "Cancelar atribuição",
@@ -548,7 +548,7 @@
   "rejectOnboardingBody": "O membro é informado do motivo.",
   "yourEvent": "o seu evento",
   "teamMemberIsAddingYourEvent": "Um membro da equipa do Abonten está a adicionar o seu evento. Introduza o código enviado para {phone} para concordar. O evento será seu: inicie sessão com este telefone a qualquer momento para o gerir.",
-  "byEnteringTheCodeYouAgreeEvent": "Ao introduzir o código, aceita publicar o seu evento no Abonten e os <link>Termos e Condições do Abonten</link>. Nada é cobrado.",
+  "byEnteringTheCodeYouAgreeEvent": "Ao introduzir o código, aceita os <link>Termos e Condições do Abonten</link> e publicar o seu evento no Abonten, bem como outros eventos que pedir à nossa equipa para adicionar nos {days, plural, one {# dia} other {# dias}} seguintes. Nada é cobrado.",
   "iAgreeListMyEvent": "Concordo, publiquem o meu evento",
   "thankYouYourEventCanNow": "Obrigado. O seu evento já pode ser publicado no Abonten. Pode iniciar sessão a qualquer momento com este número de telefone para o gerir.",
   "cantEnterTheCodeHere": "Não consegue introduzir o código aqui? Responda à pessoa que lhe enviou este link com o código de 6 dígitos e ela termina por si.",
@@ -571,5 +571,10 @@
   "bookDirectlyToggle": "As pessoas reservam diretamente com o organizador (site ou WhatsApp), não no Abonten",
   "bookingLink": "Link de reserva",
   "bookingLinkPlaceholder": "site.com/bilhetes",
-  "bookingPriceFromGh": "Preço a partir de (GH₵, 0 se for grátis)"
+  "bookingPriceFromGh": "Preço a partir de (GH₵, 0 se for grátis)",
+  "thisOrganiser": "este organizador",
+  "moreEventsFromName": "Mais eventos de {name}?",
+  "noNewCodeNeededUntil": "Não é preciso outro código: {name} deu o acordo ao introduzir o código. Pode adicionar os outros eventos até {date}, e a pessoa recebe um SMS sempre que um é publicado.",
+  "addAnotherEventForName": "Adicionar outro evento para {name}",
+  "addedUnderTheOwnerSEarlier": "Adicionado com o código que o proprietário já introduziu: sem novo código e sem comissão."
 }

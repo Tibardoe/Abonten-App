@@ -3363,7 +3363,7 @@
   "fieldOps": {
     "aBusinessPlace": "60db56b9",
     "aCodeGoesToTheOwner": "d85f1d16",
-    "aCodeGoesToTheS": "839e1211",
+    "aCodeGoesToTheS": "9d805eb1",
     "aCommissionIsConfirmedAfterThe": "caaf375c",
     "aMember": "72089802",
     "activeMembers": "a17ecbe0",
@@ -3415,7 +3415,7 @@
     "businessesYouHaveOnboardedAndWhere": "f8c7bf4e",
     "by": "8698de78",
     "by2": "1f2ab242",
-    "byEnteringTheCodeYouAgree": "8a26c001",
+    "byEnteringTheCodeYouAgree": "44d00a91",
     "callBackLater": "f0cc3601",
     "cancel": "77dfd213",
     "cancelAssignment": "7b2ffd0b",
@@ -3904,7 +3904,7 @@
     "rejectOnboardingBody": "fda58af7",
     "yourEvent": "d834f72e",
     "teamMemberIsAddingYourEvent": "ef3b5ee5",
-    "byEnteringTheCodeYouAgreeEvent": "97087fb8",
+    "byEnteringTheCodeYouAgreeEvent": "f180c4f8",
     "iAgreeListMyEvent": "4087a9db",
     "thankYouYourEventCanNow": "7237a6a9",
     "cantEnterTheCodeHere": "34fd57f8",
@@ -3927,7 +3927,12 @@
     "bookDirectlyToggle": "0a9b677b",
     "bookingLink": "0c130c93",
     "bookingLinkPlaceholder": "4bc90c28",
-    "bookingPriceFromGh": "74a114e8"
+    "bookingPriceFromGh": "74a114e8",
+    "thisOrganiser": "1da24376",
+    "moreEventsFromName": "80c26ff5",
+    "noNewCodeNeededUntil": "a39a8005",
+    "addAnotherEventForName": "ef0d3722",
+    "addedUnderTheOwnerSEarlier": "0f248ce3"
   },
   "finances": {
     "account": "85dfa32c",
@@ -7795,6 +7800,7 @@
     "fieldOpsTimeline.ownerVerified": "fe3bd036",
     "fieldOpsTimeline.claimFiledFor": "e081bcd8",
     "fieldOpsTimeline.eventListedFor": "2f9f58e8",
+    "fieldOpsTimeline.addedUnderOwnerCode": "b3e715c1",
     "thatPlaceCouldNotBeFound": "601d120a",
     "confirmThisNumberWithA": "dcb94182",
     "safety.notAvailable": "edf922cb",
@@ -8025,7 +8031,12 @@
     "youAlreadyManageThisPlace": "5d9ce585",
     "disputeTooSoon": "8c0456e0",
     "tellUsHowTheBusinessIsYours": "f9952bfe",
-    "thisOwnerMustWaitToClaimAgain": "d10c7621"
+    "thisOwnerMustWaitToClaimAgain": "d10c7621",
+    "theOwnerHasnTEnteredTheirCode": "feb267c3",
+    "thisOnboardingWasWithdrawnOrRejected": "e028ef4f",
+    "moreEventsCanBeAddedOnly": "c9bbfdbc",
+    "theOwnerSAccountCanTTake": "f4f94cf8",
+    "fieldOpsSmsEventAddedUnderYourCode": "ddcad893"
   },
   "settings": {
     "aPushWhenSomeoneYouTapped": "ad478d7a",

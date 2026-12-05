@@ -1,7 +1,7 @@
 {
   "aBusinessPlace": "A business / place",
   "aCodeGoesToTheOwner": "A code goes to the owner's phone. By entering it they agree to list their business on Abonten. It must be their own number, not yours.",
-  "aCodeGoesToTheS": "A code goes to the {party, select, organiser {organiser} other {owner}}'s phone. By entering it they agree to list on Abonten. It must be their own number, not yours.",
+  "aCodeGoesToTheS": "A code goes to the {party, select, organiser {organiser} other {owner}}'s phone. By entering it they agree to list on Abonten, including any more events they ask you to add in the next {days, plural, one {# day} other {# days}}. It must be their own number, not yours.",
   "aCommissionIsConfirmedAfterThe": "A commission is confirmed after the holding period, once an automatic check confirms the business is still listed and owned by the owner who verified their phone. Confirmed earnings are paid out by the office in weekly batches.",
   "aMember": "a member",
   "activeMembers": "Active members",
@@ -53,7 +53,7 @@
   "businessesYouHaveOnboardedAndWhere": "Businesses you have onboarded and where each one stands.",
   "by": "by {date}",
   "by2": " · by {date}",
-  "byEnteringTheCodeYouAgree": "By entering the code you agree to list your business on Abonten and to the <link>Abonten Terms and Conditions</link>. Nothing is charged.",
+  "byEnteringTheCodeYouAgree": "By entering the code you agree to the <link>Abonten Terms and Conditions</link> and to list your business on Abonten, along with any events you ask our team member to add in the next {days, plural, one {# day} other {# days}}. Nothing is charged.",
   "callBackLater": "Call back later",
   "cancel": "Cancel",
   "cancelAssignment": "Cancel assignment",
@@ -548,7 +548,7 @@
   "rejectOnboardingBody": "The member is told why.",
   "yourEvent": "your event",
   "teamMemberIsAddingYourEvent": "An Abonten team member is adding your event. Enter the code sent to {phone} to agree. The event will belong to you: sign in with this phone any time to manage it.",
-  "byEnteringTheCodeYouAgreeEvent": "By entering the code you agree to list your event on Abonten and to the <link>Abonten Terms and Conditions</link>. Nothing is charged.",
+  "byEnteringTheCodeYouAgreeEvent": "By entering the code you agree to the <link>Abonten Terms and Conditions</link> and to list your event on Abonten, along with any other events you ask our team member to add in the next {days, plural, one {# day} other {# days}}. Nothing is charged.",
   "iAgreeListMyEvent": "I agree, list my event",
   "thankYouYourEventCanNow": "Thank you. Your event can now be listed on Abonten. You can sign in any time with this phone number to manage it.",
   "cantEnterTheCodeHere": "Can't enter the code here? Reply to the person who sent you this link with the 6-digit code and they'll finish it for you.",
@@ -571,5 +571,10 @@
   "bookDirectlyToggle": "People book directly with the organiser (their website or WhatsApp), not on Abonten",
   "bookingLink": "Booking link",
   "bookingLinkPlaceholder": "website.com/tickets",
-  "bookingPriceFromGh": "Price from (GH₵, 0 if free)"
+  "bookingPriceFromGh": "Price from (GH₵, 0 if free)",
+  "thisOrganiser": "this organiser",
+  "moreEventsFromName": "More events from {name}?",
+  "noNewCodeNeededUntil": "No new code needed: {name} agreed when they entered their code. You can add their other events until {date}, and they get a text each time one goes live.",
+  "addAnotherEventForName": "Add another event for {name}",
+  "addedUnderTheOwnerSEarlier": "Added under the owner's earlier code: no new code and no commission."
 }

@@ -4,8 +4,8 @@ purpose: How the event branch of the wizard works, the organizer-consent rule, a
 audience: Field members
 scope: /field/onboard/[id] (event branch)
 status: Approved
-version: 1.3
-lastReviewed: 2026-11-18
+version: 1.4
+lastReviewed: 2026-12-05
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: no
@@ -28,6 +28,16 @@ Choose the **event** branch when the person you meet runs events rather than a f
    - **Free events:** "People register and get a free ticket with a QR code" is ticked by default, so the organiser sees who is coming and checks them in. Untick it only for an open event with no list at the door.
 3. **Flyer** — uploaded under your signed folder (a flyer from anywhere else is refused).
 4. **Submit** — the event is created through the normal event path **under the organizer's account**; the onboarding is submitted for the lead's review.
+
+## More events from the same organizer (one code)
+
+An organizer who entered the code once has agreed to list with Abonten, and a busy person who gave you two minutes is hard to reach a second time. So for **30 days** after they entered their code you can add their other events without a new code:
+
+1. Open the first onboarding (Submissions › the event) and press **Add another event for <name>**. The box under it says until when you can.
+2. The wizard opens on the event step: the organizer is already confirmed. Fill in the event and flyer and submit as usual.
+3. The organizer gets a text with the link to each event you add this way ("… is now listed under your account, as agreed with our team"), so they always know what was listed for them.
+
+Rules: only events the organizer asked you to list (send them a preview first, as always); only from your own onboardings, in the same territory, while you still have an assignment there; never from an onboarding that was withdrawn or rejected. After 30 days, start a new onboarding and send a new code. Each added event is its own onboarding: your lead reviews it like any other, and it **earns no commission** (one organizer, one commission).
 
 ## Commission timing
 

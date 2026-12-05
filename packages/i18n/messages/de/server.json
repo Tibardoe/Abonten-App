@@ -720,7 +720,8 @@
     "eventListedFor": "Event eingetragen für {date}",
     "ownerCodeSent": "Code an den Inhaber gesendet",
     "ownerVerified": "Der Inhaber hat sein Telefon bestätigt",
-    "started": "Begonnen"
+    "started": "Begonnen",
+    "addedUnderOwnerCode": "Mit dem bereits eingegebenen Code des Inhabers hinzugefügt"
   },
   "flyerUploadFailed": "Flyer-Upload fehlgeschlagen.",
   "flyerUploadToCloudinaryFailed": "Flyer-Upload zu Cloudinary fehlgeschlagen.",
@@ -1621,5 +1622,10 @@
   "youAlreadyManageThisPlace": "Du verwaltest diesen Ort bereits.",
   "disputeTooSoon": "Das Abonten-Team hat deine letzte Anfrage für diesen Ort bereits geprüft. Ab dem {date} kannst du eine neue senden.",
   "tellUsHowTheBusinessIsYours": "Ein anderes Konto verwaltet diesen Ort. Erkläre uns, warum der Betrieb dir gehört.",
-  "thisOwnerMustWaitToClaimAgain": "Das Abonten-Team hat die letzte Anfrage dieses Inhabers für diesen Eintrag abgelehnt. Ab dem {date} kann er sie erneut stellen."
+  "thisOwnerMustWaitToClaimAgain": "Das Abonten-Team hat die letzte Anfrage dieses Inhabers für diesen Eintrag abgelehnt. Ab dem {date} kann er sie erneut stellen.",
+  "theOwnerHasnTEnteredTheirCode": "Der Inhaber hat seinen Code noch nicht eingegeben. Weitere Events kannst du danach hinzufügen.",
+  "thisOnboardingWasWithdrawnOrRejected": "Diese Aufnahme wurde zurückgezogen oder abgelehnt und kann nicht für weitere Events genutzt werden. Beginne stattdessen eine neue Aufnahme.",
+  "moreEventsCanBeAddedOnly": "Weitere Events können nur in den {days, plural, one {# Tag} other {# Tagen}} nach der Code-Eingabe des Inhabers hinzugefügt werden. Beginne eine neue Aufnahme und sende ihm einen neuen Code.",
+  "theOwnerSAccountCanTTake": "Das Konto des Inhabers kann gerade keine neuen Einträge annehmen.",
+  "fieldOpsSmsEventAddedUnderYourCode": "Abonten: „{title}“ ist jetzt in deinem Konto eingetragen, wie mit unserem Team vereinbart. Ansehen: {link} Stimmt etwas nicht? Schreib an support@abontenhub.com"
 }

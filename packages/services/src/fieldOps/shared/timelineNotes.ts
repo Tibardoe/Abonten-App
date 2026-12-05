@@ -13,6 +13,8 @@ export const TIMELINE_NOTE = {
   started: "Started",
   ownerCodeSent: "Owner code sent",
   ownerVerified: "Owner verified their phone",
+  /** More events with one code: no new code was sent for this one. */
+  addedUnderOwnerCode: "Added under the owner's earlier code",
   claimFiledFor: (placeName: string) => `Claim filed for ${placeName}`,
   /** `day` is the event's start as YYYY-MM-DD. */
   eventListedFor: (day: string) => `Event listed for ${day}`,
@@ -47,6 +49,8 @@ export function wordTimelineNote(note: string | null): string | null {
     return tr("fieldOpsTimeline.ownerCodeSent");
   if (note === TIMELINE_NOTE.ownerVerified)
     return tr("fieldOpsTimeline.ownerVerified");
+  if (note === TIMELINE_NOTE.addedUnderOwnerCode)
+    return tr("fieldOpsTimeline.addedUnderOwnerCode");
   const claim = note.match(CLAIM_FILED);
   if (claim) return tr("fieldOpsTimeline.claimFiledFor", { name: claim[1] });
   const event = note.match(EVENT_LISTED);

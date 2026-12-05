@@ -720,7 +720,8 @@
     "eventListedFor": "Evento publicado para el {date}",
     "ownerCodeSent": "Código enviado al propietario",
     "ownerVerified": "El propietario verificó su teléfono",
-    "started": "Iniciado"
+    "started": "Iniciado",
+    "addedUnderOwnerCode": "Añadido con el código que el propietario ya introdujo"
   },
   "flyerUploadFailed": "La subida del cartel falló.",
   "flyerUploadToCloudinaryFailed": "La subida del cartel a Cloudinary falló.",
@@ -1621,5 +1622,10 @@
   "youAlreadyManageThisPlace": "Ya gestionas este lugar.",
   "disputeTooSoon": "El equipo de Abonten ya revisó tu última solicitud para este lugar. Podrás enviar una nueva a partir del {date}.",
   "tellUsHowTheBusinessIsYours": "Otra cuenta gestiona este lugar. Cuéntanos por qué el negocio es tuyo.",
-  "thisOwnerMustWaitToClaimAgain": "El equipo de Abonten rechazó la última solicitud de este propietario para esa ficha. Podrá volver a pedirla a partir del {date}."
+  "thisOwnerMustWaitToClaimAgain": "El equipo de Abonten rechazó la última solicitud de este propietario para esa ficha. Podrá volver a pedirla a partir del {date}.",
+  "theOwnerHasnTEnteredTheirCode": "El propietario aún no ha introducido su código. Podrás añadir más eventos cuando lo haga.",
+  "thisOnboardingWasWithdrawnOrRejected": "Esta incorporación se retiró o se rechazó, así que no sirve para añadir más eventos. Empieza una incorporación nueva.",
+  "moreEventsCanBeAddedOnly": "Solo se pueden añadir más eventos en los {days, plural, one {# día} other {# días}} siguientes a que el propietario introdujera su código. Empieza una incorporación nueva y envíale un código nuevo.",
+  "theOwnerSAccountCanTTake": "La cuenta del propietario no puede recibir anuncios nuevos en este momento.",
+  "fieldOpsSmsEventAddedUnderYourCode": "Abonten: «{title}» ya está publicado en tu cuenta, como acordaste con nuestro equipo. Míralo: {link} ¿Algo no está bien? Escribe a support@abontenhub.com"
 }

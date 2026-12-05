@@ -79,7 +79,9 @@ export default function EventOnboardingWizard({
   const confirm = useConfirm();
   const router = useRouter();
   const [pending, start] = useTransition();
-  const [step, setStep] = useState(1);
+  // An event added under the owner's earlier code has nothing to do on the
+  // organiser step: it opens on the event.
+  const [step, setStep] = useState(o.consentFromOnboardingId ? 2 : 1);
   const [ownerVerified, setOwnerVerified] = useState(o.ownerVerified);
   const [ownerName, setOwnerName] = useState(o.ownerFullName ?? "");
   const [ownerPhone, setOwnerPhone] = useState("");

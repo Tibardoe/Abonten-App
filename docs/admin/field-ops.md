@@ -4,8 +4,8 @@ purpose: The console side of the field programme — campaigns, regions, teams, 
 audience: field_ops_manager, operations, finance_admin (approve/pay), super_admin
 scope: /field-ops/*
 status: Approved
-version: 1.1
-lastReviewed: 2026-11-16
+version: 1.2
+lastReviewed: 2026-12-05
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: no
@@ -41,4 +41,4 @@ Settings › "Programme switched on" (off = `/field` becomes 404, no submissions
 
 ## Boundaries the code enforces
 
-Team members are never admins (`addTeamMemberCore` refuses); an owner is never a team member (DB CHECK + `fieldops_phone_belongs_to_member`); nothing a worker does moves money; the commission ledger has no DELETE grant at all.
+Team members are never admins (`addTeamMemberCore` refuses); an owner is never a team member (DB CHECK + `fieldops_phone_belongs_to_member`); nothing a worker does moves money; the commission ledger has no DELETE grant at all. An onboarding marked "Added under the owner's earlier code" (`consent_from_onboarding_id`) was added within 30 days of the owner's code without a new one: the owner was texted the link, and it earns no commission ([architecture](../architecture/field-ops.md#more-events-with-one-code-2026-12-05)).

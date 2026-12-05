@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { toE164 } from "@/fieldOps/lib/wizardStorage";
 import { useToast } from "@/hooks/useToast";
 import { actionUnreachable } from "@/utils/actionUnreachable";
+import { FOLLOW_UP_WINDOW_DAYS } from "@abonten/core/fieldOps/followUp";
 import { DEFAULT_PHONE_OTP_CODE_LENGTH } from "@abonten/core/otpConstants";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
@@ -113,7 +114,7 @@ export default function OwnerVerificationStep({
   return (
     <>
       <p className="text-sm text-muted-foreground">
-        {t("aCodeGoesToTheS", { party })}
+        {t("aCodeGoesToTheS", { party, days: FOLLOW_UP_WINDOW_DAYS })}
       </p>
       <div className="grid gap-3 md:grid-cols-2">
         <div className="flex flex-col gap-1">

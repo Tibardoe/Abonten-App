@@ -2532,6 +2532,20 @@ export function createApiClient(options: ApiClientOptions) {
         );
       },
       /**
+       * Another event for this onboarding's owner, under the code they
+       * already entered: no new code, for 30 days after it, and no
+       * commission (@abonten/core/fieldOps/followUp).
+       */
+      startFollowUpOnboarding(
+        onboardingId: string,
+        body: { campaignId: string; clientRequestId?: string },
+      ) {
+        return request<FieldOpsOnboardingResult>(
+          `/api/mobile/field-ops/onboardings/${encodeURIComponent(onboardingId)}/follow-up`,
+          { method: "POST", body, auth: true },
+        );
+      },
+      /**
        * The caller's own commission lines and money totals. Read-only:
        * amounts and statuses are set by the eligibility sweep.
        */
