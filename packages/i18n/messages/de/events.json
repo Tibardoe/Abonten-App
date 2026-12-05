@@ -635,6 +635,7 @@
   "ticketOptionsIntro": "Kostenloser Eintritt, ein einzelnes kostenpflichtiges Ticket, mehrere Ticketkategorien, oder die Leute buchen direkt bei dir.",
   "eventPhotos": {
     "title": "Fotos",
+    "count": "{count, plural, one {# Foto} other {# Fotos}}",
     "flyer": "Flyer",
     "pastEdition": "Frühere Ausgabe",
     "flyerAlt": "Flyer von {title}",

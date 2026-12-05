@@ -128,6 +128,7 @@
   "closeCheckout": "Fechar a compra",
   "closeImageViewer": "Fechar o visualizador de imagens",
   "closePhotoViewer": "Fechar o visualizador de fotos",
+  "photoPosition": "{current, number} de {total, number}",
   "collapsePaymentSection": "Recolher a secção de pagamento",
   "comingInALaterPhase": "Disponível numa fase posterior.",
   "completeYourPaymentInTheSecure": "Conclua o seu pagamento na janela de pagamento segura…",

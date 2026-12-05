@@ -32,6 +32,7 @@ import {
   NextEditionBanner,
   useEventEditions,
 } from "@/features/events/EventEditions";
+import { EventPosterStage } from "@/features/events/EventPosterStage";
 import { EventShowsPicker } from "@/features/events/EventShowsPicker";
 import { GroupPricesNote } from "@/features/events/GroupPricesNote";
 import { useMarket } from "@/features/markets/MarketProvider";
@@ -264,39 +265,19 @@ export default function EventDetailScreen() {
 
   const { event, attendanceCount, organizerRating } = data;
   const organizerGone = isDeletedAccount(event.user_info?.username);
-  const flyer =
-    event.flyer_public_id && event.flyer_version
-      ? buildCloudinaryUrl(event.flyer_public_id, event.flyer_version, {
-          width: 900,
-          height: 540,
-        })
-      : null;
-  // Photos besides the flyer (docs/architecture/event-photos.md): the whole
-  // flyer first (the header crops it), then the organizer's photos.
+  // Photos besides the flyer (docs/architecture/event-photos.md). The
+  // flyer is not repeated among them: the poster stage shows it whole.
   const eventPhotos = readEventPhotos(event.event_photo);
-  const galleryPhotos: GalleryPhoto[] = [
-    ...(event.flyer_public_id && event.flyer_version
-      ? [
-          {
-            id: `flyer-${event.flyer_public_id}`,
-            public_id: event.flyer_public_id,
-            version: event.flyer_version,
-            badge: t("eventPhotos.flyer"),
-            label: t("eventPhotos.flyerAlt", { title: event.title }),
-          },
-        ]
-      : []),
-    ...eventPhotos.map((p) => ({
-      id: p.publicId,
-      public_id: p.publicId,
-      version: p.version,
-      badge: p.kind === "past_edition" ? t("eventPhotos.pastEdition") : null,
-      label:
-        p.kind === "past_edition"
-          ? t("eventPhotos.pastEditionAlt", { title: event.title })
-          : t("eventPhotos.photoAlt", { title: event.title }),
-    })),
-  ];
+  const galleryPhotos: GalleryPhoto[] = eventPhotos.map((p) => ({
+    id: p.publicId,
+    public_id: p.publicId,
+    version: p.version,
+    badge: p.kind === "past_edition" ? t("eventPhotos.pastEdition") : null,
+    label:
+      p.kind === "past_edition"
+        ? t("eventPhotos.pastEditionAlt", { title: event.title })
+        : t("eventPhotos.photoAlt", { title: event.title }),
+  }));
   // The card-size flyer (EventCard's exact URL) is usually already on disk:
   // it stands in while the large one loads, and offline it is the picture.
   const flyerPlaceholder =
@@ -464,64 +445,35 @@ export default function EventDetailScreen() {
         contentContainerClassName="pb-12"
         refreshControl={<Refresher onRefresh={() => refetch()} />}
       >
-        {/* Hero */}
-        <View className="relative h-72 bg-muted">
-          {flyer ? (
-            <Image
-              source={{ uri: flyer }}
-              placeholder={
-                flyerPlaceholder ? { uri: flyerPlaceholder } : undefined
-              }
-              placeholderContentFit="cover"
-              style={{ width: "100%", height: "100%" }}
-              contentFit="cover"
-              transition={150}
-            />
-          ) : (
-            <View className="flex-1 items-center justify-center">
-              <Icon name="image-outline" size={28} tone="muted" />
-            </View>
-          )}
-          <View
-            className="absolute inset-x-0 bottom-0 h-2/3"
-            style={{ backgroundColor: "rgba(0,0,0,0.32)" }}
-          />
-          <View
-            className="absolute inset-x-0 bottom-0 h-1/3"
-            style={{ backgroundColor: "rgba(0,0,0,0.34)" }}
-          />
-          <View className="absolute inset-x-0 bottom-0 gap-2 p-4">
-            <AppText
-              className="text-[24px] font-bold text-white"
-              style={{
-                textShadowColor: "rgba(0,0,0,0.5)",
-                textShadowRadius: 8,
-              }}
-              numberOfLines={3}
-            >
-              {event.title}
-            </AppText>
-            <View className="flex-row flex-wrap items-center gap-2">
-              <View className="flex-row items-center gap-1 rounded-full bg-black/40 px-3 py-1">
-                <Icon name="pricetag" size={13} color="#fff" />
-                <AppText className="text-[12px] font-semibold text-white">
-                  {priceLabel}
-                  {approxPrice ? ` · ${approxPrice}` : ""}
-                </AppText>
-              </View>
-              {attendanceCount > 0 ? (
-                <View className="flex-row items-center gap-1 rounded-full bg-black/40 px-3 py-1">
-                  <Icon name="people" size={13} color="#fff" />
-                  <AppText className="text-[12px] font-semibold text-white">
-                    {t("going", {
-                      count: attendanceCount,
-                    })}
-                  </AppText>
-                </View>
-              ) : null}
-            </View>
-          </View>
-        </View>
+        {/* The flyer, whole, on its own colours */}
+        <EventPosterStage
+          title={event.title}
+          category={
+            event.event_category
+              ? eventCategoryLabel(tc, event.event_category)
+              : null
+          }
+          when={[when.date, when.time].filter(Boolean).join(" · ")}
+          where={event.place?.name ?? address ?? null}
+          priceLabel={
+            approxPrice ? `${priceLabel} · ${approxPrice}` : priceLabel
+          }
+          goingLabel={
+            attendanceCount > 0 ? t("going", { count: attendanceCount }) : null
+          }
+          soldOutLabel={soldOut ? t("soldOut") : null}
+          flyer={
+            event.flyer_public_id && event.flyer_version
+              ? {
+                  publicId: event.flyer_public_id,
+                  version: event.flyer_version,
+                  label: t("eventPhotos.flyerAlt", { title: event.title }),
+                }
+              : null
+          }
+          flyerPlaceholder={flyerPlaceholder}
+          photos={galleryPhotos}
+        />
 
         {canceled || salesClosed ? (
           <View className="mx-4 mt-4 rounded-lg border border-destructive/40 bg-muted px-3 py-2">

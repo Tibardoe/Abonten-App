@@ -635,6 +635,7 @@
   "ticketOptionsIntro": "Free entry, a single paid ticket, several ticket categories, or people book directly with you.",
   "eventPhotos": {
     "title": "Photos",
+    "count": "{count, plural, one {# photo} other {# photos}}",
     "flyer": "Flyer",
     "pastEdition": "Past edition",
     "flyerAlt": "Flyer of {title}",

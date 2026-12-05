@@ -16,6 +16,10 @@ complianceReviewRequired: no
 
 Format: `YYYY-MM-DD · area · change · (doc versions affected)`.
 
+## 2026-12-05 — Event page: the flyer whole, bigger photos
+
+- The founder: the event page's photos were small and the flyer could look more modern. The event page (website and app) now opens on a **poster stage**, the flyer whole at its own shape on a blurred copy of itself, instead of a banner that cropped a tall poster to a strip. Photos (event, "Last time", and place pages) show whole in a row at one height, and the website's photo viewer says where you are and lets you jump between photos. Also fixed: on a phone, an event with many dates made the website's event page wider than the screen. Docs: `architecture/event-photos.md` 1.2.
+
 ## 2026-12-05 — Event videos and "Last time"
 
 - Parts 2 and 3 of the founder's "more than one flyer" idea. The event page (website and app) shows a **Videos** row of the Spotlights linked to the event, and organizers get "Post a video for this event", which opens the composer with the event linked. An organizer can name an event's **Last edition** (one of their own earlier events, likeliest first): the new page shows how the last one went (date, rating, photos, its reviews' photos, its videos) and the old page says "This event is back!" with a link. Migration `20261205190000_event_previous_edition`. Docs: new `architecture/event-videos-and-last-time.md`; `architecture/event-photos.md`; help `organizers/creating-and-publishing-events` (all five languages).

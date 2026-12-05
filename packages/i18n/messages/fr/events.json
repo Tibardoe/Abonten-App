@@ -635,6 +635,7 @@
   "ticketOptionsIntro": "Entrée gratuite, billet payant unique, plusieurs catégories de billets, ou réservation directe auprès de vous.",
   "eventPhotos": {
     "title": "Photos",
+    "count": "{count, plural, one {# photo} other {# photos}}",
     "flyer": "Affiche",
     "pastEdition": "Édition passée",
     "flyerAlt": "Affiche de {title}",

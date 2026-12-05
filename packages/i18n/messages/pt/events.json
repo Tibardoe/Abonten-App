@@ -635,6 +635,7 @@
   "ticketOptionsIntro": "Entrada gratuita, um único bilhete pago, várias categorias de bilhetes, ou as pessoas reservam diretamente consigo.",
   "eventPhotos": {
     "title": "Fotos",
+    "count": "{count, plural, one {# foto} other {# fotos}}",
     "flyer": "Cartaz",
     "pastEdition": "Edição anterior",
     "flyerAlt": "Cartaz de {title}",

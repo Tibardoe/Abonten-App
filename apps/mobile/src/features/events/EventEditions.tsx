@@ -109,7 +109,7 @@ export function LastTimeSection({ previous }: { previous: PreviousEdition }) {
             .join(" · ")}
         </AppText>
       </Pressable>
-      {photos.length > 0 ? <PhotoGallery photos={photos} /> : null}
+      {photos.length > 0 ? <PhotoGallery photos={photos} height={160} /> : null}
       <EventSpotlightStrip
         eventId={previous.id}
         title={t("lastTime.videos")}

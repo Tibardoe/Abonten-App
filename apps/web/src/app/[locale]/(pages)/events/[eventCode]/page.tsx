@@ -21,6 +21,7 @@ import EventPhotoGallery from "@/events/molecules/EventPhotoGallery";
 import EventShowsPicker from "@/events/molecules/EventShowsPicker";
 import NextEditionBanner from "@/events/molecules/NextEditionBanner";
 import EventLastTimeSection from "@/events/organisms/EventLastTimeSection";
+import EventPosterStage from "@/events/organisms/EventPosterStage";
 import { languageAlternates } from "@/i18n/alternates";
 import { MessageSubjectButton } from "@/messaging/components/MessageSubjectButton";
 import { loadReviewPreview } from "@/reviews/loadReviews";
@@ -59,7 +60,6 @@ import { notFound } from "next/navigation";
 import { FiArrowUpRight } from "react-icons/fi";
 import { IoLocationOutline } from "react-icons/io5";
 import { MdOutlineDateRange } from "react-icons/md";
-import { PiTicketBold } from "react-icons/pi";
 
 import JsonLd from "@/components/atoms/JsonLd";
 import IdentityCheckedBadge from "@/identity/molecules/IdentityCheckedBadge";
@@ -466,43 +466,37 @@ export default async function page({
     <div className="bg-background">
       {structuredData ? <JsonLd data={structuredData} /> : null}
       <EventViewLogger eventId={event.id} />
-      {/* Hero Section */}
-      <div className="relative h-72 md:h-[500px] bg-muted overflow-hidden md:rounded-2xl">
-        <Image
-          src={buildCloudinaryUrl(event.flyer_public_id, event.flyer_version, {
-            width: 1280,
-            height: 500,
-          })}
-          alt={event.title}
-          fill
-          className="object-cover object-center"
-          priority
-          sizes="(max-width: 768px) 100vw, 80vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-overlay/85 via-overlay/40 to-transparent" />
-
-        <div className="absolute bottom-0 left-0 right-0 p-4 md:p-8 space-y-2 md:space-y-4">
-          <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white drop-shadow-2xl text-balance">
-            {event.title}
-          </h1>
-          <div className="flex flex-wrap gap-2 items-center">
-            <span className="px-3 py-1.5 md:px-4 md:py-2 bg-black/30 backdrop-blur-sm rounded-full text-white flex items-center gap-2 text-sm md:text-base">
-              <PiTicketBold className="text-white/80" />
-              <span>{priceLabel}</span>
-            </span>
-            <span className="px-3 py-1.5 md:px-4 md:py-2 bg-black/30 backdrop-blur-sm rounded-full text-white flex items-center gap-2 text-sm md:text-base">
-              <MdOutlineDateRange className="text-white/80" />
-              <span>{eventDateAndTime.date}</span>
-            </span>
-            <EventAttendanceHeroBadges
-              eventId={event.id}
-              capacity={event.capacity}
-              ticketTypes={event.ticket_type}
-              initialCount={attendanceCount}
-            />
-          </div>
-        </div>
-      </div>
+      {/* The flyer, whole, on its own colours (EventPosterStage) */}
+      <EventPosterStage
+        title={event.title}
+        category={
+          event.event_category
+            ? eventCategoryLabel(tc, event.event_category)
+            : null
+        }
+        when={[eventDateAndTime.date, eventDateAndTime.time]
+          .filter(Boolean)
+          .join(" · ")}
+        where={event.place?.name ?? address.full_address ?? ""}
+        priceLabel={priceLabel}
+        badges={
+          <EventAttendanceHeroBadges
+            eventId={event.id}
+            capacity={event.capacity}
+            ticketTypes={event.ticket_type}
+            initialCount={attendanceCount}
+          />
+        }
+        flyer={
+          event.flyer_public_id && event.flyer_version
+            ? {
+                publicId: event.flyer_public_id,
+                version: event.flyer_version,
+              }
+            : null
+        }
+        photos={photos}
+      />
 
       {/* A cancelled, ended or started event says so above the fold, not
           only on the ticket button. */}
@@ -519,9 +513,10 @@ export default async function page({
       {/* Main Content. One grid: on phones everything stacks with the ticket
           panel straight after the organizer, so buying never needs a long
           scroll; on wide screens the panel is a sticky right-hand column
-          beside the details. */}
+          beside the details. grid-cols-1 (a column that may shrink) keeps a
+          long row of dates from widening the page past a phone's screen. */}
       <div className="max-w-7xl mx-auto px-2 lg:px-8 py-6 md:py-10">
-        <div className="grid items-start gap-4 md:gap-6 lg:grid-cols-3 lg:gap-8">
+        <div className="grid grid-cols-1 items-start gap-4 md:gap-6 lg:grid-cols-3 lg:gap-8">
           {/* Organizer Card. An organizer whose account was deleted is a
               "Former Abonten member": no profile link, no Message. */}
           <section className="lg:col-span-2 bg-card text-card-foreground rounded-xl p-4 md:p-6 shadow-sm">
@@ -744,18 +739,7 @@ export default async function page({
               <SectionTitle className="mb-3 md:mb-4 text-card-foreground">
                 {t("eventPhotos.title")}
               </SectionTitle>
-              <EventPhotoGallery
-                title={event.title}
-                flyer={
-                  event.flyer_public_id && event.flyer_version
-                    ? {
-                        publicId: event.flyer_public_id,
-                        version: event.flyer_version,
-                      }
-                    : null
-                }
-                photos={photos}
-              />
+              <EventPhotoGallery title={event.title} photos={photos} />
             </section>
           ) : null}
 

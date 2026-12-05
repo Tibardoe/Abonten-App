@@ -1,16 +1,13 @@
 "use client";
 
-import ReviewPhotoLightbox from "@/components/molecules/ReviewPhotoLightbox";
+import PhotoStrip from "@/components/molecules/PhotoStrip";
 import EventSpotlightRow from "@/spotlight/organisms/EventSpotlightRow";
-import { buildCloudinaryUrl } from "@abonten/core/cloudinaryUrl";
 import { getFormattedEventDate } from "@abonten/core/dateFormatter";
 import type { PreviousEdition } from "@abonten/core/eventEditions";
 import { formatRating } from "@abonten/core/i18n/format";
 import { eventPath } from "@abonten/core/seo/paths";
 import { useLocale, useTranslations } from "next-intl";
-import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 
 // "Last time" on an event page (docs/architecture/
 // event-videos-and-last-time.md): the previous edition the organizer named,
@@ -22,9 +19,7 @@ export default function EventLastTimeSection({
   previous: PreviousEdition;
 }) {
   const t = useTranslations("events");
-  const tc = useTranslations("common");
   const locale = useLocale();
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const date = previous.firstStart
     ? getFormattedEventDate(
@@ -40,6 +35,7 @@ export default function EventLastTimeSection({
     id: p.publicId,
     public_id: p.publicId,
     version: p.version,
+    alt,
   }));
 
   return (
@@ -68,31 +64,7 @@ export default function EventLastTimeSection({
         </div>
       </div>
 
-      {items.length > 0 ? (
-        <ul className="grid grid-cols-4 gap-2 sm:grid-cols-6">
-          {items.map((item, index) => (
-            <li key={item.id}>
-              <button
-                type="button"
-                onClick={() => setOpenIndex(index)}
-                aria-label={`${alt}. ${tc("viewPhotoLarger")}`}
-                className="relative block w-full aspect-square overflow-hidden rounded-lg border border-border bg-muted"
-              >
-                <Image
-                  src={buildCloudinaryUrl(item.public_id, item.version, {
-                    width: 240,
-                    height: 240,
-                  })}
-                  alt={alt}
-                  fill
-                  sizes="120px"
-                  className="object-cover"
-                />
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      {items.length > 0 ? <PhotoStrip photos={items} size="sm" /> : null}
 
       <EventSpotlightRow
         eventId={previous.id}
@@ -106,15 +78,6 @@ export default function EventLastTimeSection({
       >
         {t("lastTime.seeIt")}
       </Link>
-
-      {openIndex !== null && (
-        <ReviewPhotoLightbox
-          photos={items}
-          startIndex={openIndex}
-          onClose={() => setOpenIndex(null)}
-          alts={items.map(() => alt)}
-        />
-      )}
     </div>
   );
 }
