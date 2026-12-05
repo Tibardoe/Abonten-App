@@ -4,7 +4,7 @@ purpose: How an event shows up to eight photos besides its flyer (about this eve
 audience: Engineering, operations and support
 scope: public.event_photo and public.event_photos_set (migration 20261205150000); @abonten/core/eventPhotos; @abonten/services/events/eventPhotosCore; the website's Manage page, event page and Field Ops event wizard; the app's event screen and organizer Photos screen; Admin › Events.
 status: Review required
-version: 1.0
+version: 1.1
 lastReviewed: 2026-12-05
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
@@ -29,6 +29,7 @@ complianceReviewRequired: no
 |---|---|---|
 | The organizer, or a team member with `events.manage` | Website: Manage › the event › Details › **Photos besides the flyer**. App: Organizer › the event › **Photos besides the flyer** (`organizer/events/[eventId]/photos`). | `event_photos/<acting account>/` |
 | A Field Ops member, for the organizer | Website Field Ops event wizard, Flyer step › **More photos (optional)** | `event_photos/<member>/` |
+| The same member, after the event is live | Field Ops › Submissions › the event onboarding › **Photos besides the flyer** (`FieldOpsEventPhotosCard`), while the organizer's code still covers the member's work (30 days, `canAddFollowUp`), on the member's own onboarding, while the event is still the organizer's. The member may remove only the photos they added; the organizer's own stay. | `event_photos/<member>/` |
 
 Uploads go straight from the device to Cloudinary with a signed upload (kind `event_photo`: `getEventPhotoUploadSignature`, the app's `/api/mobile/uploads/signature`, images only, 10 MB checked on the device). The person adding photos must tick that they may use them and that the people in them would be happy to see them on Abonten (Field Ops: that the organizer gave them and agreed). The event creation forms do not take photos yet: they are added once the event exists.
 
@@ -48,6 +49,7 @@ The legacy `event_media` table is unused and untouched.
 
 - `listEventPhotosForManageCore(callerClient, accountId, eventId)` and `saveEventPhotosCore(callerClient, accountId, personId, { eventId, photos, rightsConfirmed })`: the event is read with the caller's own client and `organizer_id = acting account` (like complimentary tickets), the account must not be restricted, a photo not yet on the event must be in the acting account's folder (`isUploadedBy`), and adding one needs `rightsConfirmed`. The list is written by `event_photos_set`; each photo taken off is deleted from Cloudinary through `destroyAssetIfUnused` (`event_photo.public_id` is in `media/assetReferences`).
 - `addFieldOpsEventPhotosCore`: `submitEventOnboardingCore` checks the photos before creating the event (folder, count, rights) and saves them right after; a failure there is logged and the organizer can add them from Manage.
+- `fieldOps/member/eventPhotosMemberCore` (`listOnboardedEventPhotosCore`, `saveOnboardedEventPhotosCore`): the member adds photos after submission through the same `writeEventPhotos`; a save that drops a photo someone else added is refused. Web actions `listFieldOpsEventPhotos` / `saveFieldOpsEventPhotos`; `GET`/`PUT /api/mobile/field-ops/onboardings/:id/photos`.
 - Deleting an event (`deleteEvent`) deletes its photo files with the flyer.
 
 Transports: web actions `listEventPhotos`, `saveEventPhotos`, `getEventPhotoUploadSignature`; `GET`/`PUT /api/mobile/organizer/events/:eventId/photos` (`api.organizer.eventPhotos` / `saveEventPhotos`).
@@ -64,4 +66,4 @@ Legal register **F7** (consent of people in crowd photos, photos of children, th
 
 - `packages/core/src/eventPhotos.test.ts` — order, kinds, the limit, the uploader's folder.
 - `packages/services/src/__integration__/event-photos.integration.test.ts` — saving in order and the public read, rights / folder / organizer / limit refusals, no direct writes, reorder and the file of a removed photo, staff hide / remove / restore and what the organizer's save does around them.
-- `fieldops-events-claims.integration.test.ts` — Field Ops photos saved with the event, refused without the rights or from another folder.
+- `fieldops-events-claims.integration.test.ts` — Field Ops photos saved with the event, refused without the rights or from another folder; added after the event is live, never removing the organizer's, refused to another member and past the window.

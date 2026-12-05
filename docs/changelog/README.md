@@ -16,6 +16,10 @@ complianceReviewRequired: no
 
 Format: `YYYY-MM-DD · area · change · (doc versions affected)`.
 
+## 2026-12-05 — Field Ops: add photos to an event already listed
+
+- The founder: a Field Ops member could add an organiser's photos only while listing the event. The submission page of an event onboarding now has **Photos besides the flyer**: the member adds the photos the organiser gave for 30 days after the organiser's code, and may remove only the ones they added. No migration. Docs: `architecture/event-photos.md` 1.1, `field-operations/onboarding-organizers-and-events.md` 1.6.
+
 ## 2026-12-05 — Event photos besides the flyer
 
 - The founder: an organizer has more to show than one flyer (what the last edition looked like, the venue, the lineup). An event can now carry up to 8 photos besides its flyer, each "About this event" or "From a past edition", shown in a Photos section on the event page (website and app, the whole flyer first) and nowhere else (lists, share images and Weekly keep the flyer). Organizers and team members add them on the Manage page (website) or Organizer › the event › Photos besides the flyer (app); Field Ops members can add the photos an organizer gave them in the event wizard. Staff hide, remove or restore one photo in Admin › Events. Migration `20261205150000_event_photos`. Docs: new `architecture/event-photos.md`; legal register F7; `architecture/data-model-overview.md`; `field-operations/onboarding-organizers-and-events.md` 1.5; help `organizers/creating-and-publishing-events` (all five languages).

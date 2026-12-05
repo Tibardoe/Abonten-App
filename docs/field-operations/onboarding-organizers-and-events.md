@@ -4,7 +4,7 @@ purpose: How the event branch of the wizard works, the organizer-consent rule, a
 audience: Field members
 scope: /field/onboard/[id] (event branch)
 status: Approved
-version: 1.5
+version: 1.6
 lastReviewed: 2026-12-05
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
@@ -27,7 +27,7 @@ Choose the **event** branch when the person you meet runs events rather than a f
    - **Paid events:** one price, or "Add another ticket type" for Early bird / Regular / VIP (up to 10, each with a name and an optional quantity).
    - **Free events:** "People register and get a free ticket with a QR code" is ticked by default, so the organiser sees who is coming and checks them in. Untick it only for an open event with no list at the door.
 3. **Flyer** — uploaded under your signed folder (a flyer from anywhere else is refused).
-   - **More photos (optional):** up to 8 photos the organiser gave you, each marked **About this event** or **From a past edition** (how the last one looked sells the next one). Tick that the organiser gave them and is happy for them to be on Abonten. They show only on the event page; the organiser can change them later.
+   - **More photos (optional):** up to 8 photos the organiser gave you, each marked **About this event** or **From a past edition** (how the last one looked sells the next one). Tick that the organiser gave them and is happy for them to be on Abonten. They show only on the event page; the organiser can change them later. Photos that come after you submitted: open the event under Submissions › **Photos besides the flyer** and add them there (for 30 days after the organiser's code; you can remove only the ones you added).
 4. **Submit** — the event is created through the normal event path **under the organizer's account**; the onboarding is submitted for the lead's review.
 
 ## More events from the same organizer (one code)

@@ -580,5 +580,6 @@
   "eventListedNoCommission": "L'événement sera immédiatement référencé au nom de l'organisateur, qui reçoit un SMS avec le lien. Il a été ajouté avec son code déjà saisi : il ne donne pas de commission.",
   "morePhotosOptional": "Autres photos (facultatif)",
   "morePhotosHint": "Jusqu'à {max, plural, one {# photo} other {# photos}} de plus : une édition passée, le lieu ou la programmation. Uniquement des photos données par l'organisateur.",
-  "organiserGaveMeThesePhotos": "L'organisateur m'a donné ces photos et accepte qu'elles soient sur Abonten."
+  "organiserGaveMeThesePhotos": "L'organisateur m'a donné ces photos et accepte qu'elles soient sur Abonten.",
+  "fieldOpsPhotosIntro": "Ajoutez les photos que l'organisateur vous a données, jusqu'à {max, plural, one {# photo} other {# photos}} en tout : une édition passée, le lieu ou la programmation. Elles s'affichent sur la page de l'événement. Vous pouvez retirer celles que vous avez ajoutées ; celles de l'organisateur restent."
 }

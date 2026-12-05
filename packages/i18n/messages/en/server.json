@@ -1634,5 +1634,9 @@
   "anEventCanHaveAtMostPhotos": "An event can have at most {max, plural, one {# photo} other {# photos}} besides its flyer.",
   "thatPhotoWasnTUploadedHere": "That photo wasn't uploaded from this account. Upload it again.",
   "confirmYouMayUseThesePhotos": "Confirm you have the right to use these photos.",
-  "couldNotSaveThePhotos": "Couldn't save the photos. Try again."
+  "couldNotSaveThePhotos": "Couldn't save the photos. Try again.",
+  "thisOnboardingHasNoListedEvent": "This onboarding has no listed event yet.",
+  "photosCanBeAddedOnlyWithin": "Photos can be added only in the {days, plural, one {# day} other {# days}} after the organiser entered their code.",
+  "thisEventIsNowManagedBySomeone": "This event is now managed by someone else, so its photos can't be changed from here.",
+  "youCanOnlyRemovePhotosYouAdded": "You can only remove photos you added. The organiser's own photos stay."
 }

@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { PageTitle } from "@/components/ui/typography";
 import { loadFieldOpsMe } from "@/fieldOps/lib/loadFieldOpsMe";
 import AddAnotherEventButton from "@/fieldOps/molecules/AddAnotherEventButton";
+import FieldOpsEventPhotosCard from "@/fieldOps/organisms/FieldOpsEventPhotosCard";
 import OnboardingDetailView from "@/fieldOps/organisms/OnboardingDetailView";
 import {
   canAddFollowUp,
@@ -35,6 +36,12 @@ export default async function FieldSubmissionDetailPage({
   const status = res.data.onboarding.status;
   // More events with one code: the owner's code covers their other events
   // for a while (@abonten/core/fieldOps/followUp).
+  // Photos the organiser gave, added after the event went live: the same
+  // window, on an event this member listed.
+  const canAddPhotos =
+    res.data.onboarding.kind === "event" &&
+    !!res.data.onboarding.eventId &&
+    canAddFollowUp(res.data.onboarding);
   const followUpUntil = canAddFollowUp(res.data.onboarding)
     ? followUpOpenUntil(res.data.onboarding.ownerPhoneVerifiedAt)
     : null;
@@ -56,6 +63,12 @@ export default async function FieldSubmissionDetailPage({
         ) : null}
       </div>
       <OnboardingDetailView detail={res.data} viewer="member" />
+      {canAddPhotos ? (
+        <FieldOpsEventPhotosCard
+          campaignId={current.campaign.id}
+          onboardingId={id}
+        />
+      ) : null}
       {followUpUntil ? (
         <AddAnotherEventButton
           campaignId={current.campaign.id}

@@ -94,7 +94,7 @@ export async function listEventPhotosForManageCore(
  * photos taken off. A photo not on the event yet must come from the
  * uploader's own folder, and the person must confirm they may use it.
  */
-async function writePhotos(
+export async function writeEventPhotos(
   svc: ServiceRoleClient,
   input: {
     eventId: string;
@@ -176,7 +176,7 @@ export async function saveEventPhotosCore(
     return { status: 500, message: tr("somethingWentWrong") };
   if (!manages)
     return { status: 404, message: tr("eventNotFoundOrUnauthorized") };
-  return writePhotos(getSupabaseServiceClient(), {
+  return writeEventPhotos(getSupabaseServiceClient(), {
     eventId: input.eventId,
     personId,
     // Uploads are signed into the acting account's folder.
@@ -202,13 +202,36 @@ export async function addFieldOpsEventPhotosCore(
   },
 ): Promise<Envelope<EventPhoto[]>> {
   if (input.photos.length === 0) return { status: 200, data: [] };
-  return writePhotos(svc, {
+  return writeEventPhotos(svc, {
     eventId: input.eventId,
     personId: input.memberId,
     uploaderFolderId: input.memberId,
     photos: input.photos,
     rightsConfirmed: input.rightsConfirmed,
   });
+}
+
+/** The event's visible photos with who added each (Field Ops edits). */
+export async function visiblePhotosWithAuthors(
+  svc: ServiceRoleClient,
+  eventId: string,
+): Promise<{ photo: EventPhoto; addedBy: string | null }[] | null> {
+  const { data, error } = await svc
+    .from("event_photo")
+    .select(`${PHOTO_COLUMNS}, added_by`)
+    .eq("event_id", eventId)
+    .eq("moderation_state", "visible")
+    .order("position", { ascending: true });
+  if (error) {
+    logger.error(`eventPhotos: read failed (${error.message})`);
+    return null;
+  }
+  const rows = data ?? [];
+  const photos = readEventPhotos(rows);
+  return photos.map((photo) => ({
+    photo,
+    addedBy: rows.find((r) => r.public_id === photo.publicId)?.added_by ?? null,
+  }));
 }
 
 /** Every photo file of an event, whatever its state (event deletion). */

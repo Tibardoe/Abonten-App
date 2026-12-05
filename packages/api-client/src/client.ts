@@ -201,6 +201,7 @@ import type {
   FieldOpsContentSubmissionResult,
   FieldOpsContentSubmitBody,
   FieldOpsEarningsResult,
+  FieldOpsEventPhotosResult,
   FieldOpsEventSubmitBody,
   FieldOpsEvidenceRequestBody,
   FieldOpsEvidenceTicketResult,
@@ -2476,6 +2477,26 @@ export function createApiClient(options: ApiClientOptions) {
         return request<FieldOpsOnboardingDraftResult>(
           `/api/mobile/field-ops/onboardings/${encodeURIComponent(onboardingId)}?campaignId=${encodeURIComponent(campaignId)}`,
           { method: "GET", auth: true },
+        );
+      },
+      /**
+       * The photos of an event the member listed, and which ones they added
+       * (docs/architecture/event-photos.md).
+       */
+      onboardingEventPhotos(onboardingId: string, campaignId: string) {
+        return request<FieldOpsEventPhotosResult>(
+          `/api/mobile/field-ops/onboardings/${encodeURIComponent(onboardingId)}/photos?campaignId=${encodeURIComponent(campaignId)}`,
+          { method: "GET", auth: true },
+        );
+      },
+      /** Saves them (the organiser's own photos stay). */
+      saveOnboardingEventPhotos(
+        onboardingId: string,
+        body: { campaignId: string } & SaveEventPhotosBody,
+      ) {
+        return request<FieldOpsEventPhotosResult>(
+          `/api/mobile/field-ops/onboardings/${encodeURIComponent(onboardingId)}/photos`,
+          { method: "PUT", body, auth: true },
         );
       },
       /** Full detail (evidence, timeline, checklist) for the member or their lead. */
