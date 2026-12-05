@@ -1512,6 +1512,12 @@ export type SaveEventPhotosBody = {
 
 export type EventPhotosResult = ApiEnvelope<EventPhotoItem[]>;
 
+/** A Field Ops member's view: the photos and the ones they added (may remove). */
+export type FieldOpsEventPhotosResult = ApiEnvelope<{
+  photos: EventPhotoItem[];
+  removable: string[];
+}>;
+
 // ---- passes for several shows -------------------------------------------
 // A pass is a ticket type sold on every show of a run (pass_shows = N): the
 // ticket bought admits to its show and lets its holder choose N - 1 other

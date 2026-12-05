@@ -1634,5 +1634,9 @@
   "anEventCanHaveAtMostPhotos": "Un événement peut avoir au plus {max, plural, one {# photo} other {# photos}} en plus de son affiche.",
   "thatPhotoWasnTUploadedHere": "Cette photo n'a pas été envoyée depuis ce compte. Envoyez-la de nouveau.",
   "confirmYouMayUseThesePhotos": "Confirmez que vous avez le droit d'utiliser ces photos.",
-  "couldNotSaveThePhotos": "Impossible d'enregistrer les photos. Réessayez."
+  "couldNotSaveThePhotos": "Impossible d'enregistrer les photos. Réessayez.",
+  "thisOnboardingHasNoListedEvent": "Cette intégration n'a pas encore d'événement publié.",
+  "photosCanBeAddedOnlyWithin": "Les photos ne peuvent être ajoutées que dans les {days, plural, one {# jour} other {# jours}} qui suivent la saisie du code par l'organisateur.",
+  "thisEventIsNowManagedBySomeone": "Cet événement est maintenant géré par quelqu'un d'autre : ses photos ne peuvent pas être modifiées ici.",
+  "youCanOnlyRemovePhotosYouAdded": "Vous ne pouvez retirer que les photos que vous avez ajoutées. Celles de l'organisateur restent."
 }

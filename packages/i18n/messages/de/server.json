@@ -1634,5 +1634,9 @@
   "anEventCanHaveAtMostPhotos": "Ein Event kann neben seinem Flyer höchstens {max, plural, one {# Foto} other {# Fotos}} haben.",
   "thatPhotoWasnTUploadedHere": "Dieses Foto wurde nicht von diesem Konto hochgeladen. Lade es noch einmal hoch.",
   "confirmYouMayUseThesePhotos": "Bestätige, dass du diese Fotos verwenden darfst.",
-  "couldNotSaveThePhotos": "Die Fotos konnten nicht gespeichert werden. Versuch es noch einmal."
+  "couldNotSaveThePhotos": "Die Fotos konnten nicht gespeichert werden. Versuch es noch einmal.",
+  "thisOnboardingHasNoListedEvent": "Diese Aufnahme hat noch kein eingetragenes Event.",
+  "photosCanBeAddedOnlyWithin": "Fotos können nur in den {days, plural, one {# Tag} other {# Tagen}} nach der Code-Eingabe des Veranstalters hinzugefügt werden.",
+  "thisEventIsNowManagedBySomeone": "Dieses Event wird jetzt von jemand anderem verwaltet, daher lassen sich seine Fotos hier nicht ändern.",
+  "youCanOnlyRemovePhotosYouAdded": "Du kannst nur Fotos entfernen, die du hinzugefügt hast. Die Fotos des Veranstalters bleiben."
 }

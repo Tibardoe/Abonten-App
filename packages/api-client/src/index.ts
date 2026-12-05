@@ -193,6 +193,7 @@ export type {
   EventPhotoItem,
   EventPhotoKind,
   EventPhotosResult,
+  FieldOpsEventPhotosResult,
   SaveEventPhotosBody,
   AddShowPassBody,
   AddShowPassResult,

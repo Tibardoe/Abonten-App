@@ -539,6 +539,12 @@ export const fieldOpsOnboardingWithdrawSchema = onboardingRef.extend({
 
 export const fieldOpsOnboardingRefSchema = onboardingRef;
 
+/** The member saves the photos of an event they listed (event-photos.md). */
+export const fieldOpsEventPhotosSaveSchema = onboardingRef.extend({
+  photos: z.array(eventPhotoInputSchema).max(MAX_EVENT_PHOTOS),
+  rightsConfirmed: z.boolean().optional(),
+});
+
 export const fieldOpsOnboardingListSchema = z.object({
   campaignId: uuid,
   status: z

@@ -580,5 +580,6 @@
   "eventListedNoCommission": "The event will be listed under the organiser straight away, and they get a text with the link. It was added under their earlier code, so it earns no commission.",
   "morePhotosOptional": "More photos (optional)",
   "morePhotosHint": "Up to {max, plural, one {# more} other {# more}}: how a past edition looked, the venue or the lineup. Only photos the organiser gave you.",
-  "organiserGaveMeThesePhotos": "The organiser gave me these photos and is happy for them to be on Abonten."
+  "organiserGaveMeThesePhotos": "The organiser gave me these photos and is happy for them to be on Abonten.",
+  "fieldOpsPhotosIntro": "Add the photos the organiser gave you, up to {max, plural, one {# photo} other {# photos}} in all: how a past edition looked, the venue or the lineup. They show on the event page. You can remove the ones you added; the organiser's own stay."
 }

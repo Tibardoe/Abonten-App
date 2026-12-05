@@ -3969,7 +3969,8 @@
     "eventListedNoCommission": "92f33fe7",
     "morePhotosOptional": "0817a2d6",
     "morePhotosHint": "4e17ad2c",
-    "organiserGaveMeThesePhotos": "0682a379"
+    "organiserGaveMeThesePhotos": "0682a379",
+    "fieldOpsPhotosIntro": "4754e803"
   },
   "finances": {
     "account": "85dfa32c",
@@ -8080,7 +8081,11 @@
     "anEventCanHaveAtMostPhotos": "6adbfbd8",
     "thatPhotoWasnTUploadedHere": "8eaeaf8e",
     "confirmYouMayUseThesePhotos": "625188be",
-    "couldNotSaveThePhotos": "ebf11626"
+    "couldNotSaveThePhotos": "ebf11626",
+    "thisOnboardingHasNoListedEvent": "3ff4b336",
+    "photosCanBeAddedOnlyWithin": "42cda12a",
+    "thisEventIsNowManagedBySomeone": "888e2479",
+    "youCanOnlyRemovePhotosYouAdded": "ccc7e1c7"
   },
   "settings": {
     "aPushWhenSomeoneYouTapped": "ad478d7a",

@@ -3,7 +3,15 @@ import type {
   AdminPermissionKey,
 } from "@abonten/types/adminTypes";
 import type { ServiceRoleClient } from "@abonten/types/supabaseClientType";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import {
   setCampaignStatusCore,
   upsertCampaignCore,
@@ -19,6 +27,10 @@ import { createAssignmentCore } from "../fieldOps/lead/leadAssignmentsCore";
 import { reviewOnboardingCore } from "../fieldOps/lead/reviewCore";
 import { submitClaimAssistCore } from "../fieldOps/member/claimAssistCore";
 import { submitEventOnboardingCore } from "../fieldOps/member/eventOnboardingCore";
+import {
+  listOnboardedEventPhotosCore,
+  saveOnboardedEventPhotosCore,
+} from "../fieldOps/member/eventPhotosMemberCore";
 import {
   startFollowUpOnboardingCore,
   startOnboardingCore,
@@ -777,6 +789,15 @@ describe("someone disputing a listing the team onboarded", () => {
 });
 
 describe("more events with one code", () => {
+  // Every onboarding in this file texts the owner a code, and a member may
+  // send 20 an hour; that cap is not what these tests are about.
+  beforeEach(async () => {
+    await svc
+      .from("rate_limit_bucket" as never)
+      .delete()
+      .eq("key", `fieldops-otp:${member.id}`);
+  });
+
   const followUpOf = async (id: string) => {
     const { data } = await svc
       .from("fieldops_onboarding")
@@ -999,6 +1020,90 @@ describe("more events with one code", () => {
     ]);
     expect(photos?.every((p) => p.kind === "past_edition")).toBe(true);
     expect(photos?.[0]?.added_by).toBe(member.id);
+  });
+
+  it("lets the member add photos after the event is live, never removing the organiser's", async () => {
+    const root = await onboardEvent("Ejisu Paint Club", 22);
+    const ref = { campaignId, onboardingId: root.onboardingId };
+    const mine = (n: number) => ({
+      publicId: `event_photos/${member.id}/later-${n}`,
+      version: "1",
+      kind: "past_edition" as const,
+    });
+    // The organiser has a photo of their own already.
+    const theirs = {
+      public_id: `event_photos/${root.ownerId}/own-1`,
+      version: "1",
+      kind: "event",
+    };
+    const { error: ownErr } = await svc.rpc("event_photos_set", {
+      p_event_id: root.eventId,
+      p_photos: [theirs],
+      p_actor: root.ownerId,
+    });
+    expect(ownErr, ownErr?.message).toBeNull();
+
+    const before = await listOnboardedEventPhotosCore(svc, member.id, ref);
+    expect(before.status, before.message).toBe(200);
+    expect(before.data?.photos.map((p) => p.publicId)).toEqual([
+      theirs.public_id,
+    ]);
+    expect(before.data?.removable).toEqual([]);
+
+    const noRights = await saveOnboardedEventPhotosCore(svc, member.id, {
+      ...ref,
+      photos: [
+        { publicId: theirs.public_id, version: "1", kind: "event" },
+        mine(1),
+      ],
+    });
+    expect(noRights.status).toBe(400);
+
+    const added = await saveOnboardedEventPhotosCore(svc, member.id, {
+      ...ref,
+      photos: [
+        { publicId: theirs.public_id, version: "1", kind: "event" },
+        mine(1),
+      ],
+      rightsConfirmed: true,
+    });
+    expect(added.status, added.message).toBe(200);
+    expect(added.data?.removable).toEqual([mine(1).publicId]);
+
+    // The organiser's photo can't be taken off by the member.
+    const dropTheirs = await saveOnboardedEventPhotosCore(svc, member.id, {
+      ...ref,
+      photos: [mine(1)],
+    });
+    expect(dropTheirs.status).toBe(403);
+    // Their own can.
+    const dropMine = await saveOnboardedEventPhotosCore(svc, member.id, {
+      ...ref,
+      photos: [{ publicId: theirs.public_id, version: "1", kind: "event" }],
+    });
+    expect(dropMine.status).toBe(200);
+    expect(dropMine.data?.photos).toHaveLength(1);
+
+    // Someone else's onboarding, or past the window: nothing.
+    const stranger = await listOnboardedEventPhotosCore(svc, outsider.id, ref);
+    expect(stranger.status).not.toBe(200);
+    await svc
+      .from("fieldops_onboarding")
+      .update({
+        owner_phone_verified_at: new Date(
+          Date.now() - 31 * 86_400_000,
+        ).toISOString(),
+      } as never)
+      .eq("id", root.onboardingId);
+    const late = await saveOnboardedEventPhotosCore(svc, member.id, {
+      ...ref,
+      photos: [
+        { publicId: theirs.public_id, version: "1", kind: "event" },
+        mine(2),
+      ],
+      rightsConfirmed: true,
+    });
+    expect(late.status).toBe(409);
   });
 
   it("keeps one live onboarding per owner for everything else", async () => {
