@@ -3932,7 +3932,8 @@
     "moreEventsFromName": "80c26ff5",
     "noNewCodeNeededUntil": "a39a8005",
     "addAnotherEventForName": "ef0d3722",
-    "addedUnderTheOwnerSEarlier": "0f248ce3"
+    "addedUnderTheOwnerSEarlier": "0f248ce3",
+    "eventListedNoCommission": "92f33fe7"
   },
   "finances": {
     "account": "85dfa32c",
@@ -8036,7 +8037,8 @@
     "thisOnboardingWasWithdrawnOrRejected": "e028ef4f",
     "moreEventsCanBeAddedOnly": "c9bbfdbc",
     "theOwnerSAccountCanTTake": "f4f94cf8",
-    "fieldOpsSmsEventAddedUnderYourCode": "ddcad893"
+    "fieldOpsSmsEventAddedUnderYourCode": "ddcad893",
+    "submittedTheOrganiserGetsA": "06db2750"
   },
   "settings": {
     "aPushWhenSomeoneYouTapped": "ad478d7a",

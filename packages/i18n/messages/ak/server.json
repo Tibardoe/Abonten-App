@@ -1627,5 +1627,6 @@
   "thisOnboardingWasWithdrawnOrRejected": "This onboarding was withdrawn or rejected, so it can't be used to add more events. Start a new onboarding instead.",
   "moreEventsCanBeAddedOnly": "More events can be added only in the {days, plural, one {# day} other {# days}} after the owner entered their code. Start a new onboarding and send them a new code.",
   "theOwnerSAccountCanTTake": "The owner's account can't take new listings right now.",
-  "fieldOpsSmsEventAddedUnderYourCode": "Abonten: \"{title}\" is now listed under your account, as agreed with our team. See it: {link} Not right? Write to support@abontenhub.com"
+  "fieldOpsSmsEventAddedUnderYourCode": "Abonten: \"{title}\" is now listed under your account, as agreed with our team. See it: {link} Not right? Write to support@abontenhub.com",
+  "submittedTheOrganiserGetsA": "Submitted. The organiser gets a text with the link. Added under their earlier code, so it earns no commission."
 }

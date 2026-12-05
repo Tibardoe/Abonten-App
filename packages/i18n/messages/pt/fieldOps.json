@@ -576,5 +576,6 @@
   "moreEventsFromName": "Mais eventos de {name}?",
   "noNewCodeNeededUntil": "Não é preciso outro código: {name} deu o acordo ao introduzir o código. Pode adicionar os outros eventos até {date}, e a pessoa recebe um SMS sempre que um é publicado.",
   "addAnotherEventForName": "Adicionar outro evento para {name}",
-  "addedUnderTheOwnerSEarlier": "Adicionado com o código que o proprietário já introduziu: sem novo código e sem comissão."
+  "addedUnderTheOwnerSEarlier": "Adicionado com o código que o proprietário já introduziu: sem novo código e sem comissão.",
+  "eventListedNoCommission": "O evento será publicado de imediato em nome do organizador, que recebe um SMS com o link. Foi adicionado com o código que já introduziu, por isso não gera comissão."
 }

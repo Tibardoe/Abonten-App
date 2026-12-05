@@ -723,7 +723,11 @@ export default function EventOnboardingWizard({
           />
 
           <p className="rounded-md border border-dashed p-3 text-sm text-muted-foreground">
-            {t("theEventWillBeListedUnder")}
+            {t(
+              o.consentFromOnboardingId
+                ? "eventListedNoCommission"
+                : "theEventWillBeListedUnder",
+            )}
           </p>
 
           <div className="flex justify-between">

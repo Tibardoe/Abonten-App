@@ -576,5 +576,6 @@
   "moreEventsFromName": "D'autres événements de {name} ?",
   "noNewCodeNeededUntil": "Pas besoin de nouveau code : {name} a donné son accord en saisissant son code. Vous pouvez ajouter ses autres événements jusqu'au {date}, et cette personne reçoit un SMS chaque fois que l'un d'eux est publié.",
   "addAnotherEventForName": "Ajouter un autre événement pour {name}",
-  "addedUnderTheOwnerSEarlier": "Ajouté avec le code déjà saisi par le propriétaire : pas de nouveau code ni de commission."
+  "addedUnderTheOwnerSEarlier": "Ajouté avec le code déjà saisi par le propriétaire : pas de nouveau code ni de commission.",
+  "eventListedNoCommission": "L'événement sera immédiatement référencé au nom de l'organisateur, qui reçoit un SMS avec le lien. Il a été ajouté avec son code déjà saisi : il ne donne pas de commission."
 }
