@@ -1005,6 +1005,22 @@ export type EventAdminDetail = EventAdminListItem & {
   moderationReason: string | null;
   recentReports: ReportListItem[];
   notes: AdminNoteEntry[];
+  /** Photos besides the flyer, whatever their state (docs/architecture/event-photos.md). */
+  photos: EventPhotoAdminItem[];
+};
+
+/** One event photo as staff see it in Admin › Events. */
+export type EventPhotoAdminItem = {
+  id: string;
+  publicId: string;
+  version: string;
+  /** "event" | "past_edition". */
+  kind: string;
+  position: number;
+  moderationState: "visible" | "hidden" | "removed";
+  moderationReason: string | null;
+  addedBy: string | null;
+  createdAt: string;
 };
 
 export type PlaceAdminListItem = {

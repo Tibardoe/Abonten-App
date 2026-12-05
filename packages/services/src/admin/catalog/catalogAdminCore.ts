@@ -11,6 +11,7 @@ import type {
   AdminNoteEntry,
   EventAdminDetail,
   EventAdminListItem,
+  EventPhotoAdminItem,
   ListingPageViews,
   ModerationState,
   OrganizerDetail,
@@ -370,7 +371,7 @@ export async function getEventDetailCore(
   }
   if (!e) return { status: 404, message: "Event not found" };
 
-  const [nm, sales, rating, recentReports, notes, rc, pageViews] =
+  const [nm, sales, rating, recentReports, notes, rc, pageViews, photos] =
     await Promise.all([
       names(supabase, [e.organizer_id]),
       eventSales(supabase, eventId),
@@ -379,6 +380,7 @@ export async function getEventDetailCore(
       adminNotes(supabase, "event", eventId),
       reportCounts(supabase, "event", [eventId]),
       eventPageViews(supabase, eventId),
+      eventPhotosForStaff(supabase, eventId),
     ]);
 
   return {
@@ -413,8 +415,39 @@ export async function getEventDetailCore(
       moderationReason: e.moderation_reason ?? null,
       recentReports,
       notes,
+      photos,
     },
   };
+}
+
+/** Every photo of the event, hidden and removed ones included. */
+async function eventPhotosForStaff(
+  supabase: ServiceRoleClient,
+  eventId: string,
+): Promise<EventPhotoAdminItem[]> {
+  const { data, error } = await supabase
+    .from("event_photo")
+    .select(
+      "id, public_id, version, kind, position, moderation_state, moderation_reason, added_by, created_at",
+    )
+    .eq("event_id", eventId)
+    .order("position", { ascending: true });
+  if (error) {
+    logger.error(`getEventDetailCore photos failed: ${error.message}`);
+    return [];
+  }
+  return (data ?? []).map((p) => ({
+    id: p.id,
+    publicId: p.public_id,
+    version: p.version,
+    kind: p.kind,
+    position: p.position,
+    moderationState:
+      p.moderation_state as EventPhotoAdminItem["moderationState"],
+    moderationReason: p.moderation_reason,
+    addedBy: p.added_by,
+    createdAt: p.created_at,
+  }));
 }
 
 // ─────────────────────────────────────────────────────────────

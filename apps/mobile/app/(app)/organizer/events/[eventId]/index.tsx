@@ -613,6 +613,12 @@ function EventInsightsScreen() {
           ) : null}
           {can("events.manage") ? (
             <TeamNavRow
+              href={`/(app)/organizer/events/${eventId}/photos`}
+              label={tEvents("eventPhotos.manageTitle")}
+            />
+          ) : null}
+          {can("events.manage") ? (
+            <TeamNavRow
               href={`/(app)/organizer/events/${eventId}/shows`}
               label={tEvents("showsAndCopies")}
             />
@@ -775,6 +781,12 @@ function TeamEventPanel() {
           <TeamNavRow
             href={`/(app)/organizer/events/${id}/reviews`}
             label={t("reviewsReplies")}
+          />
+        ) : null}
+        {can("events.manage") ? (
+          <TeamNavRow
+            href={`/(app)/organizer/events/${id}/photos`}
+            label={tEvents("eventPhotos.manageTitle")}
           />
         ) : null}
         {can("events.manage") ? (

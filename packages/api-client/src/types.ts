@@ -292,6 +292,7 @@ export type UploadSignatureKind =
   | "content"
   | "place_photo"
   | "event_flyer"
+  | "event_photo"
   | "event_review_photo"
   | "place_review_photo";
 
@@ -1481,6 +1482,35 @@ export type GiveComplimentaryTicketsBody = {
 export type GiveComplimentaryTicketsResult =
   | { status: 200; message?: string; data: { tickets: number } }
   | { status: 400 | 401 | 403 | 404 | 409 | 500; message: string };
+
+// ---- event photos -------------------------------------------------------
+// Up to 8 photos besides the flyer, each about this event or from a past
+// edition, shown only on the event page (docs/architecture/event-photos.md).
+
+export type EventPhotoKind = "event" | "past_edition";
+
+export type EventPhotoItem = {
+  publicId: string;
+  version: string;
+  kind: EventPhotoKind;
+  width: number | null;
+  height: number | null;
+};
+
+export type SaveEventPhotosBody = {
+  /** The whole list, in the order to show it. */
+  photos: {
+    publicId: string;
+    version: string;
+    kind: EventPhotoKind;
+    width?: number | null;
+    height?: number | null;
+  }[];
+  /** Needed when adding a photo: the person may use it. */
+  rightsConfirmed?: boolean;
+};
+
+export type EventPhotosResult = ApiEnvelope<EventPhotoItem[]>;
 
 // ---- passes for several shows -------------------------------------------
 // A pass is a ticket type sold on every show of a run (pass_shows = N): the

@@ -6,6 +6,7 @@ import { withActionLocale } from "@/i18n/withActionLocale";
 import { actingFor } from "@/utils/teamActor";
 import { logger } from "@abonten/core/logger";
 import { userFacingError } from "@abonten/core/userFacingError";
+import { eventPhotoAssetIds } from "@abonten/services/events/eventPhotosCore";
 import { tr } from "@abonten/services/i18n/requestLocale";
 import { destroyAssetIfUnused } from "@abonten/services/media/assetReferences";
 
@@ -51,6 +52,10 @@ export const deleteEvent = withActionLocale(async function deleteEvent(
     };
   }
 
+  // The photos go with the event (the rows cascade); their files are
+  // deleted below, like the flyer.
+  const photoPublicIds = await eventPhotoAssetIds(eventId);
+
   const { error: deleteError } = await supabase
     .from("event")
     .delete()
@@ -68,6 +73,9 @@ export const deleteEvent = withActionLocale(async function deleteEvent(
     if (flyerPublicId) {
       // Kept when another listing or draft still uses it.
       await destroyAssetIfUnused(flyerPublicId, {});
+    }
+    for (const publicId of photoPublicIds) {
+      await destroyAssetIfUnused(publicId, {});
     }
   } catch (cloudError) {
     logger.error("Cloudinary deletion failed:", cloudError);

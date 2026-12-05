@@ -1,5 +1,6 @@
 import { MediaViewer, type MediaViewerItem } from "@/components/MediaViewer";
 import { buildCloudinaryUrl } from "@abonten/core/cloudinaryUrl";
+import { AppText } from "@abonten/ui-native";
 import { useTranslations } from "@abonten/ui-native/i18n";
 import { Image } from "expo-image";
 import { useMemo, useState } from "react";
@@ -10,7 +11,15 @@ import { Pressable, ScrollView, View } from "react-native";
 // loading/error states). Used for place galleries (place_photo). Takes
 // Cloudinary id/version pairs already in display order.
 
-export type GalleryPhoto = { id: string; public_id: string; version: string };
+export type GalleryPhoto = {
+  id: string;
+  public_id: string;
+  version: string;
+  /** A short tag on the thumbnail ("Flyer", "Past edition"). */
+  badge?: string | null;
+  /** What the photo is, for screen readers. */
+  label?: string;
+};
 
 export function PhotoGallery({
   photos,
@@ -52,7 +61,11 @@ export function PhotoGallery({
             key={photo.id}
             onPress={() => setOpenIndex(index)}
             accessibilityRole="button"
-            accessibilityLabel={t("viewPhotoLarger")}
+            accessibilityLabel={
+              photo.label
+                ? `${photo.label}. ${t("viewPhotoLarger")}`
+                : t("viewPhotoLarger")
+            }
           >
             <Image
               source={{
@@ -65,6 +78,13 @@ export function PhotoGallery({
               contentFit="cover"
               transition={150}
             />
+            {photo.badge ? (
+              <View className="absolute bottom-1.5 left-1.5 rounded-full bg-black/60 px-2 py-0.5">
+                <AppText variant="caption" className="text-[11px] text-white">
+                  {photo.badge}
+                </AppText>
+              </View>
+            ) : null}
           </Pressable>
         ))}
       </ScrollView>

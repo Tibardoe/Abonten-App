@@ -21,6 +21,8 @@ type ReviewPhotoLightboxProps = {
   photos: ReviewPhoto[];
   startIndex: number;
   onClose: () => void;
+  /** Words for each photo, in order (event photos); a review photo by default. */
+  alts?: string[];
 };
 
 // Click-to-enlarge viewer for already-posted review photos. No dedicated
@@ -31,6 +33,7 @@ export default function ReviewPhotoLightbox({
   photos,
   startIndex,
   onClose,
+  alts,
 }: ReviewPhotoLightboxProps) {
   const t = useTranslations("common");
 
@@ -74,7 +77,7 @@ export default function ReviewPhotoLightbox({
           setApi={setApi}
         >
           <CarouselContent>
-            {photos.map((photo) => (
+            {photos.map((photo, index) => (
               <CarouselItem
                 key={photo.id}
                 className="flex items-center justify-center"
@@ -84,7 +87,7 @@ export default function ReviewPhotoLightbox({
                     src={buildCloudinaryUrl(photo.public_id, photo.version, {
                       width: 1000,
                     })}
-                    alt={t("reviewPhoto")}
+                    alt={alts?.[index] ?? t("reviewPhoto")}
                     fill
                     sizes="100vw"
                     className="object-contain"

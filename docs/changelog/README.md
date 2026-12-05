@@ -16,6 +16,10 @@ complianceReviewRequired: no
 
 Format: `YYYY-MM-DD · area · change · (doc versions affected)`.
 
+## 2026-12-05 — Event photos besides the flyer
+
+- The founder: an organizer has more to show than one flyer (what the last edition looked like, the venue, the lineup). An event can now carry up to 8 photos besides its flyer, each "About this event" or "From a past edition", shown in a Photos section on the event page (website and app, the whole flyer first) and nowhere else (lists, share images and Weekly keep the flyer). Organizers and team members add them on the Manage page (website) or Organizer › the event › Photos besides the flyer (app); Field Ops members can add the photos an organizer gave them in the event wizard. Staff hide, remove or restore one photo in Admin › Events. Migration `20261205150000_event_photos`. Docs: new `architecture/event-photos.md`; legal register F7; `architecture/data-model-overview.md`; `field-operations/onboarding-organizers-and-events.md` 1.5; help `organizers/creating-and-publishing-events` (all five languages).
+
 ## 2026-12-05 — Field Ops: more events with one code
 
 - The founder: an organizer who gave the team two minutes to enter a code is hard to reach again, so a second code per event loses listings. For 30 days after an owner enters their consent code, the same team member can add that owner's other events from the onboarding's page (**Add another event for <name>**) without a new code. Each is its own onboarding, reviewed by the lead, earns no commission, and the owner is texted the link. The consent page and the code step say the code covers those events. Migration `20261205120000_fieldops_more_events_one_code`. Docs: `architecture/field-ops.md`, `admin/field-ops.md` 1.2, `field-operations/onboarding-organizers-and-events.md` 1.4, `field-operations/onboarding-places.md` 1.3 (also corrects the in-person code time to 30 minutes).

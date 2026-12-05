@@ -179,6 +179,7 @@ import type {
   EventDraftsListResult,
   EventEditContextResult,
   EventInsightsResult,
+  EventPhotosResult,
   EventPromoCodesResult,
   EventPromoterCommissionResult,
   EventPromoterOfferResult,
@@ -324,6 +325,7 @@ import type {
   RewardsProgramResult,
   SaveEventDraftBody,
   SaveEventDraftResult,
+  SaveEventPhotosBody,
   SavePlaceDraftBody,
   SavePlaceDraftResult,
   SendMessageInput,
@@ -1729,6 +1731,20 @@ export function createApiClient(options: ApiClientOptions) {
         return request<GiveComplimentaryTicketsResult>(
           `/api/mobile/organizer/events/${encodeURIComponent(eventId)}/complimentary`,
           { method: "POST", body, auth: true },
+        );
+      },
+      /** The event's photos besides the flyer (docs/architecture/event-photos.md). */
+      eventPhotos(eventId: string) {
+        return request<EventPhotosResult>(
+          `/api/mobile/organizer/events/${encodeURIComponent(eventId)}/photos`,
+          { method: "GET", auth: true },
+        );
+      },
+      /** Saves the whole photo list in order; returns it as saved. */
+      saveEventPhotos(eventId: string, body: SaveEventPhotosBody) {
+        return request<EventPhotosResult>(
+          `/api/mobile/organizer/events/${encodeURIComponent(eventId)}/photos`,
+          { method: "PUT", body, auth: true },
         );
       },
       /** Whether the event can move to a new date, and who would be told. */

@@ -1,4 +1,6 @@
+import { MAX_EVENT_PHOTOS } from "@abonten/core/eventPhotos";
 import { z } from "zod";
+import { eventPhotoInputSchema } from "./eventPhotoSchemas";
 
 // Zod schemas for every Field Ops mutation (admin console today; the web
 // `/field` actions and /api/mobile/field-ops routes reuse them later). Ids
@@ -722,6 +724,10 @@ export const fieldOpsEventSubmitSchema = z
         publicId: z.string().trim().min(1).max(300),
         version: z.string().trim().min(1).max(50),
       }),
+      /** Photos besides the flyer the organiser gave (docs/architecture/event-photos.md). */
+      photos: z.array(eventPhotoInputSchema).max(MAX_EVENT_PHOTOS).optional(),
+      /** The member confirms the organiser may share those photos. */
+      photosRightsConfirmed: z.boolean().optional(),
     }),
     submissionLocation: latLngSchema.nullable().optional(),
     submissionAccuracyM: z

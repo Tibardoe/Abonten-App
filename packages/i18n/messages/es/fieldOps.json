@@ -577,5 +577,8 @@
   "noNewCodeNeededUntil": "No hace falta otro código: {name} dio su acuerdo al introducir su código. Puedes añadir sus otros eventos hasta el {date}, y recibe un SMS cada vez que se publica uno.",
   "addAnotherEventForName": "Añadir otro evento para {name}",
   "addedUnderTheOwnerSEarlier": "Añadido con el código que el propietario ya introdujo: sin código nuevo y sin comisión.",
-  "eventListedNoCommission": "El evento se publicará de inmediato a nombre del organizador, que recibe un SMS con el enlace. Se añadió con el código que ya introdujo, así que no genera comisión."
+  "eventListedNoCommission": "El evento se publicará de inmediato a nombre del organizador, que recibe un SMS con el enlace. Se añadió con el código que ya introdujo, así que no genera comisión.",
+  "morePhotosOptional": "Más fotos (opcional)",
+  "morePhotosHint": "Hasta {max, plural, one {# foto más} other {# fotos más}}: cómo fue una edición anterior, el lugar o el cartel de artistas. Solo fotos que te haya dado el organizador.",
+  "organiserGaveMeThesePhotos": "El organizador me dio estas fotos y le parece bien que estén en Abonten."
 }

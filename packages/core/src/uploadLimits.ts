@@ -38,6 +38,12 @@ export const MAX_AVATAR_UPLOAD_SIZE_BYTES = 5 * 1024 * 1024;
 // useManagePlace) AND baked into the signed Cloudinary upload params.
 export const MAX_PLACE_PHOTO_SIZE_BYTES = 10 * 1024 * 1024;
 
+// Event photos besides the flyer (docs/architecture/event-photos.md) come
+// from a phone camera roll like place gallery photos: the same ceiling.
+// Checked on the device before the signed upload; Cloudinary's account
+// limit is the backstop.
+export const MAX_EVENT_PHOTO_SIZE_BYTES = MAX_PLACE_PHOTO_SIZE_BYTES;
+
 // A highlight can be a short video, so this is the video ceiling (Cloudinary
 // free-tier non-chunked upload tops out at 100MB). uploadHighlight.ts keeps
 // a tighter 20MB sub-limit for the image case; this is the hard cap the

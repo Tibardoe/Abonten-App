@@ -2,7 +2,7 @@
 title: Criar e publicar um evento
 summary: O ciclo de vida de um evento, de rascunho a publicado, o que significa cada campo, tipos de bilhete e preços, eventos com várias datas e alterações depois de publicar.
 order: 1
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-05
 status: Draft
 owner: Abonten Hub
 ---
@@ -49,6 +49,12 @@ Publicar torna o evento visível na pesquisa, em Explorar e no seu perfil públi
 ## Editar depois de publicar
 
 Abra o evento em Gerir › Eventos (website) ou Organizador › Eventos (aplicação) e escolha **Editar**. Até ser confirmado o primeiro bilhete (um bilhete pago ou uma inscrição gratuita), pode alterar tudo. Depois disso, ainda pode editar o título, a descrição, a categoria, o website, o cartaz e a definição de inscrição, mas **as datas, o local, a lotação e os tipos de bilhete ficam bloqueados** para proteger quem já tem bilhete. Se precisar de outra data ou de outro local depois de vender bilhetes, cancele o evento (quem comprou recebe de volta o preço do bilhete) e crie um novo: consulte [Cancelar um evento](/help/organizers/cancelling-an-event).
+
+## Fotos além do cartaz
+
+Além do cartaz, um evento pode mostrar até 8 fotos na sua página: o local, o alinhamento, outro cartaz ou como foi uma edição anterior. Marque cada uma como **Este evento** ou **Uma edição anterior**. Adicione-as depois de criar o evento: Gerir › Eventos › o seu evento › Detalhes (website), ou Organizador › Eventos › o seu evento › **Fotos além do cartaz** (aplicação). Pode reordená-las, mudar a etiqueta ou removê-las a qualquer momento, mesmo depois de vender bilhetes.
+
+Adicione só fotos que tenha o direito de usar e que as pessoas nelas ficariam contentes por ver no Abonten. As listas, a pesquisa, as imagens de partilha e o Abonten Weekly continuam a mostrar o cartaz. O Abonten pode retirar uma foto que viole as regras sem mexer no resto do seu anúncio.
 
 ## Eliminar um rascunho ou um evento
 

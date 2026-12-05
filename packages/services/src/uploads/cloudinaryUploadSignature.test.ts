@@ -11,6 +11,7 @@ describe("isUploadSignatureKind", () => {
       "highlight",
       "place_photo",
       "event_flyer",
+      "event_photo",
       "event_review_photo",
       "place_review_photo",
     ]) {

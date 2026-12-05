@@ -1,3 +1,4 @@
+import { EVENT_PHOTO_FOLDER } from "@abonten/core/eventPhotos";
 import {
   ALLOWED_IMAGE_UPLOAD_FORMATS,
   ALLOWED_VIDEO_UPLOAD_FORMATS,
@@ -49,6 +50,7 @@ export type UploadSignatureKind =
   | "content"
   | "place_photo"
   | "event_flyer"
+  | "event_photo"
   | "event_review_photo"
   | "place_review_photo";
 
@@ -87,6 +89,9 @@ const FOLDER_PREFIX: Record<UploadSignatureKind, string> = {
   // kind here (buildCloudinaryUrl only needs public_id + version, so the
   // folder difference is cosmetic).
   event_flyer: "event_flyers",
+  // Event photos besides the flyer (@abonten/core/eventPhotos): the
+  // services accept only uploads under event_photos/<uploader id>/.
+  event_photo: EVENT_PHOTO_FOLDER,
   event_review_photo: "event_review_photos",
   place_review_photo: "place_review_photos",
 };
@@ -107,6 +112,7 @@ const UPLOAD_CONSTRAINTS: Record<
   },
   place_photo: { allowedFormats: ALLOWED_IMAGE_UPLOAD_FORMATS },
   event_flyer: { allowedFormats: ALLOWED_IMAGE_UPLOAD_FORMATS },
+  event_photo: { allowedFormats: ALLOWED_IMAGE_UPLOAD_FORMATS },
   event_review_photo: { allowedFormats: ALLOWED_IMAGE_UPLOAD_FORMATS },
   place_review_photo: { allowedFormats: ALLOWED_IMAGE_UPLOAD_FORMATS },
 };

@@ -577,5 +577,8 @@
   "noNewCodeNeededUntil": "Kein neuer Code nötig: {name} hat mit der Code-Eingabe zugestimmt. Du kannst weitere Events bis zum {date} hinzufügen, und die Person bekommt bei jedem neuen Eintrag eine SMS.",
   "addAnotherEventForName": "Weiteres Event für {name} hinzufügen",
   "addedUnderTheOwnerSEarlier": "Mit dem bereits eingegebenen Code des Inhabers hinzugefügt: kein neuer Code, keine Provision.",
-  "eventListedNoCommission": "Das Event wird sofort unter dem Veranstalter eingetragen, und er bekommt eine SMS mit dem Link. Es wurde mit seinem bereits eingegebenen Code hinzugefügt und bringt keine Provision."
+  "eventListedNoCommission": "Das Event wird sofort unter dem Veranstalter eingetragen, und er bekommt eine SMS mit dem Link. Es wurde mit seinem bereits eingegebenen Code hinzugefügt und bringt keine Provision.",
+  "morePhotosOptional": "Weitere Fotos (optional)",
+  "morePhotosHint": "Bis zu {max, plural, one {# weiteres} other {# weitere}}: wie eine frühere Ausgabe aussah, der Ort oder das Line-up. Nur Fotos, die der Veranstalter dir gegeben hat.",
+  "organiserGaveMeThesePhotos": "Der Veranstalter hat mir diese Fotos gegeben und ist einverstanden, dass sie auf Abonten erscheinen."
 }

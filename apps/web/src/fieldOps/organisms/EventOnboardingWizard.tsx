@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import type { UploadedEventPhoto } from "@/events/uploadEventPhoto";
+import FieldOpsEventPhotosPicker from "@/fieldOps/molecules/FieldOpsEventPhotosPicker";
 import OwnerVerificationStep from "@/fieldOps/molecules/OwnerVerificationStep";
 import { useConfirm } from "@/hooks/useConfirm";
 import { useToast } from "@/hooks/useToast";
@@ -121,6 +123,9 @@ export default function EventOnboardingWizard({
     publicId: string;
     version: string;
   } | null>(null);
+  // Photos besides the flyer the organiser gave (event-photos.md).
+  const [photos, setPhotos] = useState<UploadedEventPhoto[]>([]);
+  const [photosRights, setPhotosRights] = useState(false);
 
   // Not named use…: it is a click handler, and the old name let a hook be
   // called inside it (React threw on every click of "Set the location").
@@ -249,6 +254,8 @@ export default function EventOnboardingWizard({
                 }))
               : null,
           flyer,
+          photos: photos.length > 0 ? photos : null,
+          photosRightsConfirmed: photos.length > 0 ? photosRights : undefined,
         },
         submissionLocation: here ? { lat: here.lat, lng: here.lng } : null,
         submissionAccuracyM: here?.accuracyM ?? null,
@@ -722,6 +729,13 @@ export default function EventOnboardingWizard({
             className="text-sm"
           />
 
+          <FieldOpsEventPhotosPicker
+            photos={photos}
+            onChange={setPhotos}
+            rightsConfirmed={photosRights}
+            onRightsConfirmed={setPhotosRights}
+          />
+
           <p className="rounded-md border border-dashed p-3 text-sm text-muted-foreground">
             {t(
               o.consentFromOnboardingId
@@ -737,7 +751,13 @@ export default function EventOnboardingWizard({
             <Button
               type="button"
               onClick={submit}
-              disabled={pending || !flyer || !detailsReady || !ownerVerified}
+              disabled={
+                pending ||
+                !flyer ||
+                !detailsReady ||
+                !ownerVerified ||
+                (photos.length > 0 && !photosRights)
+              }
             >
               {pending ? t("sending") : t("submitForReview")}
             </Button>

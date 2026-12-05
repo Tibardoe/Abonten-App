@@ -300,6 +300,7 @@
     "adminAuditLogIsAppendOnly": "admin_audit_log is append-only",
     "adminNoteRowsAreImmutableCreateA": "admin_note rows are immutable; create a new row with supersedes_id",
     "anEventCanHaveAtMost3": "An event can have at most 3 group prices.",
+    "anEventCanHaveAtMost8": "An event can have at most 8 photos besides its flyer.",
     "anEventCanTMoveToAnother": "An event can't move to another country. Create a new event there instead.",
     "anEventIsRequired": "An event is required",
     "anEventWithASeatingPlanCan": "An event with a seating plan can't move to another venue.",
@@ -355,6 +356,7 @@
     "eachRowNeedsALabelOfUp": "Each row needs a label of up to 6 characters and 1 to 200 seats.",
     "eventCannotBeCancelledFromItsCurrent": "Event cannot be cancelled from its current status",
     "eventIsAlreadyCancelled": "Event is already cancelled",
+    "eventNotFound": "Event not found",
     "eventNotFoundOrNotOwnedBy": "Event not found or not owned by caller",
     "everyShowOfThisPassHasBeen": "Every show of this pass has been chosen.",
     "expiryIsRequired": "expiry is required",
@@ -1628,5 +1630,9 @@
   "moreEventsCanBeAddedOnly": "More events can be added only in the {days, plural, one {# day} other {# days}} after the owner entered their code. Start a new onboarding and send them a new code.",
   "theOwnerSAccountCanTTake": "The owner's account can't take new listings right now.",
   "fieldOpsSmsEventAddedUnderYourCode": "Abonten: \"{title}\" is now listed under your account, as agreed with our team. See it: {link} Not right? Write to support@abontenhub.com",
-  "submittedTheOrganiserGetsA": "Submitted. The organiser gets a text with the link. Added under their earlier code, so it earns no commission."
+  "submittedTheOrganiserGetsA": "Submitted. The organiser gets a text with the link. Added under their earlier code, so it earns no commission.",
+  "anEventCanHaveAtMostPhotos": "An event can have at most {max, plural, one {# photo} other {# photos}} besides its flyer.",
+  "thatPhotoWasnTUploadedHere": "That photo wasn't uploaded from this account. Upload it again.",
+  "confirmYouMayUseThesePhotos": "Confirm you have the right to use these photos.",
+  "couldNotSaveThePhotos": "Couldn't save the photos. Try again."
 }

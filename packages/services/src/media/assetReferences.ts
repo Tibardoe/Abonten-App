@@ -16,6 +16,7 @@ import { destroyAsset } from "./cloudinaryClient";
 type RefTable =
   | "event"
   | "event_drafts"
+  | "event_photo"
   | "place"
   | "place_drafts"
   | "place_photo"
@@ -24,6 +25,7 @@ type RefTable =
 const REFERENCES: { table: RefTable; column: string }[] = [
   { table: "event", column: "flyer_public_id" },
   { table: "event_drafts", column: "flyer_public_id" },
+  { table: "event_photo", column: "public_id" },
   { table: "place", column: "cover_public_id" },
   { table: "place_drafts", column: "cover_public_id" },
   { table: "place_photo", column: "public_id" },

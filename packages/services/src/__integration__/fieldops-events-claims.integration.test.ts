@@ -932,6 +932,75 @@ describe("more events with one code", () => {
     expect(closed.status).toBe(409);
   });
 
+  it("lists the photos the organiser gave with the event, from the member's own uploads", async () => {
+    const start = await startOnboardingCore(svc, member.id, {
+      campaignId,
+      territoryId,
+      kind: "event",
+    });
+    const onboardingId = start.data?.id as string;
+    const owner = await newOwner();
+    await verifyOwner(onboardingId, owner.phone);
+    const flyer = {
+      publicId: `event_flyers/${member.id}/flyer3`,
+      version: "1",
+    };
+    const mine = (n: number) => ({
+      publicId: `event_photos/${member.id}/last-year-${n}`,
+      version: "1",
+      kind: "past_edition" as const,
+    });
+
+    const noRights = await submitEventOnboardingCore(svc, member.id, {
+      campaignId,
+      onboardingId,
+      event: {
+        ...eventInput("Ejisu Photo Night", 20),
+        flyer,
+        photos: [mine(1)],
+      },
+      submissionLocation: { lat: 6.7216, lng: -1.3656 },
+    });
+    expect(noRights.status).toBe(400);
+    const borrowed = await submitEventOnboardingCore(svc, member.id, {
+      campaignId,
+      onboardingId,
+      event: {
+        ...eventInput("Ejisu Photo Night", 20),
+        flyer,
+        photos: [{ ...mine(1), publicId: `event_photos/${outsider.id}/x` }],
+        photosRightsConfirmed: true,
+      },
+      submissionLocation: { lat: 6.7216, lng: -1.3656 },
+    });
+    expect(borrowed.status).toBe(403);
+
+    const ok = await submitEventOnboardingCore(svc, member.id, {
+      campaignId,
+      onboardingId,
+      event: {
+        ...eventInput("Ejisu Photo Night", 20),
+        flyer,
+        photos: [mine(1), mine(2)],
+        photosRightsConfirmed: true,
+      },
+      submissionLocation: { lat: 6.7216, lng: -1.3656 },
+    });
+    expect(ok.status, ok.message).toBe(200);
+    eventIds.push(ok.data?.eventId as string);
+    const { data: photos } = await svc
+      .from("event_photo")
+      .select("public_id, kind, position, added_by")
+      .eq("event_id", ok.data?.eventId as string)
+      .order("position");
+    expect(photos?.map((p) => p.public_id)).toEqual([
+      mine(1).publicId,
+      mine(2).publicId,
+    ]);
+    expect(photos?.every((p) => p.kind === "past_edition")).toBe(true);
+    expect(photos?.[0]?.added_by).toBe(member.id);
+  });
+
   it("keeps one live onboarding per owner for everything else", async () => {
     const root = await onboardEvent("Ejisu Comedy Night", 18);
     const { data: row } = await svc
