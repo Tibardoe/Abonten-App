@@ -19,10 +19,13 @@ import GroupPricesNote from "@/events/atoms/GroupPricesNote";
 import AddEventReviewButton from "@/events/molecules/AddEventReviewButton";
 import EventPhotoGallery from "@/events/molecules/EventPhotoGallery";
 import EventShowsPicker from "@/events/molecules/EventShowsPicker";
+import NextEditionBanner from "@/events/molecules/NextEditionBanner";
+import EventLastTimeSection from "@/events/organisms/EventLastTimeSection";
 import { languageAlternates } from "@/i18n/alternates";
 import { MessageSubjectButton } from "@/messaging/components/MessageSubjectButton";
 import { loadReviewPreview } from "@/reviews/loadReviews";
 import ReviewsPreview from "@/reviews/organisms/ReviewsPreview";
+import EventSpotlightRow from "@/spotlight/organisms/EventSpotlightRow";
 import { rowOrFailure } from "@/utils/rowOrFailure";
 import { bookingDestination } from "@abonten/core/bookDirectly";
 import { eventCategoryLabel } from "@abonten/core/categoryLabels";
@@ -35,6 +38,7 @@ import {
   getRelativeTime,
 } from "@abonten/core/dateFormatter";
 import { readEventAddress } from "@abonten/core/eventAddress";
+import { readEditionLinks } from "@abonten/core/eventEditions";
 import { readEventPhotos } from "@abonten/core/eventPhotos";
 import { resolveOccurrenceState } from "@abonten/core/eventPurchaseEligibility";
 import { formatMoney } from "@abonten/core/formatMoney";
@@ -261,6 +265,14 @@ export default async function page({
   const address = readEventAddress(event.address);
   const eventId = event.id;
   const photos = readEventPhotos(event.event_photo);
+  // The previous edition and a newer one, read as the visitor
+  // (docs/architecture/event-videos-and-last-time.md). A failed read hides
+  // both: they add to the page, nothing on it depends on them.
+  const { data: editionData } = await publicSupabase.rpc(
+    "event_edition_links",
+    { p_event_id: event.id },
+  );
+  const editions = readEditionLinks(editionData);
   const locationWkb = asWkbHex(event.location);
   // The event row carries its own coordinates. Before 2026-09-25 the page
   // geocoded the address text instead: a billed Google call per page, a
@@ -500,6 +512,9 @@ export default async function page({
         postponed={!!event.postponed_at}
         salesCloseBeforeEndMinutes={event.sales_close_before_end_minutes}
       />
+
+      {/* The organizer listed this event again: point to the new one. */}
+      {editions.next ? <NextEditionBanner next={editions.next} /> : null}
 
       {/* Main Content. One grid: on phones everything stacks with the ticket
           panel straight after the organizer, so buying never needs a long
@@ -741,6 +756,23 @@ export default async function page({
                 }
                 photos={photos}
               />
+            </section>
+          ) : null}
+
+          {/* The event's own videos (Spotlights linked to it) */}
+          <EventSpotlightRow
+            eventId={event.id}
+            title={t("eventVideos.title")}
+            className="lg:col-span-2 bg-card text-card-foreground rounded-xl p-4 md:p-6 shadow-sm"
+          />
+
+          {/* Last time: the previous edition the organizer named */}
+          {editions.previous ? (
+            <section className="lg:col-span-2 bg-card text-card-foreground rounded-xl p-4 md:p-6 shadow-sm">
+              <SectionTitle className="mb-3 md:mb-4 text-card-foreground">
+                {t("lastTime.title")}
+              </SectionTitle>
+              <EventLastTimeSection previous={editions.previous} />
             </section>
           ) : null}
 

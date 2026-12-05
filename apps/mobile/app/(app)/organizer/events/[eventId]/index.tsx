@@ -1,4 +1,5 @@
 import { QueryUnavailable } from "@/components/app/QueryUnavailable";
+import { EventMediaRows } from "@/features/organizer/EventMediaRows";
 import { useEventBookedDirectly } from "@/features/organizer/useEventBookedDirectly";
 import { useEventInsights } from "@/features/organizer/useEventInsights";
 import { useEventTicketNotes } from "@/features/organizer/useEventTicketNotes";
@@ -611,12 +612,7 @@ function EventInsightsScreen() {
               label={t("reviewsReplies")}
             />
           ) : null}
-          {can("events.manage") ? (
-            <TeamNavRow
-              href={`/(app)/organizer/events/${eventId}/photos`}
-              label={tEvents("eventPhotos.manageTitle")}
-            />
-          ) : null}
+          {can("events.manage") ? <EventMediaRows eventId={eventId} /> : null}
           {can("events.manage") ? (
             <TeamNavRow
               href={`/(app)/organizer/events/${eventId}/shows`}
@@ -783,12 +779,7 @@ function TeamEventPanel() {
             label={t("reviewsReplies")}
           />
         ) : null}
-        {can("events.manage") ? (
-          <TeamNavRow
-            href={`/(app)/organizer/events/${id}/photos`}
-            label={tEvents("eventPhotos.manageTitle")}
-          />
-        ) : null}
+        {can("events.manage") ? <EventMediaRows eventId={id} /> : null}
         {can("events.manage") ? (
           <TeamNavRow
             href={`/(app)/organizer/events/${id}/shows`}

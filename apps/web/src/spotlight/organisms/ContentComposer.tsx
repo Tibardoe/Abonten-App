@@ -26,7 +26,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { IoAdd, IoClose } from "react-icons/io5";
 import { useContentProgram } from "../hooks/useContentProgram";
 import { type ComposerFile, useContentUpload } from "../hooks/useContentUpload";
@@ -46,9 +46,12 @@ function formatSeconds(s: number): string {
  */
 export default function ContentComposer({
   initialKind,
+  initialEventId,
   onClose,
 }: {
   initialKind: ContentKind;
+  /** Opened from an event's Manage page: that event is linked already. */
+  initialEventId?: string | null;
   onClose: () => void;
 }) {
   const t = useTranslations("spotlight");
@@ -72,7 +75,7 @@ export default function ContentComposer({
 
   const [publisher, setPublisher] = useState<string>("me");
   const [caption, setCaption] = useState("");
-  const [eventId, setEventId] = useState("");
+  const [eventId, setEventId] = useState(initialEventId ?? "");
   const [placeId, setPlaceId] = useState("");
   const [allowComments, setAllowComments] = useState(true);
   const [allowDownload, setAllowDownload] = useState(false);
@@ -87,6 +90,13 @@ export default function ContentComposer({
     queryFn: async () => dataOf(await listAttachableEvents()) ?? [],
     staleTime: 5 * 60_000,
   });
+
+  // An event the composer was opened for, but which can't be linked (it
+  // ended, or isn't this account's), is dropped once the list is known.
+  useEffect(() => {
+    if (!initialEventId || !events.data) return;
+    if (!events.data.some((e) => e.id === initialEventId)) setEventId("");
+  }, [initialEventId, events.data]);
 
   const maxItems = kind === "story" ? program.maxStoryItems : 1;
   const maxSeconds =

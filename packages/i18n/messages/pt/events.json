@@ -667,5 +667,32 @@
     "removeConfirmTitle": "Remover esta foto?",
     "removeConfirmBody": "Sai de imediato da página do evento.",
     "oneDidNotUpload": "Uma das fotos não foi enviada."
+  },
+  "eventVideos": {
+    "title": "Vídeos",
+    "manageTitle": "Vídeos na página do evento",
+    "manageIntro": "Um Spotlight ligado a este evento aparece na sua página. Publique um a partir daqui e já fica ligado.",
+    "post": "Publicar um vídeo deste evento"
+  },
+  "lastTime": {
+    "title": "Da última vez",
+    "photoAlt": "Foto de {title}",
+    "rating": "{rating} em {count, plural, one {# avaliação} other {# avaliações}}",
+    "videos": "Vídeos da última vez",
+    "seeIt": "Ver como correu",
+    "manageTitle": "Edição anterior",
+    "manageIntro": "Este evento está de volta? Escolha a edição anterior: as fotos, avaliações e vídeos dela aparecem nesta página, e a página dela aponta para aqui.",
+    "none": "Nenhuma",
+    "option": "{title}, {date}",
+    "save": "Guardar",
+    "saved": "Guardado",
+    "couldNotLoad": "Não foi possível carregar os seus eventos anteriores.",
+    "couldNotSave": "Não foi possível guardar. Tente novamente.",
+    "noEarlierEvents": "Ainda não tem eventos anteriores no Abonten."
+  },
+  "nextEdition": {
+    "title": "Este evento está de volta!",
+    "withDate": "{title}, {date}",
+    "see": "Ver"
   }
 }

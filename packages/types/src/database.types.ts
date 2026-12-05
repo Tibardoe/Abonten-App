@@ -3146,6 +3146,7 @@ export type Database = {
           organizer_id: string
           place_id: string | null
           postponed_at: string | null
+          previous_edition_id: string | null
           published_at: string | null
           refund_cutoff_hours: number | null
           refund_policy: string
@@ -3188,6 +3189,7 @@ export type Database = {
           organizer_id: string
           place_id?: string | null
           postponed_at?: string | null
+          previous_edition_id?: string | null
           published_at?: string | null
           refund_cutoff_hours?: number | null
           refund_policy?: string
@@ -3230,6 +3232,7 @@ export type Database = {
           organizer_id?: string
           place_id?: string | null
           postponed_at?: string | null
+          previous_edition_id?: string | null
           published_at?: string | null
           refund_cutoff_hours?: number | null
           refund_policy?: string
@@ -17606,6 +17609,10 @@ export type Database = {
           p_timezone?: string
         }
         Returns: string
+      }
+      event_edition_links: {
+        Args: { p_event_id: string }
+        Returns: Json
       }
       event_join_runs: {
         Args: { p_account: string; p_event_id: string; p_other_event_id: string }

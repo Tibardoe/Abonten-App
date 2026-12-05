@@ -16,6 +16,7 @@ import { getContentFeedCore } from "../content/contentFeedCore";
 import {
   createContentPostCore,
   getContentPostCore,
+  listEventPostsCore,
 } from "../content/contentPostCore";
 import {
   resetContentSettingsCache,
@@ -343,6 +344,20 @@ describe("publishing and the feed", () => {
     expect(item).toBeTruthy();
     expect(item?.post.event?.id).toBe(eventId);
     expect(item?.post.event?.available).toBe(true);
+  });
+
+  it("lists an event's own Spotlights for its page, only while Spotlight is open to the viewer", async () => {
+    const id = await publishPost("spotlight", { eventId });
+    const seen = await listEventPostsCore(svc, viewer.id, { eventId });
+    expect(seen.status).toBe(200);
+    expect(must(seen.data).posts.map((p) => p.id)).toContain(id);
+    // The audience is staff: someone signed out sees none.
+    const signedOut = await listEventPostsCore(svc, null, { eventId });
+    expect(must(signedOut.data).posts).toEqual([]);
+    // Switched off: none for anyone.
+    await setSettings({ spotlight_enabled: false });
+    const off = await listEventPostsCore(svc, viewer.id, { eventId });
+    expect(must(off.data).posts).toEqual([]);
   });
 
   it("finds a Spotlight by its caption or hashtag, with or without accents", async () => {

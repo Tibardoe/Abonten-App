@@ -667,5 +667,32 @@
     "removeConfirmTitle": "Remove this photo?",
     "removeConfirmBody": "It comes off the event page straight away.",
     "oneDidNotUpload": "One of the photos didn't upload."
+  },
+  "eventVideos": {
+    "title": "Videos",
+    "manageTitle": "Videos on the event page",
+    "manageIntro": "A Spotlight you link to this event shows on its page. Post one from here and it's linked already.",
+    "post": "Post a video for this event"
+  },
+  "lastTime": {
+    "title": "Last time",
+    "photoAlt": "Photo from {title}",
+    "rating": "{rating} from {count, plural, one {# review} other {# reviews}}",
+    "videos": "Videos from last time",
+    "seeIt": "See how it went",
+    "manageTitle": "Last edition",
+    "manageIntro": "Is this event back? Pick the earlier one it follows: its photos, reviews and videos show on this page, and its page points people here.",
+    "none": "None",
+    "option": "{title}, {date}",
+    "save": "Save",
+    "saved": "Saved",
+    "couldNotLoad": "Couldn't load your earlier events.",
+    "couldNotSave": "Couldn't save. Try again.",
+    "noEarlierEvents": "You have no earlier events on Abonten yet."
+  },
+  "nextEdition": {
+    "title": "This event is back!",
+    "withDate": "{title}, {date}",
+    "see": "See it"
   }
 }

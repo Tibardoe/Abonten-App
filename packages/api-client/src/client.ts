@@ -180,6 +180,7 @@ import type {
   EventEditContextResult,
   EventInsightsResult,
   EventPhotosResult,
+  EventPostsResult,
   EventPromoCodesResult,
   EventPromoterCommissionResult,
   EventPromoterOfferResult,
@@ -289,6 +290,7 @@ import type {
   PlaceVisitPanelResult,
   PlaceVisitResultEnvelope,
   PreparedCheckoutPayment,
+  PreviousEditionChoiceResult,
   ProfileData,
   ProfileUpdateBody,
   ProfileUpdateResult,
@@ -335,6 +337,7 @@ import type {
   SetEventGroupPricesBody,
   SetEventGroupPricesResult,
   SetPlaceStatusBody,
+  SetPreviousEditionResult,
   ShowPassResult,
   StartVerificationBody,
   StartVerificationResult,
@@ -1732,6 +1735,20 @@ export function createApiClient(options: ApiClientOptions) {
         return request<GiveComplimentaryTicketsResult>(
           `/api/mobile/organizer/events/${encodeURIComponent(eventId)}/complimentary`,
           { method: "POST", body, auth: true },
+        );
+      },
+      /** "Last time": the organizer's earlier events this one may follow. */
+      previousEditionOptions(eventId: string) {
+        return request<PreviousEditionChoiceResult>(
+          `/api/mobile/organizer/events/${encodeURIComponent(eventId)}/last-time`,
+          { method: "GET", auth: true },
+        );
+      },
+      /** Names (or clears, with null) the event's previous edition. */
+      setPreviousEdition(eventId: string, previousEventId: string | null) {
+        return request<SetPreviousEditionResult>(
+          `/api/mobile/organizer/events/${encodeURIComponent(eventId)}/last-time`,
+          { method: "PUT", body: { previousEventId }, auth: true },
         );
       },
       /** The event's photos besides the flyer (docs/architecture/event-photos.md). */
@@ -3645,6 +3662,13 @@ export function createApiClient(options: ApiClientOptions) {
         const qs = cursor ? `?cursor=${encodeURIComponent(cursor)}` : "";
         return request<ContentPostsPageResult>(
           `/api/mobile/content/saved${qs}`,
+          { method: "GET", auth: true },
+        );
+      },
+      /** The Spotlights linked to one event (event page Videos row). */
+      eventPosts(eventId: string) {
+        return request<EventPostsResult>(
+          `/api/mobile/content/event?eventId=${encodeURIComponent(eventId)}`,
           { method: "GET", auth: true },
         );
       },

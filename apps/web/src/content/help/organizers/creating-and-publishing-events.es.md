@@ -56,6 +56,12 @@ Además del cartel, un evento puede mostrar hasta 8 fotos en su página: el luga
 
 Añade solo fotos que tengas derecho a usar y que a las personas que aparecen en ellas les parezca bien ver en Abonten. Las listas, la búsqueda, las imágenes para compartir y Abonten Weekly siguen mostrando el cartel. Abonten puede retirar una foto que incumpla las normas sin tocar el resto de tu anuncio.
 
+## Vídeos y «La última vez»
+
+**Vídeos:** un Spotlight vinculado a tu evento aparece en su página, debajo de las fotos. Desde la página Gestionar del evento (Promoción) u Organizador › Eventos › tu evento en la aplicación, elige **Publicar un vídeo de este evento** y el evento ya queda vinculado. Solo tú, tu equipo o el lugar podéis vincular un vídeo a tu evento, y solo mientras no haya terminado.
+
+**La última vez:** cuando tu evento vuelve (una noche mensual, un festival anual), abre la página Gestionar del evento nuevo (Detalles) o **Edición anterior** en la aplicación y elige el evento anterior. La página nueva muestra entonces cómo fue el último: su fecha, su valoración, sus fotos y las de las reseñas, y sus vídeos. La página antigua muestra «¡Este evento vuelve!» con un enlace al nuevo, para que quien encuentre el antiguo llegue al nuevo.
+
 ## Eliminar un borrador o un evento
 
 Los borradores se pueden eliminar libremente. Un evento publicado con ventas debe **cancelarse**, no eliminarse: consulta [Cancelar un evento](/help/organizers/cancelling-an-event). Abonten nunca elimina tus eventos por su cuenta: cuando pasa la última fecha de un evento, se archiva, lo que lo saca de Explorar y de la búsqueda, pero conserva su página, sus entradas y reseñas, y su sitio en tu perfil como evento que organizaste.

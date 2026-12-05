@@ -55,6 +55,7 @@
     "emails:ticket.event",
     "events:event",
     "events:eventPhotos.flyer",
+    "events:eventVideos.title",
     "events:eventsIn",
     "events:moveToTeamChoose",
     "events:optional",

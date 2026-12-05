@@ -2,10 +2,12 @@
 
 import CheckInByCodeCard from "@/events/molecules/CheckInByCodeCard";
 import GiveComplimentaryCard from "@/events/molecules/GiveComplimentaryCard";
+import ManageEventLastTimeCard from "@/events/molecules/ManageEventLastTimeCard";
 import ManageEventPassCard from "@/events/molecules/ManageEventPassCard";
 import ManageEventRescheduleCard from "@/events/molecules/ManageEventRescheduleCard";
 import ManageEventSeatingCard from "@/events/molecules/ManageEventSeatingCard";
 import ManageEventShowsCard from "@/events/molecules/ManageEventShowsCard";
+import ManageEventVideosCard from "@/events/molecules/ManageEventVideosCard";
 import MoveEventToTeamCard from "@/events/molecules/MoveEventToTeamCard";
 import PromoterCommissionCard from "@/events/molecules/PromoterCommissionCard";
 import ManageEventDetailsSection from "@/events/organisms/ManageEventDetailsSection";
@@ -178,6 +180,13 @@ export default function ManageEventView({
                 />
               </div>
             )}
+            {/* Last time: which earlier event this one follows. */}
+            <div className="mt-8">
+              <ManageEventLastTimeCard
+                eventId={event.id}
+                timeZone={event.timezone}
+              />
+            </div>
             {event.status === "published" &&
               event.series_id &&
               !bookedDirectly && (
@@ -203,6 +212,10 @@ export default function ManageEventView({
               name={event.title}
               isPublic={hasShareImages(event)}
             />
+            {/* A Spotlight linked to the event shows on its page. */}
+            {event.status === "published" ? (
+              <ManageEventVideosCard eventId={event.id} />
+            ) : null}
             {covers(teamRole, "promotions.buy") ? (
               <>
                 <ManageEventPromotionSection

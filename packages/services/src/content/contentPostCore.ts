@@ -532,6 +532,44 @@ export async function listPublisherPostsCore(
   };
 }
 
+/** How many Spotlights an event page shows (docs/architecture/event-videos-and-last-time.md). */
+const EVENT_POSTS_LIMIT = 12;
+
+/**
+ * Public Spotlights linked to one event, newest first: the event page's
+ * Videos row (and the "Last time" card for the previous edition). Only the
+ * organizer, the venue or Abonten can link one (content_post_publish), so
+ * these are the event's own videos. Same visibility as a profile's tab.
+ */
+export async function listEventPostsCore(
+  supabase: ServiceRoleClient,
+  userId: string | null,
+  input: { eventId: string },
+): Promise<Envelope<{ posts: ContentPostDocument[] }>> {
+  const { program } = await resolveContentAccess(supabase, userId);
+  if (!program.spotlight) return { status: 200, data: { posts: [] } };
+  const { data, error } = await supabase
+    .from("content_post")
+    .select("id")
+    .eq("kind", "spotlight")
+    .eq("event_id", input.eventId)
+    .eq("status", "published")
+    .in("moderation_state", ["visible", "restricted"])
+    .order("published_at", { ascending: false })
+    .order("id", { ascending: false })
+    .limit(EVENT_POSTS_LIMIT);
+  if (error) {
+    logger.error(`listEventPostsCore failed: ${error.message}`);
+    return FAIL;
+  }
+  const posts = await loadPostDocuments(
+    supabase,
+    userId,
+    (data ?? []).map((r) => r.id),
+  );
+  return { status: 200, data: { posts } };
+}
+
 /** The creator's own posts, every state, with the campaign if any. */
 export async function listOwnContentPostsCore(
   supabase: ServiceRoleClient,

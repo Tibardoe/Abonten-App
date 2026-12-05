@@ -1518,6 +1518,26 @@ export type FieldOpsEventPhotosResult = ApiEnvelope<{
   removable: string[];
 }>;
 
+// ---- "Last time": an event's previous edition --------------------------
+// (docs/architecture/event-videos-and-last-time.md)
+
+export type PreviousEditionOption = {
+  id: string;
+  title: string;
+  eventCode: string;
+  startsAt: string | null;
+  timezone: string | null;
+};
+
+export type PreviousEditionChoiceResult = ApiEnvelope<{
+  current: string | null;
+  options: PreviousEditionOption[];
+}>;
+
+export type SetPreviousEditionResult = ApiEnvelope<{
+  previousEditionId: string | null;
+}>;
+
 // ---- passes for several shows -------------------------------------------
 // A pass is a ticket type sold on every show of a run (pass_shows = N): the
 // ticket bought admits to its show and lets its holder choose N - 1 other
@@ -2647,6 +2667,10 @@ export type ContentPostsPageResult = ApiEnvelope<{
   posts: import("@abonten/types/contentType").ContentPostDocument[];
   nextCursor: string | null;
   hasNextPage: boolean;
+}>;
+/** The Spotlights linked to one event (docs/architecture/event-videos-and-last-time.md). */
+export type EventPostsResult = ApiEnvelope<{
+  posts: import("@abonten/types/contentType").ContentPostDocument[];
 }>;
 export type ContentOwnPostsResult = ApiEnvelope<{
   posts: import("@abonten/types/contentType").ContentOwnPost[];

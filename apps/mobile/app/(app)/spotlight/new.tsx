@@ -60,7 +60,9 @@ export default function NewContentScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const toast = useToast();
-  const params = useLocalSearchParams<{ kind?: string }>();
+  // eventId: opened from an event's organizer screen, that event is linked
+  // already (docs/architecture/event-videos-and-last-time.md).
+  const params = useLocalSearchParams<{ kind?: string; eventId?: string }>();
   const { program, ready } = useContentProgram();
   // Managing as a team: its Owners and Content and messages post as it
   // (stage 4c); other roles switch back first.
@@ -104,13 +106,19 @@ export default function NewContentScreen() {
   const [posters, setPosters] = useState<Record<string, VideoThumbnail>>({});
   const [placeId, setPublisherPlace] = useState<string | null>(null);
   const [caption, setCaption] = useState("");
-  const [eventId, setEventId] = useState<string | null>(null);
+  const [eventId, setEventId] = useState<string | null>(params.eventId ?? null);
   const [linkedPlaceId, setLinkedPlaceId] = useState<string | null>(null);
   const [allowComments, setAllowComments] = useState(true);
   const [allowDownload, setAllowDownload] = useState(false);
   const [rights, setRights] = useState(false);
 
   const events = useAttachableEvents(step === 3);
+  // An event the screen was opened for, but which can't be linked (it
+  // ended, or isn't this account's), is dropped once the list is known.
+  useEffect(() => {
+    if (!params.eventId || !events.data) return;
+    if (!events.data.some((ev) => ev.id === params.eventId)) setEventId(null);
+  }, [params.eventId, events.data]);
   const active = composer.activeItem;
   const loadSeq = useRef(0);
 

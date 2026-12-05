@@ -56,6 +56,12 @@ Além do cartaz, um evento pode mostrar até 8 fotos na sua página: o local, o 
 
 Adicione só fotos que tenha o direito de usar e que as pessoas nelas ficariam contentes por ver no Abonten. As listas, a pesquisa, as imagens de partilha e o Abonten Weekly continuam a mostrar o cartaz. O Abonten pode retirar uma foto que viole as regras sem mexer no resto do seu anúncio.
 
+## Vídeos e «Da última vez»
+
+**Vídeos:** um Spotlight ligado ao seu evento aparece na página dele, por baixo das fotos. Na página Gerir do evento (Promoção) ou em Organizador › Eventos › o seu evento na aplicação, escolha **Publicar um vídeo deste evento** e o evento já fica ligado. Só você, a sua equipa ou o local podem ligar um vídeo ao seu evento, e só enquanto não terminou.
+
+**Da última vez:** quando o seu evento volta (uma noite mensal, um festival anual), abra a página Gerir do evento novo (Detalhes) ou **Edição anterior** na aplicação e escolha o evento anterior. A página nova mostra então como correu o último: a data, a avaliação, as fotos e as fotos das avaliações, e os vídeos. A página antiga mostra «Este evento está de volta!» com uma ligação para o novo, para que quem encontra o antigo chegue ao novo.
+
 ## Eliminar um rascunho ou um evento
 
 Os rascunhos podem ser eliminados livremente. Um evento publicado com vendas deve ser **cancelado**, não eliminado: consulte [Cancelar um evento](/help/organizers/cancelling-an-event). O Abonten nunca elimina os seus eventos por iniciativa própria: depois de passada a última data, o evento é arquivado, o que o retira de Explorar e da pesquisa, mas mantém a página, os bilhetes e as avaliações, e o lugar no seu perfil como evento que organizou.

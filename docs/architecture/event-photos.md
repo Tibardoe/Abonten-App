@@ -58,6 +58,8 @@ Transports: web actions `listEventPhotos`, `saveEventPhotos`, `getEventPhotoUplo
 
 People report the event as before (there is no per-photo report target). Staff see every photo, whatever its state, on **Admin › Events › the event** and can **hide**, **remove** or **restore** one with a reason (`moderateEventPhotoCore`, permissions `moderation.hide` / `.remove` / `.restore`, audited as `moderation.*` on `event_photo`). The file stays in Cloudinary as the record; the organizer's next save neither deletes a hidden photo nor brings back a removed one.
 
+Videos and the previous edition's photos are in [event-videos-and-last-time.md](event-videos-and-last-time.md).
+
 ## 6. Open questions
 
 Legal register **F7** (consent of people in crowd photos, photos of children, the rights promise wording, takedowns). The app caches the event screen offline: the cache version went to 7 when `event_photo` joined the detail query.

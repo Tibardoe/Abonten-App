@@ -134,6 +134,11 @@ export const publisherPostsRequestSchema = z.object({
   cursor: optionalString,
 });
 
+/** The Spotlights linked to one event (event page Videos row). */
+export const eventPostsRequestSchema = z.object({
+  eventId: uuid,
+});
+
 export const contentSearchRequestSchema = z.object({
   q: z.string().trim().min(1).max(100),
 });

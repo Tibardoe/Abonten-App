@@ -662,7 +662,9 @@
     "thisEventSellsTicketsOnAbontenRemove": "Este evento vende bilhetes na Abonten. Remova os tipos de bilhete antes de as pessoas reservarem diretamente com o organizador.",
     "promoCodesArenTAvailableOnAn": "Os códigos promocionais não estão disponíveis num evento reservado diretamente com o organizador.",
     "anEventCanHaveAtMost8": "Um evento pode ter no máximo 8 fotos além do cartaz.",
-    "eventNotFound": "Evento não encontrado"
+    "eventNotFound": "Evento não encontrado",
+    "theLastEditionMustBeOneOf": "A edição anterior tem de ser um dos seus próprios eventos.",
+    "theLastEditionMustHaveTakenPlace": "A edição anterior tem de ter acontecido antes deste evento."
   },
   "defaultPaymentMethodUpdated": "Método de pagamento predefinido atualizado",
   "defaultPayoutAccountUpdated": "Conta de recebimento predefinida atualizada",

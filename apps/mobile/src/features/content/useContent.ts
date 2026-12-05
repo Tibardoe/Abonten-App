@@ -451,6 +451,20 @@ export function usePublisherSpotlights(
   });
 }
 
+/** The Spotlights linked to one event (docs/architecture/event-videos-and-last-time.md). */
+export function useEventSpotlights(
+  eventId: string | undefined,
+  enabled: boolean,
+) {
+  const { session } = useSession();
+  return useQuery({
+    queryKey: [...CONTENT_KEY, "event", session?.user.id ?? null, eventId],
+    enabled: enabled && !!eventId,
+    queryFn: async () =>
+      unwrap(await api.content.eventPosts(eventId as string)).posts,
+  });
+}
+
 export function useOwnCampaigns() {
   const { session } = useSession();
   return useQuery({

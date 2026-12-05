@@ -56,6 +56,12 @@ Neben dem Flyer kann ein Event bis zu 8 Fotos auf seiner Seite zeigen: den Ort, 
 
 Füge nur Fotos hinzu, die du verwenden darfst und die die abgebildeten Personen gern auf Abonten sehen würden. Listen, Suche, Teilen-Bilder und Abonten Weekly zeigen weiter den Flyer. Abonten kann ein Foto, das gegen die Regeln verstößt, entfernen, ohne den Rest deines Eintrags anzutasten.
 
+## Videos und „Letztes Mal"
+
+**Videos:** Ein mit deinem Event verknüpftes Spotlight erscheint auf seiner Seite unter den Fotos. Wähle auf der Verwaltungsseite des Events (Promotion) oder in der App unter Veranstalter › Events › dein Event **Ein Video zu diesem Event posten**, dann ist das Event schon verknüpft. Nur du, dein Team oder der Veranstaltungsort könnt ein Video mit deinem Event verknüpfen, und nur, solange es nicht vorbei ist.
+
+**Letztes Mal:** Wenn dein Event wiederkommt (ein monatlicher Abend, ein jährliches Festival), öffne die Verwaltungsseite des neuen Events (Details) oder **Letzte Ausgabe** in der App und wähle das frühere Event. Die neue Seite zeigt dann, wie das letzte war: Datum, Bewertung, Fotos und die Fotos aus Bewertungen sowie Videos. Die alte Seite zeigt „Dieses Event ist zurück!" mit einem Link zum neuen, damit Leute, die das alte finden, beim neuen landen.
+
 ## Einen Entwurf oder ein Event löschen
 
 Entwürfe kannst du jederzeit löschen. Ein veröffentlichtes Event mit Verkäufen solltest du **absagen**, nicht löschen – siehe [Ein Event absagen](/help/organizers/cancelling-an-event). Abonten löscht deine Events nie von sich aus: Ist der letzte Termin vorbei, wird das Event archiviert. Es verschwindet dann aus Entdecken und der Suche, behält aber seine Seite, seine Tickets und Bewertungen und seinen Platz in deinem Profil als Event, das du veranstaltet hast.

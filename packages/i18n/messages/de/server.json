@@ -662,7 +662,9 @@
     "thisEventSellsTicketsOnAbontenRemove": "Dieses Event verkauft Tickets auf Abonten. Entferne seine Ticketarten, bevor direkt beim Veranstalter gebucht wird.",
     "promoCodesArenTAvailableOnAn": "Promo-Codes sind für ein Event, das direkt beim Veranstalter gebucht wird, nicht verfügbar.",
     "anEventCanHaveAtMost8": "Ein Event kann neben seinem Flyer höchstens 8 Fotos haben.",
-    "eventNotFound": "Event nicht gefunden"
+    "eventNotFound": "Event nicht gefunden",
+    "theLastEditionMustBeOneOf": "Die letzte Ausgabe muss eines deiner eigenen Events sein.",
+    "theLastEditionMustHaveTakenPlace": "Die letzte Ausgabe muss vor diesem Event stattgefunden haben."
   },
   "defaultPaymentMethodUpdated": "Standard-Zahlungsmethode aktualisiert",
   "defaultPayoutAccountUpdated": "Standard-Auszahlungskonto aktualisiert",
