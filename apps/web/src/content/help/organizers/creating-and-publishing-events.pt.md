@@ -2,7 +2,7 @@
 title: Criar e publicar um evento
 summary: O ciclo de vida de um evento, de rascunho a publicado, o que significa cada campo, tipos de bilhete e preços, eventos com várias datas e alterações depois de publicar.
 order: 1
-lastUpdated: 2026-11-20
+lastUpdated: 2026-12-03
 status: Draft
 owner: Abonten Hub
 ---
@@ -31,7 +31,7 @@ O seu progresso fica guardado como **rascunho** à medida que avança. Os rascun
 | Datas e horas | Uma só data ou várias **datas**. Nos eventos com várias datas, quem compra escolhe a data no pagamento. Um evento não pode começar no passado. |
 | Local e localização | Escolha a morada ou coloque um marcador no mapa; é assim que o evento aparece nas pesquisas por zona e em «perto de si». |
 | Cartaz | Uma imagem, carregada diretamente para o nosso serviço de imagens com uma barra de progresso. |
-| Tipos de bilhete | Gratuito (só inscrição) ou pago. Para cada tipo pago: nome, preço (na moeda do seu país; no Gana, cedis) e quantidade disponível. As quantidades são limites rígidos: as vendas param quando esgotam. |
+| Tipos de bilhete | Gratuito (só inscrição) ou pago. Para cada tipo pago: nome, preço (na moeda do seu país; no Gana, cedis) e quantidade disponível. As quantidades são limites rígidos: as vendas param quando esgotam. Ou **Reserva direta com o organizador**: as pessoas reservam no seu próprio site ou no WhatsApp e a Abonten não vende nada — veja [Vender bilhetes](/help/organizers/selling-tickets-and-promo-codes). |
 | Visibilidade | Publicar já ou manter como rascunho. |
 
 ## Várias sessões: uma peça, uma temporada, uma digressão

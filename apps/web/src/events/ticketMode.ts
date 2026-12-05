@@ -1,4 +1,4 @@
-// The three ways an event can be ticketed, as the codes the event forms keep
+// The four ways an event can be ticketed, as the codes the event forms keep
 // in state, drafts store, and postEvent / updateEventTicketTypes read.
 //
 // They are codes, not labels: TicketType words them through the catalog.
@@ -12,6 +12,9 @@ export const TICKET_MODE = {
   free: "Free",
   single: "Single Ticket Type",
   multiple: "Multiple Ticket Types",
+  // Booked with the organizer, nothing sold here (book-directly.md). Newer
+  // than the drafts above, so it is a plain code.
+  bookDirectly: "book_direct",
 } as const;
 
 export type TicketMode = (typeof TICKET_MODE)[keyof typeof TICKET_MODE];

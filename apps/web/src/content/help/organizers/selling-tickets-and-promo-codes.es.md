@@ -2,7 +2,7 @@
 title: Vender entradas, códigos promocionales y comisión de promotores
 summary: Cómo funcionan las ventas y las reservas, crear códigos promocionales, ofrecer una comisión a promotores y leer las estadísticas de ventas.
 order: 2
-lastUpdated: 2026-11-23
+lastUpdated: 2026-12-03
 status: Draft
 owner: Abonten Hub
 ---
@@ -96,3 +96,17 @@ Usa **Compartir** en la página del evento. Cuando el programa Abonten Rewards e
 ## Agotado y listas de espera
 
 La venta se detiene automáticamente cuando se alcanza la cantidad de un tipo de entrada o el aforo del evento. Abonten no tiene lista de espera. Las cantidades y el aforo solo se pueden aumentar desde **Editar** hasta que se confirma la primera entrada; después quedan bloqueados, igual que los propios tipos de entrada.
+
+## Que la gente reserve directamente contigo
+
+Si la gente ya reserva contigo en otro sitio (tu web, otra ticketera o WhatsApp), puedes publicar el evento en Abonten sin vender en Abonten. Al crear el evento, o más tarde en **Editar** mientras no se haya confirmado la primera entrada, elige **Reserva directa con el organizador** en lugar de una opción de entrada gratis o de pago, y añade:
+
+- **Enlace de reserva**: la página donde la gente reserva, por ejemplo `tusitio.com/entradas` o un enlace de WhatsApp (`wa.me/233…`).
+- **Precio desde**: el precio más bajo que se paga, en la moneda del evento. Pon 0 si es gratis.
+
+La página del evento muestra entonces «Desde» ese precio y un botón **Reservar por WhatsApp** o **Reservar en {tu sitio}** que abre tu enlace. Las listas, la búsqueda y los filtros de precio usan ese mismo precio, así que un evento de pago nunca aparece como gratis.
+
+- Abonten no vende entradas, no cobra, no reembolsa ni controla el acceso en estos eventos. La página del evento lo indica.
+- Un evento es de reserva directa o vende entradas en Abonten, nunca ambas cosas: los códigos promocionales, los precios de grupo, el aforo y la política de reembolso no se aplican.
+- Puedes volver a vender entradas en Abonten desde **Editar** cuando quieras.
+- Puedes seguir destacando el evento, compartirlo y responder mensajes sobre él.

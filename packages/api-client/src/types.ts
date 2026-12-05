@@ -523,6 +523,8 @@ export type PlaceCreateResult =
 // (carries eventId); 400 = validation; 409 = a promo code already exists on
 // this event; 500 = create failed (retry-friendly).
 export type EventCreateBody = {
+  /** Booked directly with the organizer (docs/architecture/book-directly.md). */
+  bookDirectly?: { url: string; priceFrom: number } | null;
   title: string;
   description: string;
   category: string;
@@ -991,6 +993,9 @@ export type EventDraftReceivingAccount = {
   bankAccountNumber?: string;
 };
 export type EventDraftPayload = {
+  /** Booked directly with the organizer (docs/architecture/book-directly.md). */
+  bookingUrl?: string;
+  bookingPriceFrom?: number | null;
   title?: string;
   description?: string;
   websiteUrl?: string;
@@ -1249,6 +1254,9 @@ export type EventForEditData = {
   event_category: string | null;
   event_type: string[] | string | null;
   require_registration: boolean | null;
+  /** Booked directly with the organizer (absent from an older server). */
+  booking_url?: string | null;
+  booking_price_from?: number | null;
   featured: boolean | null;
   /** @abonten/core/refundPolicy (absent from an older server). */
   refund_policy?: string | null;
@@ -1337,6 +1345,8 @@ export type UpdateEventResult =
 // event's first confirmed ticket (409 after — hasConfirmedParticipation).
 // Free, a single paid tier, or multiple named tiers — mirrors EventCreateBody.
 export type UpdateEventTicketTypesBody = {
+  /** Booked directly with the organizer (docs/architecture/book-directly.md). */
+  bookDirectly?: { url: string; priceFrom: number } | null;
   currency?: string | null;
   freeEvent?: boolean;
   singleTicket?: { price: number; quantity: number | null } | null;

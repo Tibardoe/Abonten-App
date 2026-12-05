@@ -20,6 +20,9 @@ export type EventForEditData = {
   event_category: string | null;
   event_type: string[] | string | null;
   require_registration: boolean | null;
+  /** Booked directly with the organizer (absent from an older server). */
+  booking_url?: string | null;
+  booking_price_from?: number | null;
   featured: boolean | null;
   /** @abonten/core/refundPolicy (absent from an older server). */
   refund_policy?: string | null;
@@ -86,6 +89,8 @@ export async function getEventForEditCore(
       event_category,
       event_type,
       require_registration,
+      booking_url,
+      booking_price_from,
       featured,
       refund_policy,
       refund_cutoff_hours,

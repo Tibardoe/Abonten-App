@@ -11,6 +11,10 @@ import {
   validateSingleDateRange,
   validateSpecificDates,
 } from "@/utils/eventDateValidation";
+import {
+  bookDirectlyProblemMessage,
+  readBookDirectly,
+} from "@abonten/core/bookDirectly";
 import type { GroupDiscountTier } from "@abonten/core/checkoutPricing";
 import {
   DEFAULT_SALES_CLOSE,
@@ -244,6 +248,16 @@ export function useEventUploadForm({
   const [singleTicket, setSingleTicket] = useState<number | null>(
     initialValues?.singleTicket ?? null,
   );
+  // Booked directly with the organizer (docs/architecture/book-directly.md).
+  const [bookingUrl, setBookingUrl] = useState<string>(
+    initialValues?.bookingUrl ?? "",
+  );
+  const [bookingPriceFrom, setBookingPriceFrom] = useState<string>(
+    initialValues?.bookingPriceFrom == null
+      ? ""
+      : String(initialValues.bookingPriceFrom),
+  );
+  const [bookingProblem, setBookingProblem] = useState<string | null>(null);
   const [singleTicketQuantity, setSingleTicketQuantity] = useState<
     number | null
   >(initialValues?.singleTicketQuantity ?? null);
@@ -365,13 +379,32 @@ export function useEventUploadForm({
   const handleTicketSelection = (selectedTicket: string) => {
     markTouched();
     setTicket(selectedTicket);
-    // A free event has nothing to discount: whatever codes were drafted
-    // before the switch go with it, so none can ride along on submit.
-    if (selectedTicket === TICKET_MODE.free) {
+    // A free event has nothing to discount, and one booked with the
+    // organizer sells nothing here: whatever codes were drafted before the
+    // switch go with it, so none can ride along on submit.
+    if (
+      selectedTicket === TICKET_MODE.free ||
+      selectedTicket === TICKET_MODE.bookDirectly
+    ) {
       setPromoCodes([]);
       setShowPromoCodeFormPopup(false);
     }
   };
+
+  const handleBookingUrl = (value: string) => {
+    markTouched();
+    setBookingUrl(value);
+    setBookingProblem(null);
+  };
+  const handleBookingPriceFrom = (value: string) => {
+    markTouched();
+    setBookingPriceFrom(value);
+    setBookingProblem(null);
+  };
+  const sellsHere =
+    !!ticket &&
+    ticket !== TICKET_MODE.free &&
+    ticket !== TICKET_MODE.bookDirectly;
 
   const handleSingleTicketWithTouch = (amount: number) => {
     markTouched();
@@ -399,14 +432,12 @@ export function useEventUploadForm({
                 : t.quantity * Math.max(1, t.admits ?? 1),
           }))
         : [];
-  const capacityProblem =
-    ticket && ticket !== TICKET_MODE.free
-      ? ticketCapacityProblem(tc, watchedCapacity, tiersForCapacity)
-      : null;
-  const capacityHint =
-    ticket && ticket !== TICKET_MODE.free
-      ? ticketCapacityHint(tc, watchedCapacity, tiersForCapacity)
-      : null;
+  const capacityProblem = sellsHere
+    ? ticketCapacityProblem(tc, watchedCapacity, tiersForCapacity)
+    : null;
+  const capacityHint = sellsHere
+    ? ticketCapacityHint(tc, watchedCapacity, tiersForCapacity)
+    : null;
 
   const handleMultipleTicketsWithTouch = (tickets: Ticket[]) => {
     markTouched();
@@ -453,6 +484,12 @@ export function useEventUploadForm({
       singleTicket: singleTicket ?? undefined,
       singleTicketQuantity: singleTicketQuantity ?? undefined,
       multipleTickets: multipleTickets.length > 0 ? multipleTickets : undefined,
+      bookingUrl: bookingUrl.trim() || undefined,
+      bookingPriceFrom:
+        bookingPriceFrom.trim() === "" ||
+        !Number.isFinite(Number(bookingPriceFrom))
+          ? undefined
+          : Number(bookingPriceFrom),
       promoCodes: promoCodes.length > 0 ? promoCodes : undefined,
       groupDiscounts: groupDiscounts.length > 0 ? groupDiscounts : undefined,
       requireRegistration: checked,
@@ -587,6 +624,18 @@ export function useEventUploadForm({
         return;
       }
 
+      const bookDirectly =
+        ticket === TICKET_MODE.bookDirectly
+          ? readBookDirectly({ url: bookingUrl, priceFrom: bookingPriceFrom })
+          : null;
+      if (bookDirectly && !bookDirectly.ok) {
+        const message = bookDirectlyProblemMessage(tc, bookDirectly.problem);
+        setBookingProblem(message);
+        toast.error(message);
+        setInvalidSection("tickets");
+        return;
+      }
+
       if (capacityProblem) {
         toast.error(capacityProblem);
         setInvalidSection("tickets");
@@ -603,18 +652,21 @@ export function useEventUploadForm({
         selectedFile: file,
         existingFlyer: !file ? existingFlyer : undefined,
         draftId: currentDraftId,
-        promoCodes: ticket === TICKET_MODE.free ? [] : promoCodes,
+        promoCodes: sellsHere ? promoCodes : [],
         freeEvents: ticket,
-        singleTicket,
+        singleTicket: bookDirectly ? null : singleTicket,
         singleTicketQuantity,
-        multipleTickets,
-        groupDiscounts: ticket === TICKET_MODE.free ? [] : groupDiscounts,
+        multipleTickets: bookDirectly ? [] : multipleTickets,
+        groupDiscounts: sellsHere ? groupDiscounts : [],
+        bookDirectly: bookDirectly?.ok
+          ? { url: bookDirectly.url, priceFrom: bookDirectly.priceFrom }
+          : null,
         currency: userCurrency,
         checked,
         clientRequestId: clientRequestIdRef.current,
         placeId: selectedPlaceId,
         // A free event has nothing to refund: it keeps the default.
-        refundPolicy: ticket === TICKET_MODE.free ? null : refundPolicy,
+        refundPolicy: sellsHere ? refundPolicy : null,
         salesCloseBeforeEndMinutes: salesCloseRequestValue(salesClose),
         ...eventDates,
       };
@@ -670,6 +722,12 @@ export function useEventUploadForm({
     handleChecked,
     refundPolicy,
     handleRefundPolicy,
+    bookingUrl,
+    handleBookingUrl,
+    bookingPriceFrom,
+    handleBookingPriceFrom,
+    bookingProblem,
+    currency: userCurrency,
     salesClose,
     handleSalesClose,
     promoCodes,

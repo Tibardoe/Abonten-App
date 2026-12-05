@@ -15,6 +15,7 @@ export type EventCtaKind =
   | "ended"
   | "in_progress" // started, nothing later left to sell
   | "sold_out"
+  | "book_direct" // booked with the organiser (docs/architecture/book-directly.md)
   | "no_tickets"; // nothing has been set up to sell yet
 
 export type EventCta = {
@@ -34,6 +35,8 @@ export type EventCtaInput = {
   soldOut: boolean;
   ticketTypeCount: number;
   isFree: boolean;
+  /** Booked with the organiser: the button opens their booking link. */
+  bookDirectly?: boolean;
   /** The viewer holds a live ticket for this event. */
   attending: boolean;
 };
@@ -47,6 +50,8 @@ export function resolveEventCtaKind(input: EventCtaInput): EventCtaKind {
   if (input.postponed) return "postponed";
   if (input.ended) return "ended";
   if (input.inProgressNoFuture) return "in_progress";
+  // Abonten sells nothing for these, so nothing here can be sold out.
+  if (input.bookDirectly) return "book_direct";
   if (input.soldOut) return "sold_out";
   if (input.ticketTypeCount === 0) return "no_tickets";
   return input.isFree ? "rsvp" : "buy";
@@ -61,6 +66,7 @@ const ACTIONABLE: Record<EventCtaKind, boolean> = {
   ended: false,
   in_progress: false,
   sold_out: false,
+  book_direct: true,
   no_tickets: false,
 };
 

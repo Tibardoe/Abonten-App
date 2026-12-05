@@ -2,7 +2,7 @@
 title: Crear y publicar un evento
 summary: El ciclo de vida de un evento de borrador a publicado, qué significa cada campo, tipos de entrada y precios, eventos con varias fechas y cambios después de publicar.
 order: 1
-lastUpdated: 2026-11-20
+lastUpdated: 2026-12-03
 status: Draft
 owner: Abonten Hub
 ---
@@ -31,7 +31,7 @@ Tu progreso se guarda como **borrador** sobre la marcha. Los borradores están e
 | Fechas y horas | Una sola fecha o varias **fechas**. En los eventos con varias fechas, quien compra elige la fecha al pagar. Un evento no puede empezar en el pasado. |
 | Lugar y ubicación | Elige la dirección o coloca un marcador en el mapa; el evento aparece en las búsquedas por zona y en «cerca de ti» gracias a esto. |
 | Cartel | Una imagen, que se sube directamente a nuestro servicio de imágenes con una barra de progreso. |
-| Tipos de entrada | Gratis (solo registro) o de pago. Para cada tipo de pago: nombre, precio (en la moneda de tu país; en Ghana, cedis) y cantidad disponible. Las cantidades son límites estrictos: las ventas se detienen cuando se agotan. |
+| Tipos de entrada | Gratis (solo registro) o de pago. Para cada tipo de pago: nombre, precio (en la moneda de tu país; en Ghana, cedis) y cantidad disponible. Las cantidades son límites estrictos: las ventas se detienen cuando se agotan. O **Reserva directa con el organizador**: la gente reserva en tu propia web o por WhatsApp y Abonten no vende nada — consulta [Vender entradas](/help/organizers/selling-tickets-and-promo-codes). |
 | Visibilidad | Publicar ya o dejarlo como borrador. |
 
 ## Varias funciones: una obra, una temporada, una gira

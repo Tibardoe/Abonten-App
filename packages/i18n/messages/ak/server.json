@@ -657,7 +657,10 @@
     "thatSeatingPlanWasnTFound": "That seating plan wasn't found.",
     "theSectionsAreNotInTheExpected": "The sections are not in the expected shape.",
     "thisEventWasnTFound": "This event wasn't found.",
-    "ticketsAreBeingBoughtForThisEvent": "Tickets are being bought for this event right now. Try again in a moment."
+    "ticketsAreBeingBoughtForThisEvent": "Tickets are being bought for this event right now. Try again in a moment.",
+    "thisEventIsBookedDirectlyWithThe": "This event is booked directly with the organizer, so it sells no tickets on Abonten.",
+    "thisEventSellsTicketsOnAbontenRemove": "This event sells tickets on Abonten. Remove its ticket types before people book directly with the organizer.",
+    "promoCodesArenTAvailableOnAn": "Promo codes aren't available on an event booked directly with the organizer."
   },
   "defaultPaymentMethodUpdated": "Default payment method updated",
   "defaultPayoutAccountUpdated": "Default payout account updated",

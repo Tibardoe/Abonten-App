@@ -3,6 +3,7 @@
 import setEventGroupDiscounts from "@/actions/setEventGroupDiscounts";
 import updateEventTicketTypes from "@/actions/updateEventTicketTypes";
 import ManagePromoCodesButton from "@/components/atoms/ManagePromoCodesButton";
+import BookDirectlyFields from "@/components/molecules/BookDirectlyFields";
 import EditEventFormFields from "@/components/molecules/EditEventFormFields";
 import GroupDiscountInputs from "@/components/molecules/GroupDiscountInputs";
 import TicketInputs from "@/components/molecules/TicketInputs";
@@ -11,6 +12,10 @@ import TicketTypeNotesEditor from "@/events/molecules/TicketTypeNotesEditor";
 import { TICKET_MODE, type TicketMode } from "@/events/ticketMode";
 import { useEventEditForm } from "@/hooks/useEventEditForm";
 import { useToast } from "@/hooks/useToast";
+import {
+  bookDirectlyProblemMessage,
+  readBookDirectly,
+} from "@abonten/core/bookDirectly";
 import {
   type GroupDiscountTier,
   purchasesLeft,
@@ -40,14 +45,28 @@ type ManageEventDetailsSectionProps = {
   onSaved: () => void;
 };
 
-function inferInitialTicketState(ticketTypes: ManagedEventTicketType[]): {
+function inferInitialTicketState(
+  ticketTypes: ManagedEventTicketType[],
+  event: { booking_url: string | null; currency: string | null },
+): {
   mode: TicketMode;
   singleTicket: number | null;
   singleTicketQuantity: number | null;
   multipleTickets: Ticket[];
   currency: string;
 } {
-  const currency = ticketTypes[0]?.currency ?? "";
+  const currency = ticketTypes[0]?.currency ?? event.currency ?? "";
+
+  // Booked directly with the organizer (book-directly.md): no ticket types.
+  if (event.booking_url) {
+    return {
+      mode: TICKET_MODE.bookDirectly,
+      singleTicket: null,
+      singleTicketQuantity: null,
+      multipleTickets: [],
+      currency,
+    };
+  }
 
   if (ticketTypes.length === 1 && ticketTypes[0].type === FREE_TICKET_TYPE) {
     return {
@@ -127,7 +146,10 @@ export default function ManageEventDetailsSection({
     onSubmit,
   } = eventEditForm;
 
-  const initialTicketState = inferInitialTicketState(event.ticket_type ?? []);
+  const initialTicketState = inferInitialTicketState(
+    event.ticket_type ?? [],
+    event,
+  );
 
   const [ticketMode, setTicketMode] = useState<TicketMode | null>(
     initialTicketState.mode,
@@ -144,6 +166,11 @@ export default function ManageEventDetailsSection({
     initialTicketState.multipleTickets,
   );
   const [isSavingTickets, setIsSavingTickets] = useState(false);
+  const [bookingUrl, setBookingUrl] = useState<string>(event.booking_url ?? "");
+  const [bookingPriceFrom, setBookingPriceFrom] = useState<string>(
+    event.booking_price_from == null ? "" : String(event.booking_price_from),
+  );
+  const [bookingProblem, setBookingProblem] = useState<string | null>(null);
 
   // Group tickets and group prices (switched on per organizer by staff).
   const groupPricingEnabled = !!event.group_pricing_enabled;
@@ -179,15 +206,26 @@ export default function ManageEventDetailsSection({
   };
 
   const handleSaveTicketTypes = async () => {
+    const booking =
+      ticketMode === TICKET_MODE.bookDirectly
+        ? readBookDirectly({ url: bookingUrl, priceFrom: bookingPriceFrom })
+        : null;
+    if (booking && !booking.ok) {
+      setBookingProblem(bookDirectlyProblemMessage(tc, booking.problem));
+      return;
+    }
     setIsSavingTickets(true);
     try {
       const response = await updateEventTicketTypes({
         eventId: event.id,
         freeEvents: ticketMode,
         currency: initialTicketState.currency,
-        singleTicket,
+        singleTicket: booking ? null : singleTicket,
         singleTicketQuantity,
-        multipleTickets,
+        multipleTickets: booking ? [] : multipleTickets,
+        bookDirectly: booking?.ok
+          ? { url: booking.url, priceFrom: booking.priceFrom }
+          : null,
       });
 
       if (response.status === 200) {
@@ -216,14 +254,17 @@ export default function ManageEventDetailsSection({
                 : t.quantity * Math.max(1, t.admits ?? 1),
           }))
         : [];
-  const capacityProblem =
-    ticketMode && ticketMode !== TICKET_MODE.free
-      ? ticketCapacityProblem(tc, watchedCapacity, tiersForCapacity)
-      : null;
-  const capacityHint =
-    ticketMode && ticketMode !== TICKET_MODE.free
-      ? ticketCapacityHint(tc, watchedCapacity, tiersForCapacity)
-      : null;
+  const sellsHere =
+    !!ticketMode &&
+    ticketMode !== TICKET_MODE.free &&
+    ticketMode !== TICKET_MODE.bookDirectly &&
+    initialTicketState.mode !== TICKET_MODE.bookDirectly;
+  const capacityProblem = sellsHere
+    ? ticketCapacityProblem(tc, watchedCapacity, tiersForCapacity)
+    : null;
+  const capacityHint = sellsHere
+    ? ticketCapacityHint(tc, watchedCapacity, tiersForCapacity)
+    : null;
 
   const saveButtonLabel = isResolvingLocation
     ? t("resolvingLocation")
@@ -255,6 +296,7 @@ export default function ManageEventDetailsSection({
         <EditEventFormFields
           {...eventEditForm}
           restrictedLocked={hasConfirmedParticipation}
+          bookDirectly={initialTicketState.mode === TICKET_MODE.bookDirectly}
         />
 
         {capacityProblem && (
@@ -281,7 +323,7 @@ export default function ManageEventDetailsSection({
           <p className="text-sm text-muted-foreground">
             {hasConfirmedParticipation
               ? t("thisEventAlreadyHasConfirmedTickets")
-              : t("freeEntryASinglePaidTicket")}
+              : t("ticketOptionsIntro")}
           </p>
         </div>
 
@@ -305,6 +347,23 @@ export default function ManageEventDetailsSection({
               handleSingleTicket={setSingleTicket}
               singleTicketQuantity={singleTicketQuantity}
               handleSingleTicketQuantity={setSingleTicketQuantity}
+            />
+          )}
+
+          {ticketMode === TICKET_MODE.bookDirectly && (
+            <BookDirectlyFields
+              url={bookingUrl}
+              priceFrom={bookingPriceFrom}
+              onUrlChange={(value) => {
+                setBookingUrl(value);
+                setBookingProblem(null);
+              }}
+              onPriceFromChange={(value) => {
+                setBookingPriceFrom(value);
+                setBookingProblem(null);
+              }}
+              currency={initialTicketState.currency || null}
+              problem={bookingProblem}
             />
           )}
 
@@ -388,18 +447,22 @@ export default function ManageEventDetailsSection({
           </>
         )}
 
-      <hr className="border-border" />
+      {initialTicketState.mode === TICKET_MODE.bookDirectly ? null : (
+        <>
+          <hr className="border-border" />
 
-      <div>
-        <h2 className="font-semibold text-lg mb-2">{t("promoCodes")}</h2>
-        {initialTicketState.mode === TICKET_MODE.free ? (
-          <p className="text-sm text-muted-foreground">
-            {t("promoCodesArenTAvailableOn")}
-          </p>
-        ) : (
-          <ManagePromoCodesButton eventId={event.id} />
-        )}
-      </div>
+          <div>
+            <h2 className="font-semibold text-lg mb-2">{t("promoCodes")}</h2>
+            {initialTicketState.mode === TICKET_MODE.free ? (
+              <p className="text-sm text-muted-foreground">
+                {t("promoCodesArenTAvailableOn")}
+              </p>
+            ) : (
+              <ManagePromoCodesButton eventId={event.id} />
+            )}
+          </div>
+        </>
+      )}
     </div>
   );
 }

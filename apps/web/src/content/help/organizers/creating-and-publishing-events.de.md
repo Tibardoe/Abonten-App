@@ -2,7 +2,7 @@
 title: Ein Event erstellen und veröffentlichen
 summary: Der Weg eines Events vom Entwurf bis zur Veröffentlichung, was jedes Feld bedeutet, Ticketarten und Preise, Events mit mehreren Terminen und Änderungen nach der Veröffentlichung.
 order: 1
-lastUpdated: 2026-11-20
+lastUpdated: 2026-12-03
 status: Draft
 owner: Abonten Hub
 ---
@@ -31,7 +31,7 @@ Dein Fortschritt wird laufend als **Entwurf** gespeichert. Entwürfe findest du 
 | Daten und Uhrzeiten | Ein einzelner Termin oder mehrere **Termine**. Bei Events mit mehreren Terminen wählen Käufer den Termin an der Kasse. Ein Event kann nicht in der Vergangenheit beginnen. |
 | Veranstaltungsort und Lage | Wähle die Adresse oder setze eine Markierung auf der Karte; darüber erscheint das Event in Ortssuchen und unter „in deiner Nähe“. |
 | Flyer | Ein Bild, das mit Fortschrittsbalken direkt zu unserem Bilddienst hochgeladen wird. |
-| Ticketarten | Kostenlos (nur Anmeldung) oder kostenpflichtig. Für jede kostenpflichtige Art: Name, Preis (in der Währung deines Landes, in Ghana Cedi) und verfügbare Menge. Mengen sind feste Grenzen – der Verkauf endet, wenn sie aufgebraucht sind. |
+| Ticketarten | Kostenlos (nur Anmeldung) oder kostenpflichtig. Für jede kostenpflichtige Art: Name, Preis (in der Währung deines Landes, in Ghana Cedi) und verfügbare Menge. Mengen sind feste Grenzen – der Verkauf endet, wenn sie aufgebraucht sind. Oder **Direkt beim Veranstalter buchen**: Die Leute buchen auf deiner eigenen Website oder über WhatsApp, und Abonten verkauft nichts – siehe [Tickets verkaufen](/help/organizers/selling-tickets-and-promo-codes). |
 | Sichtbarkeit | Jetzt veröffentlichen oder als Entwurf behalten. |
 
 ## Mehrere Vorstellungen: ein Stück, eine Reihe, eine Tour

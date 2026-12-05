@@ -14,6 +14,10 @@ import { useToast } from "@/hooks/useToast";
 import { actionUnreachable } from "@/utils/actionUnreachable";
 import { uploadToCloudinary } from "@/utils/uploadToCloudinary";
 import {
+  bookDirectlyProblemMessage,
+  readBookDirectly,
+} from "@abonten/core/bookDirectly";
+import {
   eventCategoryLabel,
   eventTypeLabel,
 } from "@abonten/core/categoryLabels";
@@ -101,6 +105,11 @@ export default function EventOnboardingWizard({
   // organiser sees who is coming and checks them in) or just be open.
   // On by default: it is what the outreach messages offer organisers.
   const [requireRegistration, setRequireRegistration] = useState(true);
+  // Booked directly with the organiser (their website or WhatsApp): the
+  // listing points there and sells nothing on Abonten (book-directly.md).
+  const [bookDirectly, setBookDirectly] = useState(false);
+  const [bookingUrl, setBookingUrl] = useState("");
+  const [bookingPrice, setBookingPrice] = useState("");
   // One price, or several named ticket types (Early bird, Regular, VIP).
   const [tiers, setTiers] = useState([
     { id: 0, name: "", price: "", quantity: "" },
@@ -211,12 +220,17 @@ export default function EventOnboardingWizard({
                   endsAt: toIso(d.end),
                 }))
               : null,
-          capacity: capacity ? Number(capacity) : null,
+          capacity: capacity && !bookDirectly ? Number(capacity) : null,
           websiteUrl: null,
-          requireRegistration: freeEvent && requireRegistration,
-          freeEvent,
+          requireRegistration:
+            !bookDirectly && freeEvent && requireRegistration,
+          freeEvent: !bookDirectly && freeEvent,
+          bookDirectly:
+            booking?.ok && bookDirectly
+              ? { url: booking.url, priceFrom: booking.priceFrom }
+              : null,
           singleTicket:
-            freeEvent || tiers.length > 1
+            bookDirectly || freeEvent || tiers.length > 1
               ? null
               : {
                   price: Number(tiers[0].price),
@@ -225,7 +239,7 @@ export default function EventOnboardingWizard({
                     : null,
                 },
           multipleTickets:
-            !freeEvent && tiers.length > 1
+            !bookDirectly && !freeEvent && tiers.length > 1
               ? tiers.map((tier) => ({
                   type: tier.name.trim(),
                   price: Number(tier.price),
@@ -248,13 +262,17 @@ export default function EventOnboardingWizard({
   const datesReady = dates.every(
     (d) => d.start && d.end && new Date(d.end) > new Date(d.start),
   );
-  const ticketsReady =
-    freeEvent ||
-    tiers.every(
-      (tier) =>
-        Number(tier.price) > 0 &&
-        (tiers.length === 1 || tier.name.trim().length > 0),
-    );
+  const booking = bookDirectly
+    ? readBookDirectly({ url: bookingUrl, priceFrom: bookingPrice })
+    : null;
+  const ticketsReady = booking
+    ? booking.ok
+    : freeEvent ||
+      tiers.every(
+        (tier) =>
+          Number(tier.price) > 0 &&
+          (tiers.length === 1 || tier.name.trim().length > 0),
+      );
   const detailsReady =
     title.trim().length >= 3 &&
     description.trim().length >= 80 &&
@@ -507,12 +525,54 @@ export default function EventOnboardingWizard({
           <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
-              checked={freeEvent}
-              onChange={(e) => setFreeEvent(e.target.checked)}
+              checked={bookDirectly}
+              onChange={(e) => setBookDirectly(e.target.checked)}
             />
-            {t("freeToAttend")}
+            {t("bookDirectlyToggle")}
           </label>
-          {freeEvent ? (
+          {bookDirectly ? (
+            <div className="grid gap-3 md:grid-cols-2">
+              <div className="flex flex-col gap-1">
+                <Label htmlFor="e-booking-url">{t("bookingLink")}</Label>
+                <Input
+                  id="e-booking-url"
+                  inputMode="url"
+                  value={bookingUrl}
+                  placeholder={t("bookingLinkPlaceholder")}
+                  onChange={(e) => setBookingUrl(e.target.value)}
+                  maxLength={500}
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <Label htmlFor="e-booking-price">
+                  {t("bookingPriceFromGh")}
+                </Label>
+                <Input
+                  id="e-booking-price"
+                  inputMode="decimal"
+                  value={bookingPrice}
+                  placeholder="0"
+                  onChange={(e) => setBookingPrice(e.target.value)}
+                />
+              </div>
+              {booking && !booking.ok && (bookingUrl || bookingPrice) ? (
+                <p className="text-sm text-destructive md:col-span-2">
+                  {bookDirectlyProblemMessage(tc, booking.problem)}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+          {bookDirectly ? null : (
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={freeEvent}
+                onChange={(e) => setFreeEvent(e.target.checked)}
+              />
+              {t("freeToAttend")}
+            </label>
+          )}
+          {freeEvent && !bookDirectly ? (
             <label className="flex items-center gap-2 text-sm">
               <input
                 type="checkbox"
@@ -522,7 +582,7 @@ export default function EventOnboardingWizard({
               {t("peopleRegisterForAFreeTicket")}
             </label>
           ) : null}
-          {!freeEvent ? (
+          {!freeEvent && !bookDirectly ? (
             <div className="flex flex-col gap-3">
               {tiers.length > 1 ? (
                 <p className="text-sm font-medium">{t("ticketTypes")}</p>

@@ -100,6 +100,24 @@ export default function TicketType({
           <div className="space-y-2">
             <button
               type="button"
+              onClick={() => handleTicket(TICKET_MODE.bookDirectly)}
+              className="flex justify-between items-center w-full text-sm text-left"
+            >
+              {t("bookDirectlyOption")}
+              <span className="w-[20px] h-[20px] shrink-0 rounded-full grid place-items-center border border-border">
+                <span
+                  className={cn("bg-primary w-[10px] h-[10px] rounded-full", {
+                    hidden: ticket !== TICKET_MODE.bookDirectly,
+                    flex: ticket === TICKET_MODE.bookDirectly,
+                  })}
+                />
+              </span>
+            </button>
+          </div>
+
+          <div className="space-y-2">
+            <button
+              type="button"
               onClick={() => handleTicket(TICKET_MODE.multiple)}
               className="flex justify-between items-center w-full text-sm"
             >

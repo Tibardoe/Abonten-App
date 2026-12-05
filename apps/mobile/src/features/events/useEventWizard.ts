@@ -14,6 +14,10 @@ import type {
   EventDraftPayload,
   SaveEventDraftResult,
 } from "@abonten/api-client";
+import {
+  bookDirectlyProblemMessage,
+  readBookDirectly,
+} from "@abonten/core/bookDirectly";
 import type { GroupDiscountTier } from "@abonten/core/checkoutPricing";
 import { buildCloudinaryUrl } from "@abonten/core/cloudinaryUrl";
 import { eventCategoriesAndTypes } from "@abonten/core/eventCategoriesAndTypes";
@@ -101,7 +105,7 @@ const EVENT_MESSAGES = {
 };
 
 export type ScheduleMode = "single" | "specific";
-export type TicketMode = "free" | "single" | "multiple";
+export type TicketMode = "free" | "single" | "multiple" | "book_direct";
 
 // Each editable-list row carries a stable `id` (generated on add) so React
 // keys survive reordering/removal — the values themselves aren't unique.
@@ -356,6 +360,9 @@ export function useEventWizard(
   const [ticketPrice, setTicketPrice] = useState("");
   const [ticketQuantity, setTicketQuantity] = useState("");
   const [tiers, setTiers] = useState<TicketTier[]>([]);
+  // Booked directly with the organizer (docs/architecture/book-directly.md).
+  const [bookingUrl, setBookingUrl] = useState("");
+  const [bookingPriceFrom, setBookingPriceFrom] = useState("");
 
   // promo codes
   const [promos, setPromos] = useState<PromoDraft[]>([]);
@@ -622,8 +629,16 @@ export function useEventWizard(
     if (p.latitude != null && p.longitude != null)
       setCoords({ lat: p.latitude, lng: p.longitude });
 
-    if (p.ticket === "free" || p.ticket === "single" || p.ticket === "multiple")
+    if (
+      p.ticket === "free" ||
+      p.ticket === "single" ||
+      p.ticket === "multiple" ||
+      p.ticket === "book_direct"
+    )
       setTicketMode(p.ticket);
+    if (p.bookingUrl) setBookingUrl(p.bookingUrl);
+    if (p.bookingPriceFrom != null)
+      setBookingPriceFrom(String(p.bookingPriceFrom));
     if (p.singleTicket != null) setTicketPrice(String(p.singleTicket));
     if (p.singleTicketQuantity != null)
       setTicketQuantity(String(p.singleTicketQuantity));
@@ -707,6 +722,16 @@ export function useEventWizard(
           : undefined,
       multipleDates: multi && multi.length > 0 ? multi : undefined,
       ticket: ticketMode,
+      bookingUrl:
+        ticketMode === "book_direct" && bookingUrl.trim()
+          ? bookingUrl.trim()
+          : undefined,
+      bookingPriceFrom:
+        ticketMode === "book_direct" &&
+        bookingPriceFrom.trim() !== "" &&
+        Number.isFinite(Number(bookingPriceFrom))
+          ? Number(bookingPriceFrom)
+          : undefined,
       singleTicket:
         ticketMode === "single" && ticketPrice.trim() !== ""
           ? Number(ticketPrice)
@@ -852,20 +877,20 @@ export function useEventWizard(
                 : Number(t.quantity) * admitsOf(t),
           }))
         : [];
-  const capacityProblem =
-    ticketMode === "free"
-      ? null
-      : ticketCapacityProblem(tc, capacityNumber, tiersForCapacity);
-  const capacityHint =
-    ticketMode === "free"
-      ? null
-      : ticketCapacityHint(tc, capacityNumber, tiersForCapacity);
+  // Free and booked-with-the-organizer listings sell nothing here.
+  const sellsHere = ticketMode === "single" || ticketMode === "multiple";
+  const capacityProblem = sellsHere
+    ? ticketCapacityProblem(tc, capacityNumber, tiersForCapacity)
+    : null;
+  const capacityHint = sellsHere
+    ? ticketCapacityHint(tc, capacityNumber, tiersForCapacity)
+    : null;
 
   // A free event has nothing to discount: switching to it drops any promo
   // codes drafted so far, and the wizard skips the promo step.
   function selectTicketMode(mode: TicketMode) {
     setTicketMode(mode);
-    if (mode === "free") setPromos([]);
+    if (mode === "free" || mode === "book_direct") setPromos([]);
   }
 
   function buildTickets():
@@ -873,12 +898,28 @@ export function useEventWizard(
         ok: true;
         body: Pick<
           EventCreateBody,
-          "freeEvent" | "singleTicket" | "multipleTickets"
+          "freeEvent" | "singleTicket" | "multipleTickets" | "bookDirectly"
         >;
       }
     | { ok: false; message: string } {
     if (ticketMode === "free") {
       return { ok: true, body: { freeEvent: true } };
+    }
+    if (ticketMode === "book_direct") {
+      const read = readBookDirectly({
+        url: bookingUrl,
+        priceFrom: bookingPriceFrom,
+      });
+      if (!read.ok) {
+        return {
+          ok: false,
+          message: bookDirectlyProblemMessage(tc, read.problem),
+        };
+      }
+      return {
+        ok: true,
+        body: { bookDirectly: { url: read.url, priceFrom: read.priceFrom } },
+      };
     }
     if (ticketMode === "single") {
       const price = Number(ticketPrice);
@@ -956,7 +997,7 @@ export function useEventWizard(
 
   /** The tiers as the server takes them; null when none are complete. */
   function buildGroupDiscounts(): GroupDiscountTier[] | null {
-    if (ticketMode === "free") return null;
+    if (!sellsHere) return null;
     const cleaned = groupPrices
       .map((g) => ({
         minTickets: Number(g.minTickets),
@@ -976,7 +1017,7 @@ export function useEventWizard(
   })();
 
   function buildPromos(): EventCreateBody["promoCodes"] {
-    if (ticketMode === "free") return null;
+    if (!sellsHere) return null;
     const cleaned = promos
       .map((p) => ({
         promoCode: p.promoCode.trim().toUpperCase(),
@@ -1072,9 +1113,15 @@ export function useEventWizard(
         latitude: coords.lat,
         longitude: coords.lng,
         capacity:
-          capNum && Number.isFinite(capNum) && capNum > 0 ? capNum : null,
+          ticketMode !== "book_direct" &&
+          capNum &&
+          Number.isFinite(capNum) &&
+          capNum > 0
+            ? capNum
+            : null,
         websiteUrl: website.trim() || null,
-        requireRegistration,
+        requireRegistration:
+          ticketMode === "book_direct" ? false : requireRegistration,
         clientRequestId,
         ...flyerFields,
         startsAt: schedule.startsAt ?? null,
@@ -1085,9 +1132,7 @@ export function useEventWizard(
         promoCodes: buildPromos(),
         placeId: venuePlace?.id ?? null,
         // A free event has nothing to refund: it keeps the default.
-        ...refundPolicyRequestFields(
-          ticketMode === "free" ? null : refundPolicy,
-        ),
+        ...refundPolicyRequestFields(sellsHere ? refundPolicy : null),
         salesCloseBeforeEndMinutes: salesCloseRequestValue(salesClose),
       });
     } finally {
@@ -1241,6 +1286,10 @@ export function useEventWizard(
     // tickets
     ticketMode,
     setTicketMode: selectTicketMode,
+    bookingUrl,
+    setBookingUrl,
+    bookingPriceFrom,
+    setBookingPriceFrom,
     refundPolicy,
     setRefundPolicy,
     salesClose,

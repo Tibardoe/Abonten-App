@@ -57,7 +57,7 @@ async function eventCard(
     await publicSupabase
       .from("event")
       .select(
-        "event_code, title, starts_at, ends_at, timezone, address, status, require_registration, flyer_public_id, flyer_version, event_occurrence(starts_at, ends_at), ticket_type(type, price, currency), place:place_id(name)",
+        "event_code, title, starts_at, ends_at, timezone, address, status, require_registration, currency, booking_url, booking_price_from, flyer_public_id, flyer_version, event_occurrence(starts_at, ends_at), ticket_type(type, price, currency), place:place_id(name)",
       )
       .eq("event_code", code.toUpperCase())
       .maybeSingle(),
@@ -73,7 +73,13 @@ async function eventCard(
     row.timezone,
     locale,
   );
-  const offer = eventShareOffer(row.ticket_type ?? []);
+  // Booked with the organizer: their "from" price (book-directly.md).
+  const offer = eventShareOffer(
+    row.ticket_type ?? [],
+    row.booking_url
+      ? { priceFrom: row.booking_price_from, currency: row.currency }
+      : null,
+  );
   const price =
     offer.kind === "tickets"
       ? t(offer.single ? "shareKit.ticketsAt" : "shareKit.ticketsFrom", {
@@ -85,7 +91,11 @@ async function eventCard(
       : offer.kind === "free"
         ? t("shareKit.freeEntry")
         : null;
-  const action = eventShareAction(offer, row.require_registration);
+  const action = eventShareAction(
+    offer,
+    row.require_registration,
+    !!row.booking_url,
+  );
   const cta =
     action === "tickets"
       ? t("shareKit.ctaTickets")

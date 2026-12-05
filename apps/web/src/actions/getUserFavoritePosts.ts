@@ -99,8 +99,15 @@ export const getUserFavoritePosts = withActionLocale(
         ...favorite,
         event: {
           ...event,
-          price: cheapestTicket?.price,
-          currency: cheapestTicket?.currency,
+          // Booked with the organizer: their "from" price (book-directly.md).
+          price:
+            cheapestTicket?.price ??
+            (event.booking_url
+              ? Number(event.booking_price_from ?? 0)
+              : undefined),
+          currency:
+            cheapestTicket?.currency ??
+            (event.booking_url ? event.currency : undefined),
           attendanceCount: attendanceCounts[event.id] ?? 0,
         },
       };

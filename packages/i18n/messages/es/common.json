@@ -975,5 +975,12 @@
   "usernameTaken": "@{username} ya está en uso",
   "usernameSuggestions": "Prueba uno de estos:",
   "usernameCheckFailed": "No pudimos comprobar este nombre de usuario ahora mismo. Igual puedes guardarlo.",
-  "accountNoLongerOnAbonten": "Esta cuenta ya no está en Abonten."
+  "accountNoLongerOnAbonten": "Esta cuenta ya no está en Abonten.",
+  "bookDirectlyOption": "Reserva directa con el organizador",
+  "bookDirectlyHint": "La gente reserva en tu propio sitio web o por WhatsApp. Abonten muestra tu evento y la lleva a tu enlace. Abonten no vende entradas ni cobra pagos por él.",
+  "bookingLink": "Enlace de reserva",
+  "bookingLinkPlaceholder": "tusitio.com/entradas",
+  "bookingPriceFrom": "Precio desde",
+  "bookingPriceFromIn": "Precio desde ({currency})",
+  "bookingPriceFromHint": "El precio más bajo, que se muestra en Abonten. Pon 0 si es gratis."
 }

@@ -686,6 +686,15 @@ export const fieldOpsEventSubmitSchema = z
         .nullable()
         .optional(),
       freeEvent: z.boolean(),
+      // Booked directly with the organiser (docs/architecture/book-directly.md):
+      // their booking link and the lowest price (0 = free); nothing sold here.
+      bookDirectly: z
+        .object({
+          url: z.string().trim().min(1).max(500),
+          priceFrom: z.number().min(0).max(1_000_000_000),
+        })
+        .nullable()
+        .optional(),
       singleTicket: eventTicket.nullable().optional(),
       // More than one ticket type ("Early bird", "Regular", "VIP").
       multipleTickets: z
@@ -729,6 +738,7 @@ export const fieldOpsEventSubmitSchema = z
   .refine(
     (v) =>
       v.event.freeEvent ||
+      Boolean(v.event.bookDirectly) ||
       Boolean(v.event.singleTicket) ||
       Boolean(v.event.multipleTickets?.length),
     {

@@ -48,18 +48,25 @@ export function EventWizardReview({ w }: { w: EventWizard }) {
         ? t("refundPolicy.none")
         : t("refundPolicy.untilStart");
   const ticketing =
-    w.ticketMode === "free"
-      ? t("free")
-      : w.ticketMode === "single"
-        ? w.ticketQuantity
-          ? t("quantityAvailable", {
-              price: formatMoney(w.currency, Number(w.ticketPrice || 0), {
-                locale,
-              }),
-              count: w.ticketQuantity,
-            })
-          : formatMoney(w.currency, Number(w.ticketPrice || 0), { locale })
-        : t("ticketTypesCount", { count: w.tiers.length });
+    w.ticketMode === "book_direct"
+      ? t("bookDirectly.reviewLine", {
+          price: formatMoney(w.currency, Number(w.bookingPriceFrom || 0), {
+            locale,
+            trimZeroFraction: true,
+          }),
+        })
+      : w.ticketMode === "free"
+        ? t("free")
+        : w.ticketMode === "single"
+          ? w.ticketQuantity
+            ? t("quantityAvailable", {
+                price: formatMoney(w.currency, Number(w.ticketPrice || 0), {
+                  locale,
+                }),
+                count: w.ticketQuantity,
+              })
+            : formatMoney(w.currency, Number(w.ticketPrice || 0), { locale })
+          : t("ticketTypesCount", { count: w.tiers.length });
 
   return (
     <View className="gap-4">
@@ -91,15 +98,19 @@ export function EventWizardReview({ w }: { w: EventWizard }) {
         {w.promos.length > 0 ? (
           <Row label={t("promoCodes2")} value={String(w.promos.length)} />
         ) : null}
-        <Row
-          label={t("registration")}
-          value={w.requireRegistration ? t("required") : t("notRequired")}
-        />
-        <Row
-          label={t("salesClose.label")}
-          value={salesCloseText(salesCloseRequestValue(w.salesClose))}
-        />
-        {w.ticketMode !== "free" ? (
+        {w.ticketMode === "book_direct" ? null : (
+          <>
+            <Row
+              label={t("registration")}
+              value={w.requireRegistration ? t("required") : t("notRequired")}
+            />
+            <Row
+              label={t("salesClose.label")}
+              value={salesCloseText(salesCloseRequestValue(w.salesClose))}
+            />
+          </>
+        )}
+        {w.ticketMode === "single" || w.ticketMode === "multiple" ? (
           <Row label={t("refundPolicy.label")} value={refundLabel} />
         ) : null}
       </View>

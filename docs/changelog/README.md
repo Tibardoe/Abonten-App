@@ -16,6 +16,10 @@ complianceReviewRequired: no
 
 Format: `YYYY-MM-DD · area · change · (doc versions affected)`.
 
+## 2026-12-03 — Book directly with the organizer
+
+- Built at the founder's request for organizers who sell elsewhere (a tour priced in dollars, a brunch booked on WhatsApp): a fourth ticket option, **Book directly with the organizer**, takes a booking link (website or WhatsApp) and a "from" price. The event page shows "From {price}" and a "Book on WhatsApp" / "Book on {site}" button with a note that Abonten sells, charges and refunds nothing for it; lists, cards, search, price filters, Abonten Weekly, share images and structured data use the "from" price, so such a listing is never shown as Free again. The database keeps the two modes apart (no ticket types or registration with a link). Website create/edit, Field Ops, app create/edit and the mobile API. Migration `20261203100000_book_directly`. Docs: new `architecture/book-directly.md`; `architecture/explore-lists.md` 1.3, `architecture/share-kit.md` 1.3; help `organizers/selling-tickets-and-promo-codes` and `organizers/creating-and-publishing-events` (all five languages).
+
 ## 2026-11-27 — A business owner's code lasts 30 minutes
 
 - The founder kept losing owners' consent codes to the 5-minute limit while relaying them through a manager on Instagram or WhatsApp. A Field Ops owner-consent code now lasts 30 minutes, and the text says so; sign-in, phone-change and mobile money codes stay at 5 minutes. Still one code at a time, five tries, and the same send limits. `pendingOtpTtlMs` in `packages/services/src/profile/phoneOtpStore.ts`. Docs: `architecture/field-ops.md`, `field-operations/onboarding-places.md` 1.2.

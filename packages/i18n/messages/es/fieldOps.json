@@ -567,5 +567,9 @@
   "noCodeOrDidItRunOut": "¿No te llegó el código o caducó?",
   "sendMeANewCode": "Enviarme un código nuevo",
   "weSentYouANewCode": "Te hemos enviado un código nuevo.",
-  "couldNotSendANewCode": "No pudimos enviar un código nuevo. Inténtalo de nuevo en un minuto."
+  "couldNotSendANewCode": "No pudimos enviar un código nuevo. Inténtalo de nuevo en un minuto.",
+  "bookDirectlyToggle": "La gente reserva directamente con el organizador (su web o WhatsApp), no en Abonten",
+  "bookingLink": "Enlace de reserva",
+  "bookingLinkPlaceholder": "sitio.com/entradas",
+  "bookingPriceFromGh": "Precio desde (GH₵, 0 si es gratis)"
 }

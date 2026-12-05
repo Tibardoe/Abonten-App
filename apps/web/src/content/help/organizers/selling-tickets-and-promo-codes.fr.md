@@ -2,7 +2,7 @@
 title: Vendre des billets, codes promo et commission des promoteurs
 summary: Comment fonctionnent les ventes et les réservations, créer des codes promo, proposer une commission aux promoteurs et lire les statistiques de vos ventes.
 order: 2
-lastUpdated: 2026-11-23
+lastUpdated: 2026-12-03
 status: Draft
 owner: Abonten Hub
 ---
@@ -96,3 +96,17 @@ Utilisez **Partager** sur la page de l'événement. Quand le programme Abonten R
 ## Complet et listes d'attente
 
 Les ventes s'arrêtent automatiquement quand la quantité d'un type de billet est atteinte, ou quand la capacité de l'événement l'est. Abonten n'a pas de liste d'attente. Les quantités et la capacité ne peuvent être augmentées depuis **Modifier** que jusqu'à la confirmation du premier billet ; ensuite, elles sont verrouillées, comme les types de billets eux-mêmes.
+
+## Laisser les gens réserver directement auprès de vous
+
+Si les gens réservent déjà auprès de vous ailleurs (votre site, une autre billetterie ou WhatsApp), vous pouvez publier l'événement sur Abonten sans y vendre de billets. À la création de l'événement, ou plus tard sous **Modifier** tant que le premier billet n'est pas confirmé, choisissez **Réservation directe auprès de l'organisateur** au lieu d'une option de billet gratuite ou payante, puis ajoutez :
+
+- **Lien de réservation** : la page où les gens réservent, par exemple `votresite.com/billets` ou un lien WhatsApp (`wa.me/233…`).
+- **Prix à partir de** : le prix le plus bas payé, dans la monnaie de l'événement. Mettez 0 si c'est gratuit.
+
+La page de l'événement affiche alors « À partir de » ce prix et un bouton **Réserver sur WhatsApp** ou **Réserver sur {votre site}** qui ouvre votre lien. Les listes, la recherche et les filtres de prix utilisent ce même prix : un événement payant n'est jamais affiché comme gratuit.
+
+- Abonten ne vend pas de billets, n'encaisse aucun paiement, ne rembourse pas et ne contrôle pas les entrées pour ces événements. La page de l'événement le précise.
+- Un événement est soit en réservation directe, soit vendu sur Abonten, jamais les deux : codes promo, prix de groupe, capacité et politique de remboursement ne s'appliquent pas.
+- Vous pouvez revenir à la vente de billets sur Abonten depuis **Modifier** à tout moment.
+- Vous pouvez toujours mettre l'événement en avant, le partager et répondre aux messages à son sujet.

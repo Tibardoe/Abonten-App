@@ -18,6 +18,8 @@ export type UpdateEventTicketTypesInput = {
   singleTicket: number | null;
   singleTicketQuantity: number | null;
   multipleTickets: Ticket[];
+  /** Booked directly with the organizer (docs/architecture/book-directly.md). */
+  bookDirectly?: { url: string; priceFrom: number } | null;
 };
 
 /**
@@ -55,6 +57,10 @@ export default withActionLocale(async function updateEventTicketTypes(
     eventId: input.eventId,
     currency: input.currency,
     freeEvent: input.freeEvents === TICKET_MODE.free,
+    bookDirectly:
+      input.freeEvents === TICKET_MODE.bookDirectly
+        ? (input.bookDirectly ?? { url: null, priceFrom: null })
+        : null,
     singleTicket:
       input.singleTicket != null
         ? { price: input.singleTicket, quantity: input.singleTicketQuantity }

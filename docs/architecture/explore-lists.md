@@ -4,8 +4,8 @@ purpose: Explain how the lists of events and places on Explore are built (which 
 audience: Engineering
 scope: public._explore_event_candidates, _event_cards, _place_cards, get_filtered_events, get_nearby_events, get_explore_event_sections, get_explore_place_sections, get_similar_events, get_place_events, get_events_in_window, get_filtered_places, get_nearby_places; @abonten/core exploreSections, explorePlaceSections, exploreFilters and eventAvailability; the web Explore pages and the mobile Explore screens. Not covered - unified search and recommendations (discovery-search-and-recommendations.md) and how typed text is compared (search-languages.md).
 status: Approved
-version: 1.2
-lastReviewed: 2026-11-23
+version: 1.3
+lastReviewed: 2026-12-03
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: no
@@ -50,7 +50,7 @@ The filters, each optional:
 |---|---|
 | Area | Within `p_max_distance_km` of the point. A point with no distance is "anywhere, with the distance worked out". |
 | Dates | A date that has not ended falls inside them: it starts by their end, and starts in them or is still running when they begin. Each end stands alone. The event is listed under the earliest such date, so one under way is listed under its own start. |
-| Price | A ticket tier is priced inside the bounds. Each end stands alone. An event with no tier is free. |
+| Price | A ticket tier is priced inside the bounds. Each end stands alone. An event booked directly with the organizer is inside when its "from" price is ([book-directly.md](book-directly.md)). Any other event with no tier is free. |
 | Category | The event's category is that name. Upper and lower case do not matter. An empty name is no filter. |
 | Types | One of the types is in the event's list, as a whole name. |
 | Rating | The average of the event's visible reviews is at least that. |
@@ -66,7 +66,7 @@ The filters, each optional:
 
 ## 3. The card is built for the chosen rows only
 
-`_event_cards(ids)` returns what an event card shows: lowest price, each tier's price and stock, how many are going, the dates, the event's rating, the organizer's rating, the time zone. `_place_cards(ids, distances)` does the same for places: category, rating, open now.
+`_event_cards(ids)` returns what an event card shows: lowest price (the "from" price of an event booked directly with the organizer), each tier's price and stock, how many are going, the dates, the event's rating, the organizer's rating, the time zone. `_place_cards(ids, distances)` does the same for places: category, rating, open now.
 
 Every event list returns this same card, so a card says "Sold out" or "3 spots left" the same way wherever it appears, and no screen asks for attendance or tiers in a second request. `withInlineEventAvailability` in `packages/core/src/eventAvailability.ts` turns the row's `attendance_count` and `ticket_types` into the `attendanceCount` and `ticket_type` a card reads.
 

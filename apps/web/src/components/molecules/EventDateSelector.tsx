@@ -36,6 +36,11 @@ type EventDateSelectorProps = {
    * still be bought.
    */
   salesCloseBeforeEndMinutes?: number | null;
+  /**
+   * Booked directly with the organizer (docs/architecture/book-directly.md):
+   * the button opens their booking page instead of an Abonten checkout.
+   */
+  booking?: { url: string; label: string } | null;
 };
 
 export default function EventDateSelector({
@@ -49,6 +54,7 @@ export default function EventDateSelector({
   postponed,
   timeZone,
   salesCloseBeforeEndMinutes = null,
+  booking = null,
 }: EventDateSelectorProps) {
   const locale = useLocale();
 
@@ -207,7 +213,17 @@ export default function EventDateSelector({
       ) : (
         selectedDateTime &&
         selectedOccurrence &&
-        (isAbsolutelyFreeEvent ? (
+        (booking ? (
+          <a
+            href={booking.url}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 text-base font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            {booking.label}
+            <span aria-hidden="true">↗</span>
+          </a>
+        ) : isAbsolutelyFreeEvent ? (
           requireRegistration && (
             <AttendingButton
               eventId={eventId}

@@ -122,7 +122,6 @@
   "flyerFor": "Flyer von {title}",
   "free": "Kostenlos",
   "freeEntry": "Eintritt frei",
-  "freeEntryASinglePaidTicket": "Freier Eintritt, ein einzelnes bezahltes Ticket oder mehrere Ticketkategorien.",
   "freeEntryNoTicketOrRegistration": "Freier Eintritt. Kein Ticket und keine Anmeldung nötig.",
   "from": "Ab {formatMoney}",
   "fromPrice": "Ab {price}",
@@ -618,5 +617,20 @@
   "rescheduleConfirmDateTitle": "Diesen Termin von {title} auf {when} verschieben?",
   "thisEventIsPostponed": "Dieses Event ist verschoben. Ein neuer Termin folgt: Dann gibt es wieder Tickets.",
   "showPostponed": "Verschoben",
-  "atPlaceName": "Ort: {name}"
+  "atPlaceName": "Ort: {name}",
+  "bookDirectly": {
+    "buttonSite": "Auf {host} buchen",
+    "buttonWhatsApp": "Über WhatsApp buchen",
+    "note": "Wird direkt beim Veranstalter gebucht. Abonten verkauft für dieses Event keine Tickets, nimmt keine Zahlungen an und erstattet nichts.",
+    "chip": "Direkt buchen",
+    "wizardHint": "Gebucht wird auf deiner eigenen Website oder über WhatsApp. Abonten zeigt dein Event und schickt die Leute zu deinem Link. Abonten verkauft dafür keine Tickets und nimmt keine Zahlungen an.",
+    "link": "Buchungslink",
+    "linkPlaceholder": "deinewebsite.de/tickets",
+    "priceFrom": "Preis ab ({currency})",
+    "priceHint": "Der niedrigste Preis, der auf Abonten angezeigt wird. Gib 0 ein, wenn es kostenlos ist.",
+    "reviewLine": "Buchung beim Veranstalter, ab {price}",
+    "opensBookingPage": "Öffnet die Buchungsseite des Veranstalters",
+    "checkTheLink": "Prüfe die Buchungsangaben"
+  },
+  "ticketOptionsIntro": "Kostenloser Eintritt, ein einzelnes kostenpflichtiges Ticket, mehrere Ticketkategorien, oder die Leute buchen direkt bei dir."
 }

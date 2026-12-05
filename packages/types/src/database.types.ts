@@ -3122,6 +3122,8 @@ export type Database = {
         Row: {
           address: Json
           archived_at: string | null
+          booking_price_from: number | null
+          booking_url: string | null
           capacity: number | null
           client_request_id: string | null
           country_code: string
@@ -3162,6 +3164,8 @@ export type Database = {
         Insert: {
           address: Json
           archived_at?: string | null
+          booking_price_from?: number | null
+          booking_url?: string | null
           capacity?: number | null
           client_request_id?: string | null
           country_code: string
@@ -3202,6 +3206,8 @@ export type Database = {
         Update: {
           address?: Json
           archived_at?: string | null
+          booking_price_from?: number | null
+          booking_url?: string | null
           capacity?: number | null
           client_request_id?: string | null
           country_code?: string
@@ -17241,6 +17247,8 @@ export type Database = {
       create_event: {
         Args: {
           p_address: Json
+          p_booking_price_from?: number
+          p_booking_url?: string
           p_capacity: number
           p_client_request_id: string
           p_country_code?: string

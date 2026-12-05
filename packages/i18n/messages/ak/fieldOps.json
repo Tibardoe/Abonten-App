@@ -567,5 +567,9 @@
   "noCodeOrDidItRunOut": "No code, or did it run out?",
   "sendMeANewCode": "Send me a new code",
   "weSentYouANewCode": "We've sent you a new code.",
-  "couldNotSendANewCode": "We couldn't send a new code. Try again in a minute."
+  "couldNotSendANewCode": "We couldn't send a new code. Try again in a minute.",
+  "bookDirectlyToggle": "People book directly with the organiser (their website or WhatsApp), not on Abonten",
+  "bookingLink": "Booking link",
+  "bookingLinkPlaceholder": "website.com/tickets",
+  "bookingPriceFromGh": "Price from (GH₵, 0 if free)"
 }

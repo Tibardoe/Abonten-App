@@ -657,7 +657,10 @@
     "thatSeatingPlanWasnTFound": "Ce plan de salle est introuvable.",
     "theSectionsAreNotInTheExpected": "Les sections ne sont pas dans la forme attendue.",
     "thisEventWasnTFound": "Cet événement est introuvable.",
-    "ticketsAreBeingBoughtForThisEvent": "Des billets sont en cours d'achat pour cet événement. Réessayez dans un instant."
+    "ticketsAreBeingBoughtForThisEvent": "Des billets sont en cours d'achat pour cet événement. Réessayez dans un instant.",
+    "thisEventIsBookedDirectlyWithThe": "Cet événement se réserve directement auprès de l'organisateur : il ne vend aucun billet sur Abonten.",
+    "thisEventSellsTicketsOnAbontenRemove": "Cet événement vend des billets sur Abonten. Supprimez ses types de billets avant de laisser les gens réserver directement auprès de l'organisateur.",
+    "promoCodesArenTAvailableOnAn": "Les codes promo ne sont pas disponibles pour un événement réservé directement auprès de l'organisateur."
   },
   "defaultPaymentMethodUpdated": "Moyen de paiement par défaut mis à jour",
   "defaultPayoutAccountUpdated": "Compte de versement par défaut mis à jour",

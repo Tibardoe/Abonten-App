@@ -81,8 +81,23 @@ const PAGE = 12;
 
 type Cursor = { createdAt: string; id: string } | null;
 
-function minPrice(tickets: { price: number; currency: string }[] | null) {
-  if (!tickets || tickets.length === 0) return { min_price: 0, currency: "" };
+function minPrice(
+  tickets: { price: number; currency: string }[] | null,
+  event?: {
+    booking_url?: string | null;
+    booking_price_from?: number | string | null;
+    currency?: string | null;
+  },
+) {
+  if (!tickets || tickets.length === 0) {
+    // Booked with the organizer: their "from" price (book-directly.md).
+    return event?.booking_url
+      ? {
+          min_price: Number(event.booking_price_from ?? 0),
+          currency: event.currency ?? "",
+        }
+      : { min_price: 0, currency: "" };
+  }
   const cheapest = tickets.reduce((m, t) => (t.price < m.price ? t : m));
   return { min_price: cheapest.price, currency: cheapest.currency };
 }
@@ -120,7 +135,7 @@ export function useProfileEvents(userId: string | undefined) {
       const hasNext = all.length > PAGE;
       const page = (hasNext ? all.slice(0, PAGE) : all).map((e) => ({
         ...e,
-        ...minPrice(e.ticket_type),
+        ...minPrice(e.ticket_type, e),
         occurrences: e.event_occurrence ?? e.occurrences,
       })) as UserPostType[];
       const last = all[page.length - 1];
@@ -225,7 +240,7 @@ export function useProfileFavoriteEvents(active: boolean) {
           };
           return {
             ...e,
-            ...minPrice(e.ticket_type),
+            ...minPrice(e.ticket_type, e),
             occurrences: e.event_occurrence ?? e.occurrences,
           } as UserPostType;
         });

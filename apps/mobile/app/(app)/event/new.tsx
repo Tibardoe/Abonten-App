@@ -116,7 +116,8 @@ export default function CreateEventScreen() {
   // A free event has no price to discount, so the promo-code step is not
   // offered at all (the hook also drops any codes drafted before the
   // switch). The step keeps its index so "Go there" links stay right.
-  const skipPromos = w.ticketMode === "free";
+  // Nor does one booked with the organizer (book-directly.md).
+  const skipPromos = w.ticketMode === "free" || w.ticketMode === "book_direct";
   const visibleSteps = STEPS.map((_, i) => i).filter(
     (i) => !(skipPromos && i === PROMOS_STEP),
   );

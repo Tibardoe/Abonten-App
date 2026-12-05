@@ -23,6 +23,7 @@ import { MessageSubjectButton } from "@/messaging/components/MessageSubjectButto
 import { loadReviewPreview } from "@/reviews/loadReviews";
 import ReviewsPreview from "@/reviews/organisms/ReviewsPreview";
 import { rowOrFailure } from "@/utils/rowOrFailure";
+import { bookingDestination } from "@abonten/core/bookDirectly";
 import { eventCategoryLabel } from "@abonten/core/categoryLabels";
 import {
   buildAvatarUrl,
@@ -376,8 +377,33 @@ export default async function page({
           trimZeroFraction: true,
           locale,
         });
-  const priceLabel =
-    minTicket?.price === 0 || minTicket === null
+  // Booked directly with the organizer (docs/architecture/book-directly.md):
+  // nothing sold here, their "from" price and a button to their page.
+  const bookingPriceFrom =
+    event.booking_url && event.booking_price_from !== null
+      ? Number(event.booking_price_from)
+      : null;
+  const booking = event.booking_url
+    ? {
+        url: event.booking_url as string,
+        label:
+          bookingDestination(event.booking_url).kind === "whatsapp"
+            ? t("bookDirectly.buttonWhatsApp")
+            : t("bookDirectly.buttonSite", {
+                host: bookingDestination(event.booking_url).host,
+              }),
+      }
+    : null;
+  const priceLabel = booking
+    ? !bookingPriceFrom
+      ? t("free")
+      : t("fromPrice", {
+          price: formatMoney(event.currency, bookingPriceFrom, {
+            trimZeroFraction: true,
+            locale,
+          }),
+        })
+    : minTicket?.price === 0 || minTicket === null
       ? t("free")
       : hasPriceRange
         ? t("fromPrice", { price: lowestPrice })
@@ -609,13 +635,22 @@ export default async function page({
                 salesCloseBeforeEndMinutes={
                   event.sales_close_before_end_minutes
                 }
+                booking={booking}
               />
 
-              {isAbsolutelyFreeEvent && !event.require_registration && (
+              {booking ? (
                 <p className="rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground">
-                  {t("freeEntryNoTicketOrRegistration")}
+                  {t("bookDirectly.note")}
                 </p>
-              )}
+              ) : null}
+
+              {isAbsolutelyFreeEvent &&
+                !event.require_registration &&
+                !booking && (
+                  <p className="rounded-lg bg-muted px-3 py-2 text-sm text-muted-foreground">
+                    {t("freeEntryNoTicketOrRegistration")}
+                  </p>
+                )}
 
               {sellsPaidTickets && (
                 <p className="text-sm text-muted-foreground">

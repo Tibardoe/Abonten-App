@@ -567,5 +567,9 @@
   "noCodeOrDidItRunOut": "Pas de code, ou il a expiré ?",
   "sendMeANewCode": "M'envoyer un nouveau code",
   "weSentYouANewCode": "Nous vous avons envoyé un nouveau code.",
-  "couldNotSendANewCode": "Impossible d'envoyer un nouveau code. Réessayez dans une minute."
+  "couldNotSendANewCode": "Impossible d'envoyer un nouveau code. Réessayez dans une minute.",
+  "bookDirectlyToggle": "Les gens réservent directement auprès de l'organisateur (son site ou WhatsApp), pas sur Abonten",
+  "bookingLink": "Lien de réservation",
+  "bookingLinkPlaceholder": "site.com/billets",
+  "bookingPriceFromGh": "Prix à partir de (GH₵, 0 si gratuit)"
 }
