@@ -660,7 +660,9 @@
     "ticketsAreBeingBoughtForThisEvent": "Des billets sont en cours d'achat pour cet événement. Réessayez dans un instant.",
     "thisEventIsBookedDirectlyWithThe": "Cet événement se réserve directement auprès de l'organisateur : il ne vend aucun billet sur Abonten.",
     "thisEventSellsTicketsOnAbontenRemove": "Cet événement vend des billets sur Abonten. Supprimez ses types de billets avant de laisser les gens réserver directement auprès de l'organisateur.",
-    "promoCodesArenTAvailableOnAn": "Les codes promo ne sont pas disponibles pour un événement réservé directement auprès de l'organisateur."
+    "promoCodesArenTAvailableOnAn": "Les codes promo ne sont pas disponibles pour un événement réservé directement auprès de l'organisateur.",
+    "anEventCanHaveAtMost8": "Un événement peut avoir au plus 8 photos en plus de son affiche.",
+    "eventNotFound": "Événement introuvable"
   },
   "defaultPaymentMethodUpdated": "Moyen de paiement par défaut mis à jour",
   "defaultPayoutAccountUpdated": "Compte de versement par défaut mis à jour",
@@ -1628,5 +1630,9 @@
   "moreEventsCanBeAddedOnly": "D'autres événements ne peuvent être ajoutés que dans les {days, plural, one {# jour} other {# jours}} qui suivent la saisie du code par le propriétaire. Commencez une nouvelle intégration et envoyez-lui un nouveau code.",
   "theOwnerSAccountCanTTake": "Le compte du propriétaire ne peut pas recevoir de nouvelles annonces pour le moment.",
   "fieldOpsSmsEventAddedUnderYourCode": "Abonten : « {title} » est maintenant publié sur votre compte, comme convenu avec notre équipe. Voir : {link} Un problème ? Écrivez à support@abontenhub.com",
-  "submittedTheOrganiserGetsA": "Envoyé. L'organisateur reçoit un SMS avec le lien. Ajouté avec son code déjà saisi : pas de commission."
+  "submittedTheOrganiserGetsA": "Envoyé. L'organisateur reçoit un SMS avec le lien. Ajouté avec son code déjà saisi : pas de commission.",
+  "anEventCanHaveAtMostPhotos": "Un événement peut avoir au plus {max, plural, one {# photo} other {# photos}} en plus de son affiche.",
+  "thatPhotoWasnTUploadedHere": "Cette photo n'a pas été envoyée depuis ce compte. Envoyez-la de nouveau.",
+  "confirmYouMayUseThesePhotos": "Confirmez que vous avez le droit d'utiliser ces photos.",
+  "couldNotSaveThePhotos": "Impossible d'enregistrer les photos. Réessayez."
 }

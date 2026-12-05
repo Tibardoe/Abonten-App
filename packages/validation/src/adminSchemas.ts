@@ -638,3 +638,11 @@ export type SocialQueueSettingsInput = z.infer<
 export type ReportResolveInput = z.infer<typeof reportResolveSchema>;
 export type ModerationActionInput = z.infer<typeof moderationActionSchema>;
 export type SetUserStatusInput = z.infer<typeof setUserStatusSchema>;
+
+/** Staff hide, remove or restore one event photo (docs/architecture/event-photos.md). */
+export const eventPhotoModerationSchema = z.object({
+  eventId: z.string().uuid(),
+  photoId: z.string().uuid(),
+  action: z.enum(["hide", "remove", "restore"]),
+  reason: z.string().trim().min(3).max(1000),
+});

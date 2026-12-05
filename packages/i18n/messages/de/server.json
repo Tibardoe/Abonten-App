@@ -660,7 +660,9 @@
     "ticketsAreBeingBoughtForThisEvent": "Gerade werden Tickets für diese Veranstaltung gekauft. Versuch es gleich noch einmal.",
     "thisEventIsBookedDirectlyWithThe": "Dieses Event wird direkt beim Veranstalter gebucht und verkauft daher keine Tickets auf Abonten.",
     "thisEventSellsTicketsOnAbontenRemove": "Dieses Event verkauft Tickets auf Abonten. Entferne seine Ticketarten, bevor direkt beim Veranstalter gebucht wird.",
-    "promoCodesArenTAvailableOnAn": "Promo-Codes sind für ein Event, das direkt beim Veranstalter gebucht wird, nicht verfügbar."
+    "promoCodesArenTAvailableOnAn": "Promo-Codes sind für ein Event, das direkt beim Veranstalter gebucht wird, nicht verfügbar.",
+    "anEventCanHaveAtMost8": "Ein Event kann neben seinem Flyer höchstens 8 Fotos haben.",
+    "eventNotFound": "Event nicht gefunden"
   },
   "defaultPaymentMethodUpdated": "Standard-Zahlungsmethode aktualisiert",
   "defaultPayoutAccountUpdated": "Standard-Auszahlungskonto aktualisiert",
@@ -1628,5 +1630,9 @@
   "moreEventsCanBeAddedOnly": "Weitere Events können nur in den {days, plural, one {# Tag} other {# Tagen}} nach der Code-Eingabe des Inhabers hinzugefügt werden. Beginne eine neue Aufnahme und sende ihm einen neuen Code.",
   "theOwnerSAccountCanTTake": "Das Konto des Inhabers kann gerade keine neuen Einträge annehmen.",
   "fieldOpsSmsEventAddedUnderYourCode": "Abonten: „{title}“ ist jetzt in deinem Konto eingetragen, wie mit unserem Team vereinbart. Ansehen: {link} Stimmt etwas nicht? Schreib an support@abontenhub.com",
-  "submittedTheOrganiserGetsA": "Eingereicht. Der Veranstalter bekommt eine SMS mit dem Link. Mit seinem bereits eingegebenen Code hinzugefügt: keine Provision."
+  "submittedTheOrganiserGetsA": "Eingereicht. Der Veranstalter bekommt eine SMS mit dem Link. Mit seinem bereits eingegebenen Code hinzugefügt: keine Provision.",
+  "anEventCanHaveAtMostPhotos": "Ein Event kann neben seinem Flyer höchstens {max, plural, one {# Foto} other {# Fotos}} haben.",
+  "thatPhotoWasnTUploadedHere": "Dieses Foto wurde nicht von diesem Konto hochgeladen. Lade es noch einmal hoch.",
+  "confirmYouMayUseThesePhotos": "Bestätige, dass du diese Fotos verwenden darfst.",
+  "couldNotSaveThePhotos": "Die Fotos konnten nicht gespeichert werden. Versuch es noch einmal."
 }

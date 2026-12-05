@@ -2,6 +2,7 @@ import { useSession } from "@/auth/SessionProvider";
 import { DetailHeaderActions } from "@/components/DetailHeaderActions";
 import { EventCard } from "@/components/EventCard";
 import { EventReminderButton } from "@/components/EventReminderButton";
+import { type GalleryPhoto, PhotoGallery } from "@/components/PhotoGallery";
 import { ReportSheet } from "@/components/ReportSheet";
 import { AppHeader } from "@/components/app/AppHeader";
 import { QueryUnavailable } from "@/components/app/QueryUnavailable";
@@ -49,6 +50,7 @@ import {
   getRelativeTime,
 } from "@abonten/core/dateFormatter";
 import { resolveEventCta } from "@abonten/core/eventCta";
+import { readEventPhotos } from "@abonten/core/eventPhotos";
 import {
   resolveOccurrenceState,
   salesCloseClock,
@@ -262,6 +264,32 @@ export default function EventDetailScreen() {
           height: 540,
         })
       : null;
+  // Photos besides the flyer (docs/architecture/event-photos.md): the whole
+  // flyer first (the header crops it), then the organizer's photos.
+  const eventPhotos = readEventPhotos(event.event_photo);
+  const galleryPhotos: GalleryPhoto[] = [
+    ...(event.flyer_public_id && event.flyer_version
+      ? [
+          {
+            id: `flyer-${event.flyer_public_id}`,
+            public_id: event.flyer_public_id,
+            version: event.flyer_version,
+            badge: t("eventPhotos.flyer"),
+            label: t("eventPhotos.flyerAlt", { title: event.title }),
+          },
+        ]
+      : []),
+    ...eventPhotos.map((p) => ({
+      id: p.publicId,
+      public_id: p.publicId,
+      version: p.version,
+      badge: p.kind === "past_edition" ? t("eventPhotos.pastEdition") : null,
+      label:
+        p.kind === "past_edition"
+          ? t("eventPhotos.pastEditionAlt", { title: event.title })
+          : t("eventPhotos.photoAlt", { title: event.title }),
+    })),
+  ];
   // The card-size flyer (EventCard's exact URL) is usually already on disk:
   // it stands in while the large one loads, and offline it is the picture.
   const flyerPlaceholder =
@@ -746,6 +774,14 @@ export default function EventDetailScreen() {
               <AppText variant="body" tone="muted">
                 {event.description}
               </AppText>
+            </View>
+          ) : null}
+
+          {/* Photos besides the flyer (docs/architecture/event-photos.md) */}
+          {eventPhotos.length > 0 ? (
+            <View className="gap-2">
+              <SectionTitle>{t("eventPhotos.title")}</SectionTitle>
+              <PhotoGallery photos={galleryPhotos} />
             </View>
           ) : null}
 

@@ -17,6 +17,7 @@ import { publicSupabase } from "@/config/supabase/publicClient";
 import EventViewLogger from "@/events/atoms/EventViewLogger";
 import GroupPricesNote from "@/events/atoms/GroupPricesNote";
 import AddEventReviewButton from "@/events/molecules/AddEventReviewButton";
+import EventPhotoGallery from "@/events/molecules/EventPhotoGallery";
 import EventShowsPicker from "@/events/molecules/EventShowsPicker";
 import { languageAlternates } from "@/i18n/alternates";
 import { MessageSubjectButton } from "@/messaging/components/MessageSubjectButton";
@@ -34,6 +35,7 @@ import {
   getRelativeTime,
 } from "@abonten/core/dateFormatter";
 import { readEventAddress } from "@abonten/core/eventAddress";
+import { readEventPhotos } from "@abonten/core/eventPhotos";
 import { resolveOccurrenceState } from "@abonten/core/eventPurchaseEligibility";
 import { formatMoney } from "@abonten/core/formatMoney";
 import { getEventSoldOutStatus } from "@abonten/core/getEventSoldOutStatus";
@@ -123,6 +125,14 @@ const loadEvent = cache(async (eventCode: string) =>
       id,
       starts_at,
       ends_at
+    ),
+    event_photo(
+      public_id,
+      version,
+      kind,
+      position,
+      width,
+      height
     ),
     place:place_id(
       name,
@@ -250,6 +260,7 @@ export default async function page({
 
   const address = readEventAddress(event.address);
   const eventId = event.id;
+  const photos = readEventPhotos(event.event_photo);
   const locationWkb = asWkbHex(event.location);
   // The event row carries its own coordinates. Before 2026-09-25 the page
   // geocoded the address text instead: a billed Google call per page, a
@@ -711,6 +722,27 @@ export default async function page({
               {event.description}
             </p>
           </section>
+
+          {/* Photos besides the flyer (docs/architecture/event-photos.md) */}
+          {photos.length > 0 ? (
+            <section className="lg:col-span-2 bg-card text-card-foreground rounded-xl p-4 md:p-6 shadow-sm">
+              <SectionTitle className="mb-3 md:mb-4 text-card-foreground">
+                {t("eventPhotos.title")}
+              </SectionTitle>
+              <EventPhotoGallery
+                title={event.title}
+                flyer={
+                  event.flyer_public_id && event.flyer_version
+                    ? {
+                        publicId: event.flyer_public_id,
+                        version: event.flyer_version,
+                      }
+                    : null
+                }
+                photos={photos}
+              />
+            </section>
+          ) : null}
 
           {/* When and where */}
           <section className="lg:col-span-2 bg-card text-card-foreground rounded-xl p-4 md:p-6 shadow-sm space-y-5">

@@ -1,7 +1,12 @@
+import { MAX_EVENT_PHOTOS, isUploadedBy } from "@abonten/core/eventPhotos";
 import { distanceMetres } from "@abonten/core/fieldOps/territory";
 import { logger } from "@abonten/core/logger";
 import type { FieldOpsOnboarding } from "@abonten/types/fieldOps";
 import type { ServiceRoleClient } from "@abonten/types/supabaseClientType";
+import {
+  type EventPhotoInput,
+  addFieldOpsEventPhotosCore,
+} from "../../events/eventPhotosCore";
 import { postEventCore } from "../../events/postEventCore";
 import { tr } from "../../i18n/requestLocale";
 import {
@@ -62,6 +67,10 @@ export type SubmitEventOnboardingInput = {
       | { type: string; price: number; quantity: number | null }[]
       | null;
     flyer: { publicId: string; version: string };
+    /** Photos besides the flyer the organiser gave (docs/architecture/event-photos.md). */
+    photos?: EventPhotoInput[] | null;
+    /** The member confirms the organiser may share those photos. */
+    photosRightsConfirmed?: boolean;
   };
   submissionLocation?: { lat: number; lng: number } | null;
   submissionAccuracyM?: number | null;
@@ -145,6 +154,22 @@ export async function submitEventOnboardingCore(
     };
   }
 
+  // Photos besides the flyer: from the member's own upload folder, with
+  // the organiser's permission, checked before anything is created.
+  const photos = input.event.photos ?? [];
+  if (photos.length > MAX_EVENT_PHOTOS) {
+    return {
+      status: 400,
+      message: tr("anEventCanHaveAtMostPhotos", { max: MAX_EVENT_PHOTOS }),
+    };
+  }
+  if (photos.some((p) => !isUploadedBy(p.publicId, userId))) {
+    return { status: 403, message: tr("thatPhotoWasnTUploadedHere") };
+  }
+  if (photos.length > 0 && input.event.photosRightsConfirmed !== true) {
+    return { status: 400, message: tr("confirmYouMayUseThesePhotos") };
+  }
+
   // Several dates: every one of them has to be ahead, not just the first.
   const dates =
     input.event.specificDates && input.event.specificDates.length > 1
@@ -220,6 +245,22 @@ export async function submitEventOnboardingCore(
       return { status: created.status, message: created.message };
     }
     eventId = created.eventId;
+  }
+
+  if (photos.length > 0) {
+    // The event exists either way: a photo that fails to save is logged and
+    // can be added again from the organiser's Manage page.
+    const saved = await addFieldOpsEventPhotosCore(supabase, {
+      eventId,
+      memberId: userId,
+      photos,
+      rightsConfirmed: true,
+    });
+    if (saved.status !== 200) {
+      logger.error(
+        `fieldOps event photos not saved for ${eventId}: ${saved.message}`,
+      );
+    }
   }
 
   const distance = input.submissionLocation

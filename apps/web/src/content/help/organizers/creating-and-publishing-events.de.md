@@ -2,7 +2,7 @@
 title: Ein Event erstellen und veröffentlichen
 summary: Der Weg eines Events vom Entwurf bis zur Veröffentlichung, was jedes Feld bedeutet, Ticketarten und Preise, Events mit mehreren Terminen und Änderungen nach der Veröffentlichung.
 order: 1
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-05
 status: Draft
 owner: Abonten Hub
 ---
@@ -49,6 +49,12 @@ Mit der Veröffentlichung wird das Event in der Suche, in Entdecken und in deine
 ## Nach der Veröffentlichung bearbeiten
 
 Öffne das Event unter Verwalten › Events (Website) oder Veranstalter › Events (App) und wähle **Bearbeiten**. Bis das erste Ticket bestätigt ist (ein bezahltes Ticket oder eine kostenlose Anmeldung), kannst du alles ändern. Danach kannst du Titel, Beschreibung, Kategorie, Website, Flyer und die Anmeldeeinstellung weiterhin bearbeiten, aber **Termine, Ort, Kapazität und Ticketarten sind gesperrt**, um alle zu schützen, die schon ein Ticket haben. Brauchst du nach dem Verkauf von Tickets einen anderen Termin oder Ort, sag das Event ab (Käufer bekommen den Ticketpreis zurück) und erstelle ein neues – siehe [Ein Event absagen](/help/organizers/cancelling-an-event).
+
+## Fotos neben dem Flyer
+
+Neben dem Flyer kann ein Event bis zu 8 Fotos auf seiner Seite zeigen: den Ort, das Line-up, einen weiteren Flyer oder wie eine frühere Ausgabe aussah. Markiere jedes als **Dieses Event** oder **Eine frühere Ausgabe**. Füge sie hinzu, sobald das Event angelegt ist: Verwalten › Events › dein Event › Details (Website) oder Veranstalter › Events › dein Event › **Fotos neben dem Flyer** (App). Du kannst sie jederzeit umsortieren, anders markieren oder entfernen, auch nachdem Tickets verkauft sind.
+
+Füge nur Fotos hinzu, die du verwenden darfst und die die abgebildeten Personen gern auf Abonten sehen würden. Listen, Suche, Teilen-Bilder und Abonten Weekly zeigen weiter den Flyer. Abonten kann ein Foto, das gegen die Regeln verstößt, entfernen, ohne den Rest deines Eintrags anzutasten.
 
 ## Einen Entwurf oder ein Event löschen
 

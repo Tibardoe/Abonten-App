@@ -9,6 +9,7 @@ import GroupDiscountInputs from "@/components/molecules/GroupDiscountInputs";
 import TicketInputs from "@/components/molecules/TicketInputs";
 import TicketType from "@/components/molecules/TicketType";
 import TicketTypeNotesEditor from "@/events/molecules/TicketTypeNotesEditor";
+import ManageEventPhotosSection from "@/events/organisms/ManageEventPhotosSection";
 import { TICKET_MODE, type TicketMode } from "@/events/ticketMode";
 import { useEventEditForm } from "@/hooks/useEventEditForm";
 import { useToast } from "@/hooks/useToast";
@@ -314,6 +315,10 @@ export default function ManageEventDetailsSection({
           {saveButtonLabel}
         </button>
       </div>
+
+      <hr className="border-border" />
+
+      <ManageEventPhotosSection eventId={event.id} />
 
       <hr className="border-border" />
 

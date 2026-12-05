@@ -660,7 +660,9 @@
     "ticketsAreBeingBoughtForThisEvent": "Estão a ser comprados bilhetes para este evento neste momento. Tente novamente daqui a pouco.",
     "thisEventIsBookedDirectlyWithThe": "Este evento é reservado diretamente com o organizador, por isso não vende bilhetes na Abonten.",
     "thisEventSellsTicketsOnAbontenRemove": "Este evento vende bilhetes na Abonten. Remova os tipos de bilhete antes de as pessoas reservarem diretamente com o organizador.",
-    "promoCodesArenTAvailableOnAn": "Os códigos promocionais não estão disponíveis num evento reservado diretamente com o organizador."
+    "promoCodesArenTAvailableOnAn": "Os códigos promocionais não estão disponíveis num evento reservado diretamente com o organizador.",
+    "anEventCanHaveAtMost8": "Um evento pode ter no máximo 8 fotos além do cartaz.",
+    "eventNotFound": "Evento não encontrado"
   },
   "defaultPaymentMethodUpdated": "Método de pagamento predefinido atualizado",
   "defaultPayoutAccountUpdated": "Conta de recebimento predefinida atualizada",
@@ -1628,5 +1630,9 @@
   "moreEventsCanBeAddedOnly": "Só é possível adicionar mais eventos nos {days, plural, one {# dia} other {# dias}} seguintes a o proprietário introduzir o código. Comece uma nova integração e envie-lhe um novo código.",
   "theOwnerSAccountCanTTake": "A conta do proprietário não pode receber novos anúncios neste momento.",
   "fieldOpsSmsEventAddedUnderYourCode": "Abonten: \"{title}\" já está publicado na sua conta, como combinado com a nossa equipa. Veja: {link} Algo errado? Escreva para support@abontenhub.com",
-  "submittedTheOrganiserGetsA": "Submetido. O organizador recebe um SMS com o link. Adicionado com o código que já introduziu: sem comissão."
+  "submittedTheOrganiserGetsA": "Submetido. O organizador recebe um SMS com o link. Adicionado com o código que já introduziu: sem comissão.",
+  "anEventCanHaveAtMostPhotos": "Um evento pode ter no máximo {max, plural, one {# foto} other {# fotos}} além do cartaz.",
+  "thatPhotoWasnTUploadedHere": "Essa foto não foi enviada a partir desta conta. Envie-a novamente.",
+  "confirmYouMayUseThesePhotos": "Confirme que tem o direito de usar estas fotos.",
+  "couldNotSaveThePhotos": "Não foi possível guardar as fotos. Tente novamente."
 }

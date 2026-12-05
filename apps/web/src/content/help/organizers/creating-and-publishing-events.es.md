@@ -2,7 +2,7 @@
 title: Crear y publicar un evento
 summary: El ciclo de vida de un evento de borrador a publicado, qué significa cada campo, tipos de entrada y precios, eventos con varias fechas y cambios después de publicar.
 order: 1
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-05
 status: Draft
 owner: Abonten Hub
 ---
@@ -49,6 +49,12 @@ Al publicar, el evento aparece en la búsqueda, en Explorar y en tu perfil públ
 ## Editar después de publicar
 
 Abre el evento en Gestionar › Eventos (web) u Organizador › Eventos (aplicación) y elige **Editar**. Hasta que se confirma la primera entrada (una entrada de pago o un registro gratuito) puedes cambiarlo todo. Después aún puedes editar el título, la descripción, la categoría, el sitio web, el cartel y el ajuste de registro, pero **las fechas, el lugar, el aforo y los tipos de entrada quedan bloqueados** para proteger a quienes ya tienen entrada. Si necesitas otra fecha u otro lugar cuando ya has vendido entradas, cancela el evento (quienes compraron recuperan el precio de la entrada) y crea uno nuevo: consulta [Cancelar un evento](/help/organizers/cancelling-an-event).
+
+## Fotos además del cartel
+
+Además del cartel, un evento puede mostrar hasta 8 fotos en su página: el lugar, el cartel de artistas, otro cartel o cómo fue una edición anterior. Marca cada una como **Este evento** o **Una edición anterior**. Añádelas una vez creado el evento: Gestionar › Eventos › tu evento › Detalles (web), u Organizador › Eventos › tu evento › **Fotos además del cartel** (aplicación). Puedes reordenarlas, cambiar su etiqueta o quitarlas en cualquier momento, incluso después de vender entradas.
+
+Añade solo fotos que tengas derecho a usar y que a las personas que aparecen en ellas les parezca bien ver en Abonten. Las listas, la búsqueda, las imágenes para compartir y Abonten Weekly siguen mostrando el cartel. Abonten puede retirar una foto que incumpla las normas sin tocar el resto de tu anuncio.
 
 ## Eliminar un borrador o un evento
 

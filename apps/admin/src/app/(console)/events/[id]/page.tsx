@@ -8,6 +8,7 @@ import {
   money,
   timeAgo,
 } from "@/components/ui";
+import { requireAdmin } from "@/lib/adminGuard";
 import { loadEventDetail } from "@/lib/data";
 import { pageViewsHint } from "@/lib/format";
 import { findCountry } from "@abonten/core/geo/countries";
@@ -16,6 +17,7 @@ import {
   zoneAbbreviation,
 } from "@abonten/core/time/timeZone";
 import Link from "next/link";
+import { EventPhotosAdmin } from "./EventPhotosAdmin";
 
 function modTone(s: string | null) {
   return s === "removed"
@@ -33,6 +35,7 @@ export default async function EventDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const ctx = await requireAdmin();
   const res = await loadEventDetail(id);
   if (res.status !== 200 || !res.data) {
     return <EmptyState>{res.message ?? "Event not found."}</EmptyState>;
@@ -144,6 +147,12 @@ export default async function EventDetailPage({
               </p>
             ) : null}
           </Card>
+
+          <EventPhotosAdmin
+            eventId={e.id}
+            photos={e.photos}
+            permissions={ctx.permissions}
+          />
 
           {e.recentReports.length > 0 && (
             <Card className="p-4">

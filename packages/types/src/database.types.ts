@@ -3586,6 +3586,68 @@ export type Database = {
           },
         ]
       }
+      event_photo: {
+        Row: {
+          added_by: string | null
+          created_at: string
+          event_id: string
+          height: number | null
+          id: string
+          kind: string
+          moderated_at: string | null
+          moderated_by: string | null
+          moderation_reason: string | null
+          moderation_state: string
+          position: number
+          public_id: string
+          rights_acknowledged_at: string
+          version: string
+          width: number | null
+        }
+        Insert: {
+          added_by?: string | null
+          created_at?: string
+          event_id: string
+          height?: number | null
+          id?: string
+          kind?: string
+          moderated_at?: string | null
+          moderated_by?: string | null
+          moderation_reason?: string | null
+          moderation_state?: string
+          position?: number
+          public_id: string
+          rights_acknowledged_at?: string
+          version: string
+          width?: number | null
+        }
+        Update: {
+          added_by?: string | null
+          created_at?: string
+          event_id?: string
+          height?: number | null
+          id?: string
+          kind?: string
+          moderated_at?: string | null
+          moderated_by?: string | null
+          moderation_reason?: string | null
+          moderation_state?: string
+          position?: number
+          public_id?: string
+          rights_acknowledged_at?: string
+          version?: string
+          width?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_photo_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "event"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       event_promoter: {
         Row: {
           added_at: string
@@ -17547,6 +17609,10 @@ export type Database = {
       }
       event_join_runs: {
         Args: { p_account: string; p_event_id: string; p_other_event_id: string }
+        Returns: Json
+      }
+      event_photos_set: {
+        Args: { p_actor: string; p_event_id: string; p_photos: Json }
         Returns: Json
       }
       event_reschedule: {

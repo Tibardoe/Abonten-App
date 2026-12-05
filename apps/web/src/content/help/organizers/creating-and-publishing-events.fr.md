@@ -2,7 +2,7 @@
 title: Créer et publier un événement
 summary: Le cycle de vie d'un événement, du brouillon à la publication, le sens de chaque champ, les types de billets et les prix, les événements à plusieurs dates, et les modifications après publication.
 order: 1
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-05
 status: Draft
 owner: Abonten Hub
 ---
@@ -49,6 +49,12 @@ La publication rend l'événement visible dans la recherche, sur Explorer et sur
 ## Modifier après publication
 
 Ouvrez l'événement dans Gérer › Événements (site web) ou Organisateur › Événements (application) et choisissez **Modifier**. Tant qu'aucun billet n'est confirmé (un billet payant ou une inscription gratuite), vous pouvez tout changer. Ensuite, vous pouvez encore modifier le titre, la description, la catégorie, le site web, l'affiche et le réglage d'inscription, mais **les dates, le lieu, la capacité et les types de billets sont verrouillés** pour protéger les personnes qui ont déjà un billet. S'il vous faut une autre date ou un autre lieu une fois des billets vendus, annulez l'événement (les acheteurs récupèrent le prix du billet) et créez-en un nouveau : voir [Annuler un événement](/help/organizers/cancelling-an-event).
+
+## Des photos en plus de l'affiche
+
+En plus de l'affiche, un événement peut montrer jusqu'à 8 photos sur sa page : le lieu, la programmation, une autre affiche ou une édition passée. Indiquez pour chacune **Cet événement** ou **Une édition passée**. Ajoutez-les une fois l'événement créé : Gérer › Événements › votre événement › Détails (web), ou Organisateur › Événements › votre événement › **Photos en plus de l'affiche** (application). Vous pouvez les réordonner, changer leur mention ou les retirer à tout moment, même après la vente de billets.
+
+N'ajoutez que des photos que vous avez le droit d'utiliser, et que les personnes qui y figurent seraient contentes de voir sur Abonten. Les listes, la recherche, les images de partage et Abonten Weekly continuent d'afficher l'affiche. Abonten peut retirer une photo qui enfreint les règles sans toucher au reste de votre annonce.
 
 ## Supprimer un brouillon ou un événement
 

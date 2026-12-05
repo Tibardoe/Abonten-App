@@ -660,7 +660,9 @@
     "ticketsAreBeingBoughtForThisEvent": "Tickets are being bought for this event right now. Try again in a moment.",
     "thisEventIsBookedDirectlyWithThe": "This event is booked directly with the organizer, so it sells no tickets on Abonten.",
     "thisEventSellsTicketsOnAbontenRemove": "This event sells tickets on Abonten. Remove its ticket types before people book directly with the organizer.",
-    "promoCodesArenTAvailableOnAn": "Promo codes aren't available on an event booked directly with the organizer."
+    "promoCodesArenTAvailableOnAn": "Promo codes aren't available on an event booked directly with the organizer.",
+    "anEventCanHaveAtMost8": "An event can have at most 8 photos besides its flyer.",
+    "eventNotFound": "Event not found"
   },
   "defaultPaymentMethodUpdated": "Default payment method updated",
   "defaultPayoutAccountUpdated": "Default payout account updated",
@@ -1628,5 +1630,9 @@
   "moreEventsCanBeAddedOnly": "More events can be added only in the {days, plural, one {# day} other {# days}} after the owner entered their code. Start a new onboarding and send them a new code.",
   "theOwnerSAccountCanTTake": "The owner's account can't take new listings right now.",
   "fieldOpsSmsEventAddedUnderYourCode": "Abonten: \"{title}\" is now listed under your account, as agreed with our team. See it: {link} Not right? Write to support@abontenhub.com",
-  "submittedTheOrganiserGetsA": "Submitted. The organiser gets a text with the link. Added under their earlier code, so it earns no commission."
+  "submittedTheOrganiserGetsA": "Submitted. The organiser gets a text with the link. Added under their earlier code, so it earns no commission.",
+  "anEventCanHaveAtMostPhotos": "An event can have at most {max, plural, one {# photo} other {# photos}} besides its flyer.",
+  "thatPhotoWasnTUploadedHere": "That photo wasn't uploaded from this account. Upload it again.",
+  "confirmYouMayUseThesePhotos": "Confirm you have the right to use these photos.",
+  "couldNotSaveThePhotos": "Couldn't save the photos. Try again."
 }

@@ -660,7 +660,9 @@
     "ticketsAreBeingBoughtForThisEvent": "Se están comprando entradas para este evento ahora mismo. Inténtalo de nuevo en un momento.",
     "thisEventIsBookedDirectlyWithThe": "Este evento se reserva directamente con el organizador, así que no vende entradas en Abonten.",
     "thisEventSellsTicketsOnAbontenRemove": "Este evento vende entradas en Abonten. Elimina sus tipos de entrada antes de que la gente reserve directamente con el organizador.",
-    "promoCodesArenTAvailableOnAn": "Los códigos promocionales no están disponibles en un evento que se reserva directamente con el organizador."
+    "promoCodesArenTAvailableOnAn": "Los códigos promocionales no están disponibles en un evento que se reserva directamente con el organizador.",
+    "anEventCanHaveAtMost8": "Un evento puede tener como máximo 8 fotos además de su cartel.",
+    "eventNotFound": "Evento no encontrado"
   },
   "defaultPaymentMethodUpdated": "Método de pago predeterminado actualizado",
   "defaultPayoutAccountUpdated": "Cuenta de cobro predeterminada actualizada",
@@ -1628,5 +1630,9 @@
   "moreEventsCanBeAddedOnly": "Solo se pueden añadir más eventos en los {days, plural, one {# día} other {# días}} siguientes a que el propietario introdujera su código. Empieza una incorporación nueva y envíale un código nuevo.",
   "theOwnerSAccountCanTTake": "La cuenta del propietario no puede recibir anuncios nuevos en este momento.",
   "fieldOpsSmsEventAddedUnderYourCode": "Abonten: «{title}» ya está publicado en tu cuenta, como acordaste con nuestro equipo. Míralo: {link} ¿Algo no está bien? Escribe a support@abontenhub.com",
-  "submittedTheOrganiserGetsA": "Enviado. El organizador recibe un SMS con el enlace. Añadido con el código que ya introdujo: no genera comisión."
+  "submittedTheOrganiserGetsA": "Enviado. El organizador recibe un SMS con el enlace. Añadido con el código que ya introdujo: no genera comisión.",
+  "anEventCanHaveAtMostPhotos": "Un evento puede tener como máximo {max, plural, one {# foto} other {# fotos}} además de su cartel.",
+  "thatPhotoWasnTUploadedHere": "Esa foto no se subió desde esta cuenta. Súbela de nuevo.",
+  "confirmYouMayUseThesePhotos": "Confirma que tienes derecho a usar estas fotos.",
+  "couldNotSaveThePhotos": "No se pudieron guardar las fotos. Inténtalo de nuevo."
 }

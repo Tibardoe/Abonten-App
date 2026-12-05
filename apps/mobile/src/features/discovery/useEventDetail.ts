@@ -15,6 +15,7 @@ const EVENT_DETAIL_SELECT = `
   ticket_type ( id, type, price, currency, quantity, admits, pass_shows, available_from, available_until, description, amount_mode, min_amount, max_amount, amount_step ),
   event_group_discount ( min_tickets, percent_off ),
   event_occurrence ( id, starts_at, ends_at ),
+  event_photo ( public_id, version, kind, position, width, height ),
   place:place_id ( id, name, slug )
 `;
 
@@ -36,6 +37,20 @@ export type EventDetail = {
   booking_url?: string | null;
   booking_price_from?: number | string | null;
   capacity: number | null;
+  /**
+   * Photos besides the flyer (docs/architecture/event-photos.md); visible
+   * ones only (the table's read rule). Absent from a cache written before.
+   */
+  event_photo?:
+    | {
+        public_id: string;
+        version: string;
+        kind: string;
+        position: number | null;
+        width: number | null;
+        height: number | null;
+      }[]
+    | null;
   flyer_public_id: string;
   flyer_version: string;
   starts_at: string | null;

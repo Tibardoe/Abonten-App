@@ -56,15 +56,19 @@ export async function POST(req: Request) {
       });
     }
 
-    // A flyer or a place photo goes in the folder of the account the
+    // A flyer, an event photo or a place photo goes in the folder of the account the
     // listing belongs to: the team's when managing as one (the write then
     // checks the folder against that account), the person's otherwise.
     let folderOwner = auth.user.id;
-    if (body.kind === "event_flyer" || body.kind === "place_photo") {
+    if (
+      body.kind === "event_flyer" ||
+      body.kind === "event_photo" ||
+      body.kind === "place_photo"
+    ) {
       const actor = await mobileActingFor(
         req,
         auth.user.id,
-        body.kind === "event_flyer" ? "events.manage" : "places.manage",
+        body.kind === "place_photo" ? "places.manage" : "events.manage",
       );
       if (actor.error) return apiJson(actor.error);
       folderOwner = actor.accountId;

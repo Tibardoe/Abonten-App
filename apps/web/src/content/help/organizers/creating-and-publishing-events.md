@@ -2,7 +2,7 @@
 title: Creating and publishing an event
 summary: The event lifecycle from draft to published, what each field means, ticket types and pricing, multi-date events, editing after publishing.
 order: 1
-lastUpdated: 2026-12-03
+lastUpdated: 2026-12-05
 status: Draft
 owner: Abonten Hub
 ---
@@ -49,6 +49,12 @@ Publishing makes the event visible in search, explore and your public profile, a
 ## Edit after publishing
 
 Open the event under Manage › Events (web) or Organizer › Events (app) and choose **Edit**. Until the first ticket is confirmed (a paid ticket or a free registration) you can change everything. After that you can still edit the title, description, category, website, flyer and registration setting, but the **dates, location, capacity and ticket types are locked** to protect people who already hold a ticket. If you need a different date or venue once tickets are sold, cancel the event (buyers get the ticket price back) and create a new one — see [Cancelling an event](/help/organizers/cancelling-an-event).
+
+## Photos besides the flyer
+
+Besides the flyer, an event can show up to 8 photos on its page: the venue, the lineup, another flyer, or how a past edition looked. Mark each one **About this event** or **From a past edition**. Add them once the event is created: Manage › Events › your event › Details (web), or Organizer › Events › your event › **Photos besides the flyer** (app). You can reorder, relabel or remove them at any time, even after tickets are sold.
+
+Only add photos you have the right to use, and that the people in them would be happy to see on Abonten. Lists, search, share images and Abonten Weekly keep showing the flyer. Abonten can take down a photo that breaks the rules without touching the rest of your listing.
 
 ## Delete a draft or event
 

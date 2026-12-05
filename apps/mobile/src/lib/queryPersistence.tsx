@@ -63,8 +63,10 @@ import { queryClient } from "./queryClient";
  * 6 (2026-11-25): a place's detail gained `owner` (whether anyone is behind
  * it) and the profile review tabs a reviewer's `deleted`; a restored list
  * would still show a deleted reviewer's scrubbed handle.
+ * 7 (2026-12-05): an event's detail gained `event_photo` (photos besides
+ * the flyer); a restored one without it would hide them until refetched.
  */
-const QUERY_CACHE_VERSION = 6;
+const QUERY_CACHE_VERSION = 7;
 /** Older than this, a restored cache is more misleading than useful. */
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 /** Allowlisted queries stay in memory at least this long, so they reach disk. */
