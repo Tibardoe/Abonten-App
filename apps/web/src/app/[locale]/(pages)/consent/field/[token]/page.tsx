@@ -1,6 +1,7 @@
 import { getFieldOpsConsentView } from "@/actions/fieldOps/getFieldOpsConsentView";
 import { PageTitle, SupportingText } from "@/components/ui/typography";
 import ConsentForm from "@/fieldOps/organisms/ConsentForm";
+import { FOLLOW_UP_WINDOW_DAYS } from "@abonten/core/fieldOps/followUp";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -59,6 +60,7 @@ export default async function FieldConsentPage({
             ? "byEnteringTheCodeYouAgreeEvent"
             : "byEnteringTheCodeYouAgree",
           {
+            days: FOLLOW_UP_WINDOW_DAYS,
             link: (chunks) => (
               <Link
                 href="/legal/terms"

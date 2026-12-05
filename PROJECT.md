@@ -3242,6 +3242,20 @@ applied to production via MCP, advisor-clean, replays from scratch; branch
   production builds clean; Biome clean on every touched file; no new
   Supabase advisors.
 
+### 28.10 More events with one code (2026-12-05)
+
+For 30 days after an owner enters their consent code, the same member can
+add that owner's other **events** without a new code (founder's request: a
+busy organizer reached once is hard to reach again). `startFollowUpOnboardingCore`
+opens an event onboarding naming `consent_from_onboarding_id` (migration
+`20261205120000`; the owner-once-per-campaign unique index leaves these rows
+out, a CHECK keeps them events with a verified owner). The owner is texted
+the link on submission (`fieldOps/shared/ownerListingText.ts`); the lead's
+review gives these rows no rule, so they earn **no commission**. Rule:
+`@abonten/core/fieldOps/followUp`. Web: "Add another event for <name>" on
+the member's submission page; mobile API `POST /api/mobile/field-ops/onboardings/:id/follow-up`.
+Detail: [docs/architecture/field-ops.md](docs/architecture/field-ops.md).
+
 ---
 
 *This document reflects only what was directly verified by reading the repository's code, configuration, and git history. Sections marked "Needs Investigation" should be confirmed with the project owner or by deeper runtime/schema inspection before being relied upon.*

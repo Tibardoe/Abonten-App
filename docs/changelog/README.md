@@ -16,6 +16,10 @@ complianceReviewRequired: no
 
 Format: `YYYY-MM-DD · area · change · (doc versions affected)`.
 
+## 2026-12-05 — Field Ops: more events with one code
+
+- The founder: an organizer who gave the team two minutes to enter a code is hard to reach again, so a second code per event loses listings. For 30 days after an owner enters their consent code, the same team member can add that owner's other events from the onboarding's page (**Add another event for <name>**) without a new code. Each is its own onboarding, reviewed by the lead, earns no commission, and the owner is texted the link. The consent page and the code step say the code covers those events. Migration `20261205120000_fieldops_more_events_one_code`. Docs: `architecture/field-ops.md`, `admin/field-ops.md` 1.2, `field-operations/onboarding-organizers-and-events.md` 1.4, `field-operations/onboarding-places.md` 1.3 (also corrects the in-person code time to 30 minutes).
+
 ## 2026-12-03 — Book directly with the organizer
 
 - Built at the founder's request for organizers who sell elsewhere (a tour priced in dollars, a brunch booked on WhatsApp): a fourth ticket option, **Book directly with the organizer**, takes a booking link (website or WhatsApp) and a "from" price. The event page shows "From {price}" and a "Book on WhatsApp" / "Book on {site}" button with a note that Abonten sells, charges and refunds nothing for it; lists, cards, search, price filters, Abonten Weekly, share images and structured data use the "from" price, so such a listing is never shown as Free again. The database keeps the two modes apart (no ticket types or registration with a link). Website create/edit, Field Ops, app create/edit and the mobile API. Migration `20261203100000_book_directly`. Docs: new `architecture/book-directly.md`; `architecture/explore-lists.md` 1.3, `architecture/share-kit.md` 1.3; help `organizers/selling-tickets-and-promo-codes` and `organizers/creating-and-publishing-events` (all five languages).

@@ -3,7 +3,7 @@ import type {
   AdminPermissionKey,
 } from "@abonten/types/adminTypes";
 import type { ServiceRoleClient } from "@abonten/types/supabaseClientType";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   setCampaignStatusCore,
   upsertCampaignCore,
@@ -19,7 +19,11 @@ import { createAssignmentCore } from "../fieldOps/lead/leadAssignmentsCore";
 import { reviewOnboardingCore } from "../fieldOps/lead/reviewCore";
 import { submitClaimAssistCore } from "../fieldOps/member/claimAssistCore";
 import { submitEventOnboardingCore } from "../fieldOps/member/eventOnboardingCore";
-import { startOnboardingCore } from "../fieldOps/member/onboardingCore";
+import {
+  startFollowUpOnboardingCore,
+  startOnboardingCore,
+  withdrawOnboardingCore,
+} from "../fieldOps/member/onboardingCore";
 import {
   requestOwnerOtpCore,
   verifyOwnerOtpCore,
@@ -45,6 +49,17 @@ import {
 //   * a member can never claim their own listing, or one the owner already
 //     holds, and two members cannot file the same claim
 //   * someone else claiming a listing the team onboarded flags it
+//   * more events with one code: the owner's other events are added under
+//     the code they already entered, for 30 days, texted to them, and earn
+//     no commission
+
+// No real text ever leaves a test: the owner notice for an event added
+// under an earlier code goes through this stand-in.
+const sms = vi.hoisted(() => ({ send: vi.fn() }));
+vi.mock("../sms/hubtelSms", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  sendHubtelSms: sms.send,
+}));
 
 const svc = getServiceClient() as ServiceRoleClient;
 
@@ -758,5 +773,189 @@ describe("someone disputing a listing the team onboarded", () => {
 
     const row = await onboardingOf(onboardingId);
     expect(row.flags).toContain("ownership_disputed");
+  });
+});
+
+describe("more events with one code", () => {
+  const followUpOf = async (id: string) => {
+    const { data } = await svc
+      .from("fieldops_onboarding")
+      .select(
+        "status, kind, owner_user_id, owner_phone_verified_at, consent_from_onboarding_id, rule_id",
+      )
+      .eq("id", id)
+      .single();
+    return data as {
+      status: string;
+      kind: string;
+      owner_user_id: string | null;
+      owner_phone_verified_at: string | null;
+      consent_from_onboarding_id: string | null;
+      rule_id: string | null;
+    };
+  };
+
+  it("adds the owner's other events without a new code, texts them, and pays no commission", async () => {
+    sms.send.mockReset();
+    sms.send.mockResolvedValue({ ok: true, messageId: "sms-1" });
+    const root = await onboardEvent("Ejisu Paint Night", 10);
+    expect(await commissionOf(root.onboardingId)).not.toBeNull();
+
+    const crid = crypto.randomUUID();
+    const more = await startFollowUpOnboardingCore(svc, member.id, {
+      campaignId,
+      fromOnboardingId: root.onboardingId,
+      clientRequestId: crid,
+    });
+    expect(more.status, more.message).toBe(200);
+    const id = more.data?.id as string;
+    expect(more.data?.ownerVerified).toBe(true);
+    expect(more.data?.consentFromOnboardingId).toBe(root.onboardingId);
+    // The same request id opens nothing new.
+    const again = await startFollowUpOnboardingCore(svc, member.id, {
+      campaignId,
+      fromOnboardingId: root.onboardingId,
+      clientRequestId: crid,
+    });
+    expect(again.data?.id).toBe(id);
+    const row = await followUpOf(id);
+    expect(row.kind).toBe("event");
+    expect(row.owner_user_id).toBe(root.ownerId);
+    expect(row.owner_phone_verified_at).not.toBeNull();
+
+    // One added from the added one still names the onboarding whose code
+    // the owner entered.
+    const third = await startFollowUpOnboardingCore(svc, member.id, {
+      campaignId,
+      fromOnboardingId: id,
+    });
+    expect(third.status, third.message).toBe(200);
+    expect(third.data?.consentFromOnboardingId).toBe(root.onboardingId);
+    await withdrawOnboardingCore(svc, member.id, {
+      campaignId,
+      onboardingId: third.data?.id as string,
+    });
+
+    const submitted = await submitEventOnboardingCore(svc, member.id, {
+      campaignId,
+      onboardingId: id,
+      event: {
+        ...eventInput("Ejisu Afrobeats and Paint", 12),
+        flyer: { publicId: `event_flyers/${member.id}/flyer2`, version: "1" },
+      },
+      submissionLocation: { lat: 6.7216, lng: -1.3656 },
+      submissionAccuracyM: 12,
+    });
+    expect(submitted.status, submitted.message).toBe(200);
+    const eventId = submitted.data?.eventId as string;
+    eventIds.push(eventId);
+    const { data: ev } = await svc
+      .from("event")
+      .select("organizer_id, event_code")
+      .eq("id", eventId)
+      .single();
+    expect(ev?.organizer_id).toBe(root.ownerId);
+
+    // The owner is told, once, with the link.
+    expect(sms.send).toHaveBeenCalledTimes(1);
+    const text = sms.send.mock.calls[0]?.[0] as {
+      toE164: string;
+      content: string;
+    };
+    expect(text.toE164).toBe(ownerPhones[ownerIds.indexOf(root.ownerId)]);
+    expect(text.content).toContain(
+      `/events/${String(ev?.event_code).toLowerCase()}`,
+    );
+
+    const reviewed = await reviewOnboardingCore(svc, lead.id, {
+      campaignId,
+      onboardingId: id,
+      decision: "verified",
+    });
+    expect(reviewed.status, reviewed.message).toBe(200);
+    expect((await followUpOf(id)).rule_id).toBeNull();
+    expect(await commissionOf(id)).toBeNull();
+  });
+
+  it("needs a code the owner entered, an open onboarding, and the 30 days", async () => {
+    // No code entered yet.
+    const fresh = await startOnboardingCore(svc, member.id, {
+      campaignId,
+      territoryId,
+      kind: "event",
+    });
+    const noCode = await startFollowUpOnboardingCore(svc, member.id, {
+      campaignId,
+      fromOnboardingId: fresh.data?.id as string,
+    });
+    expect(noCode.status).toBe(409);
+    await withdrawOnboardingCore(svc, member.id, {
+      campaignId,
+      onboardingId: fresh.data?.id as string,
+    });
+
+    // Someone outside the team gets nothing.
+    const root = await onboardEvent("Ejisu Craft Market", 14);
+    const stranger = await startFollowUpOnboardingCore(svc, outsider.id, {
+      campaignId,
+      fromOnboardingId: root.onboardingId,
+    });
+    expect(stranger.status).not.toBe(200);
+
+    // Past the window.
+    await svc
+      .from("fieldops_onboarding")
+      .update({
+        owner_phone_verified_at: new Date(
+          Date.now() - 31 * 86_400_000,
+        ).toISOString(),
+      } as never)
+      .eq("id", root.onboardingId);
+    const late = await startFollowUpOnboardingCore(svc, member.id, {
+      campaignId,
+      fromOnboardingId: root.onboardingId,
+    });
+    expect(late.status).toBe(409);
+
+    // A withdrawn onboarding's code covers nothing more.
+    const other = await onboardEvent("Ejisu Drumming Night", 16);
+    await svc
+      .from("fieldops_onboarding")
+      .update({ status: "withdrawn" } as never)
+      .eq("id", other.onboardingId);
+    const closed = await startFollowUpOnboardingCore(svc, member.id, {
+      campaignId,
+      fromOnboardingId: other.onboardingId,
+    });
+    expect(closed.status).toBe(409);
+  });
+
+  it("keeps one live onboarding per owner for everything else", async () => {
+    const root = await onboardEvent("Ejisu Comedy Night", 18);
+    const { data: row } = await svc
+      .from("fieldops_onboarding")
+      .select("campaign_id, team_id, member_id, member_user_id, territory_id")
+      .eq("id", root.onboardingId)
+      .single();
+    // A second ordinary onboarding of the same owner is still refused by
+    // the database; only events added under the code are let through.
+    const { error } = await svc.from("fieldops_onboarding").insert({
+      ...row,
+      mode: "offline",
+      kind: "event",
+      owner_user_id: root.ownerId,
+      owner_phone_verified_at: new Date().toISOString(),
+    } as never);
+    expect(error?.code).toBe("23505");
+    // And an added one must be an event whose owner is already verified.
+    const { error: shape } = await svc.from("fieldops_onboarding").insert({
+      ...row,
+      mode: "offline",
+      kind: "place",
+      owner_user_id: root.ownerId,
+      owner_phone_verified_at: new Date().toISOString(),
+      consent_from_onboarding_id: root.onboardingId,
+    } as never);
+    expect(shape?.code).toBe("23514");
   });
 });

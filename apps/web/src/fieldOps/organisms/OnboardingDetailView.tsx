@@ -62,6 +62,11 @@ export default function OnboardingDetailView({
             ]
               .filter(Boolean)
               .join(" · ")}
+            {o.consentFromOnboardingId ? (
+              <span className="block text-xs text-muted-foreground">
+                {t("addedUnderTheOwnerSEarlier")}
+              </span>
+            ) : null}
           </dd>
           {o.eventId ? (
             <>

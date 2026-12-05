@@ -2,7 +2,12 @@ import { getFieldOpsOnboardingDetail } from "@/actions/fieldOps/getFieldOpsOnboa
 import { Button } from "@/components/ui/button";
 import { PageTitle } from "@/components/ui/typography";
 import { loadFieldOpsMe } from "@/fieldOps/lib/loadFieldOpsMe";
+import AddAnotherEventButton from "@/fieldOps/molecules/AddAnotherEventButton";
 import OnboardingDetailView from "@/fieldOps/organisms/OnboardingDetailView";
+import {
+  canAddFollowUp,
+  followUpOpenUntil,
+} from "@abonten/core/fieldOps/followUp";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -28,6 +33,11 @@ export default async function FieldSubmissionDetailPage({
   });
   if (res.status !== 200 || !res.data) notFound();
   const status = res.data.onboarding.status;
+  // More events with one code: the owner's code covers their other events
+  // for a while (@abonten/core/fieldOps/followUp).
+  const followUpUntil = canAddFollowUp(res.data.onboarding)
+    ? followUpOpenUntil(res.data.onboarding.ownerPhoneVerifiedAt)
+    : null;
 
   return (
     <div className="flex flex-col gap-6">
@@ -46,6 +56,14 @@ export default async function FieldSubmissionDetailPage({
         ) : null}
       </div>
       <OnboardingDetailView detail={res.data} viewer="member" />
+      {followUpUntil ? (
+        <AddAnotherEventButton
+          campaignId={current.campaign.id}
+          onboardingId={id}
+          ownerName={res.data.onboarding.ownerFullName}
+          openUntil={followUpUntil.toISOString()}
+        />
+      ) : null}
       <Link
         href="/field/submissions"
         className="text-sm text-primary hover:underline"

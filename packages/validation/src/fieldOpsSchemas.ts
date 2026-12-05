@@ -396,6 +396,17 @@ export const fieldOpsOnboardingStartSchema = z.object({
   clientRequestId: uuid.optional(),
 });
 
+/**
+ * More events with one code: another event for the owner of one of the
+ * member's onboardings, under the code that owner already entered.
+ */
+export const fieldOpsFollowUpStartSchema = z.object({
+  campaignId: uuid,
+  fromOnboardingId: uuid,
+  /** Reused on retry so a double tap never opens two onboardings. */
+  clientRequestId: uuid.optional(),
+});
+
 export const fieldOpsSimilarSearchSchema = z.object({
   campaignId: uuid,
   onboardingId: uuid,

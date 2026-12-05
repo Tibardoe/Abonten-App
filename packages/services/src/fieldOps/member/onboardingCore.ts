@@ -1,3 +1,7 @@
+import {
+  FOLLOW_UP_WINDOW_DAYS,
+  canAddFollowUp,
+} from "@abonten/core/fieldOps/followUp";
 import { distanceMetres } from "@abonten/core/fieldOps/territory";
 import { logger } from "@abonten/core/logger";
 import { dialCodeFor } from "@abonten/core/phone/phone";
@@ -14,6 +18,7 @@ import { tr } from "../../i18n/requestLocale";
 import { getDefaultMarket } from "../../markets/marketConfig";
 import { postPlaceCore } from "../../places/postPlaceCore";
 import { getResendCooldownRemainingMs } from "../../profile/phoneOtpStore";
+import { isAccountRestricted } from "../../security/accountStatus";
 import {
   type FieldOpsContext,
   FieldOpsForbiddenError,
@@ -240,6 +245,163 @@ export async function startOnboardingCore(
     actorUserId: userId,
     actorKind: "member",
     note: TIMELINE_NOTE.started,
+  });
+  return { status: 200, data: mapOnboarding(row) };
+}
+
+// ── More events with one code ───────────────────────────────
+
+export type StartFollowUpOnboardingInput = {
+  campaignId: string;
+  /** The member's onboarding whose owner already entered their code. */
+  fromOnboardingId: string;
+  clientRequestId?: string;
+};
+
+/**
+ * Opens an event onboarding for the owner of one of the member's own
+ * onboardings, without a new code (@abonten/core/fieldOps/followUp): the
+ * owner entered theirs on the first listing and agreed to list with
+ * Abonten. Allowed for FOLLOW_UP_WINDOW_DAYS after that code, in the same
+ * territory, while the member still holds an assignment there. The new row
+ * names the onboarding whose code was entered; the owner is texted when the
+ * event is submitted (submitEventOnboardingCore) and the review gives it no
+ * commission rule (lead/reviewCore).
+ */
+export async function startFollowUpOnboardingCore(
+  supabase: ServiceRoleClient,
+  userId: string,
+  input: StartFollowUpOnboardingInput,
+): Promise<FieldOpsEnvelope<FieldOpsOnboarding>> {
+  let m: Awaited<ReturnType<typeof memberContext>>;
+  try {
+    m = await memberContext(supabase, userId, input.campaignId);
+  } catch (e) {
+    return fieldOpsError(e);
+  }
+  if (m.campaignStatus !== "active") {
+    return { status: 409, message: tr("theCampaignIsnTTakingNew4") };
+  }
+  if (input.clientRequestId) {
+    const { data: existing } = await supabase
+      .from("fieldops_onboarding")
+      .select(ONBOARDING_COLUMNS)
+      .eq("client_request_id", input.clientRequestId)
+      .eq("member_user_id", userId)
+      .maybeSingle();
+    if (existing) {
+      return {
+        status: 200,
+        data: mapOnboarding(existing as unknown as OnboardingRow),
+      };
+    }
+  }
+  const source = await loadOwnOnboarding(
+    supabase,
+    userId,
+    input.campaignId,
+    input.fromOnboardingId,
+  );
+  if (!source) return { status: 404, message: tr("onboardingNotFound") };
+  if (!source.owner_user_id || !source.owner_phone_verified_at) {
+    return { status: 409, message: tr("theOwnerHasnTEnteredTheirCode") };
+  }
+  if (source.status === "rejected" || source.status === "withdrawn") {
+    return { status: 409, message: tr("thisOnboardingWasWithdrawnOrRejected") };
+  }
+  if (
+    !canAddFollowUp({
+      status: source.status,
+      ownerVerified: true,
+      ownerPhoneVerifiedAt: source.owner_phone_verified_at,
+    })
+  ) {
+    return {
+      status: 409,
+      message: tr("moreEventsCanBeAddedOnly", { days: FOLLOW_UP_WINDOW_DAYS }),
+    };
+  }
+  const ownerId = source.owner_user_id;
+  // The owner's account must still take listings, and must not have joined
+  // a Field Ops team since (the same rule attachOwnerCore applies).
+  if (await isAccountRestricted(ownerId)) {
+    return { status: 409, message: tr("theOwnerSAccountCanTTake") };
+  }
+  const { data: memberRow } = await supabase
+    .from("fieldops_team_member")
+    .select("id")
+    .eq("user_id", ownerId)
+    .in("status", ["invited", "active", "suspended"])
+    .limit(1)
+    .maybeSingle();
+  if (memberRow) {
+    return { status: 409, message: tr("thatAccountBelongsToAField") };
+  }
+  if (!source.territory_id) {
+    return { status: 409, message: tr("youNeedAnOpenAssignmentIn") };
+  }
+  const { data: assignment } = await supabase
+    .from("fieldops_assignment")
+    .select("id")
+    .eq("campaign_id", input.campaignId)
+    .eq("member_user_id", userId)
+    .eq("territory_id", source.territory_id)
+    .in("status", ["assigned", "started"])
+    .order("starts_on", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (!assignment) {
+    return { status: 409, message: tr("youNeedAnOpenAssignmentIn") };
+  }
+  const { count: priorEvents } = await supabase
+    .from("event")
+    .select("id", { count: "exact", head: true })
+    .eq("organizer_id", ownerId);
+  const { count: priorPlaces } = await supabase
+    .from("place")
+    .select("id", { count: "exact", head: true })
+    .eq("owner_id", ownerId);
+
+  const rootId = source.consent_from_onboarding_id ?? source.id;
+  const { data, error } = await supabase
+    .from("fieldops_onboarding")
+    .insert({
+      ...(input.clientRequestId
+        ? { client_request_id: input.clientRequestId }
+        : {}),
+      campaign_id: input.campaignId,
+      team_id: m.teamId,
+      member_id: m.membershipId,
+      member_user_id: userId,
+      assignment_id: assignment.id,
+      territory_id: source.territory_id,
+      mode: m.mode,
+      kind: "event",
+      owner_full_name: source.owner_full_name,
+      owner_phone_e164: source.owner_phone_e164,
+      owner_user_id: ownerId,
+      owner_phone_verified_at: source.owner_phone_verified_at,
+      owner_is_new_account: false,
+      owner_prior_places: priorPlaces ?? 0,
+      owner_prior_events: priorEvents ?? 0,
+      consent_from_onboarding_id: rootId,
+    } as never)
+    .select(ONBOARDING_COLUMNS)
+    .single();
+  if (error || !data) {
+    return dbErr(
+      error ?? { message: tr("insertFailed") },
+      tr("couldNotStartTheOnboarding"),
+    );
+  }
+  const row = data as unknown as OnboardingRow;
+  await appendTimeline(supabase, {
+    onboardingId: row.id,
+    status: "draft",
+    actorUserId: userId,
+    actorKind: "member",
+    note: TIMELINE_NOTE.addedUnderOwnerCode,
+    details: { consent_from_onboarding_id: rootId },
   });
   return { status: 200, data: mapOnboarding(row) };
 }

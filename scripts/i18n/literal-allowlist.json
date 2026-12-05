@@ -374,6 +374,11 @@
     },
     {
       "file": "packages/services/src/fieldOps/shared/timelineNotes.ts",
+      "text": "Added under the owner's earlier code",
+      "reason": "The fixed form a system timeline entry is stored in; wordTimelineNote says it in the reader's language."
+    },
+    {
+      "file": "packages/services/src/fieldOps/shared/timelineNotes.ts",
       "text": "Started",
       "reason": "The fixed form a system timeline entry is stored in; wordTimelineNote says it in the reader's language."
     },

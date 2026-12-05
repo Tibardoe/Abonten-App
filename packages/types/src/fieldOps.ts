@@ -427,6 +427,13 @@ export type FieldOpsOnboarding = {
   ownerFullName: string | null;
   ownerPhoneMasked: string | null;
   ownerVerified: boolean;
+  /** When the owner entered their code (the first listing's, for an event added under it). */
+  ownerPhoneVerifiedAt: string | null;
+  /**
+   * More events with one code: the onboarding whose code the owner entered,
+   * when this event was added under it (no new code, no commission).
+   */
+  consentFromOnboardingId: string | null;
   ownerIsNewAccount: boolean | null;
   ownerPriorPlaces: number;
   ownerPriorEvents: number;

@@ -1,7 +1,7 @@
 {
   "aBusinessPlace": "Un commerce / lieu",
   "aCodeGoesToTheOwner": "Un code est envoyé sur le téléphone du propriétaire. En le saisissant, il accepte de référencer son commerce sur Abonten. Ce doit être son propre numéro, pas le vôtre.",
-  "aCodeGoesToTheS": "{party, select, organiser {Un code est envoyé sur le téléphone de l'organisateur.} other {Un code est envoyé sur le téléphone du propriétaire.}} En le saisissant, cette personne accepte d'être référencée sur Abonten. Il doit s'agir de son propre numéro, pas du vôtre.",
+  "aCodeGoesToTheS": "{party, select, organiser {Un code est envoyé sur le téléphone de l'organisateur.} other {Un code est envoyé sur le téléphone du propriétaire.}} En le saisissant, cette personne accepte d'être référencée sur Abonten, y compris pour les autres événements qu'elle vous demande d'ajouter dans les {days, plural, one {# jour} other {# jours}} suivants. Il doit s'agir de son propre numéro, pas du vôtre.",
   "aCommissionIsConfirmedAfterThe": "Une commission est confirmée après la période de retenue, une fois qu'un contrôle automatique a confirmé que le commerce est toujours référencé et détenu par le propriétaire qui a vérifié son téléphone. Les gains confirmés sont versés par le bureau par lots hebdomadaires.",
   "aMember": "un membre",
   "activeMembers": "Membres actifs",
@@ -53,7 +53,7 @@
   "businessesYouHaveOnboardedAndWhere": "Les commerces que vous avez intégrés et où en est chacun.",
   "by": "avant le {date}",
   "by2": " · avant le {date}",
-  "byEnteringTheCodeYouAgree": "En saisissant le code, vous acceptez de référencer votre commerce sur Abonten et les <link>Conditions générales d'Abonten</link>. Rien n'est facturé.",
+  "byEnteringTheCodeYouAgree": "En saisissant le code, vous acceptez les <link>Conditions générales d'Abonten</link> et de référencer votre commerce sur Abonten, ainsi que les événements que vous demandez à notre équipe d'ajouter dans les {days, plural, one {# jour} other {# jours}} suivants. Rien n'est facturé.",
   "callBackLater": "Rappeler plus tard",
   "cancel": "Annuler",
   "cancelAssignment": "Annuler la mission",
@@ -548,7 +548,7 @@
   "rejectOnboardingBody": "Le membre est informé du motif.",
   "yourEvent": "votre événement",
   "teamMemberIsAddingYourEvent": "Un membre de l'équipe Abonten ajoute votre événement. Saisissez le code envoyé au {phone} pour donner votre accord. L'événement vous appartiendra : connectez-vous avec ce numéro à tout moment pour le gérer.",
-  "byEnteringTheCodeYouAgreeEvent": "En saisissant le code, vous acceptez de publier votre événement sur Abonten et les <link>Conditions générales d'Abonten</link>. Rien n'est facturé.",
+  "byEnteringTheCodeYouAgreeEvent": "En saisissant le code, vous acceptez les <link>Conditions générales d'Abonten</link> et de publier votre événement sur Abonten, ainsi que les autres événements que vous demandez à notre équipe d'ajouter dans les {days, plural, one {# jour} other {# jours}} suivants. Rien n'est facturé.",
   "iAgreeListMyEvent": "J'accepte, publiez mon événement",
   "thankYouYourEventCanNow": "Merci. Votre événement peut désormais être publié sur Abonten. Vous pouvez vous connecter à tout moment avec ce numéro de téléphone pour le gérer.",
   "cantEnterTheCodeHere": "Impossible de saisir le code ici ? Répondez à la personne qui vous a envoyé ce lien avec le code à 6 chiffres : elle terminera pour vous.",
@@ -571,5 +571,10 @@
   "bookDirectlyToggle": "Les gens réservent directement auprès de l'organisateur (son site ou WhatsApp), pas sur Abonten",
   "bookingLink": "Lien de réservation",
   "bookingLinkPlaceholder": "site.com/billets",
-  "bookingPriceFromGh": "Prix à partir de (GH₵, 0 si gratuit)"
+  "bookingPriceFromGh": "Prix à partir de (GH₵, 0 si gratuit)",
+  "thisOrganiser": "cet organisateur",
+  "moreEventsFromName": "D'autres événements de {name} ?",
+  "noNewCodeNeededUntil": "Pas besoin de nouveau code : {name} a donné son accord en saisissant son code. Vous pouvez ajouter ses autres événements jusqu'au {date}, et cette personne reçoit un SMS chaque fois que l'un d'eux est publié.",
+  "addAnotherEventForName": "Ajouter un autre événement pour {name}",
+  "addedUnderTheOwnerSEarlier": "Ajouté avec le code déjà saisi par le propriétaire : pas de nouveau code ni de commission."
 }

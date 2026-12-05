@@ -5432,6 +5432,7 @@ export type Database = {
           campaign_id: string
           claim_request_id: string | null
           client_request_id: string
+          consent_from_onboarding_id: string | null
           created_at: string
           duplicate_acknowledged: boolean
           entity_created_at: string | null
@@ -5490,6 +5491,7 @@ export type Database = {
           campaign_id: string
           claim_request_id?: string | null
           client_request_id?: string
+          consent_from_onboarding_id?: string | null
           created_at?: string
           duplicate_acknowledged?: boolean
           entity_created_at?: string | null
@@ -5548,6 +5550,7 @@ export type Database = {
           campaign_id?: string
           claim_request_id?: string | null
           client_request_id?: string
+          consent_from_onboarding_id?: string | null
           created_at?: string
           duplicate_acknowledged?: boolean
           entity_created_at?: string | null

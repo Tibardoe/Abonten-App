@@ -258,6 +258,42 @@ is true.
    either approves the commission (onboarding `succeeded`), flags it for an
    admin, or rejects both. Nothing a worker or lead does moves money.
 
+## More events with one code (2026-12-05)
+
+Asked for by the founder after an organizer with three December series
+entered a code once and could not easily be reached again. An owner who
+entered the consent code has agreed to list with Abonten, so the same member
+may add that owner's **other events** for `FOLLOW_UP_WINDOW_DAYS` (30) after
+the code, without a new one (`@abonten/core/fieldOps/followUp`:
+`canAddFollowUp`, `followUpOpenUntil`).
+
+- **Start:** `startFollowUpOnboardingCore` (web `startFieldOpsFollowUpOnboarding`,
+  `POST /api/mobile/field-ops/onboardings/:id/follow-up`) opens an **event**
+  onboarding from one of the member's own onboardings whose owner is
+  verified, not rejected or withdrawn, within the window, in the same
+  territory while the member holds an assignment there; the owner's account
+  must not be restricted or on a Field Ops team. The row copies the owner
+  (`owner_user_id`, phone, `owner_phone_verified_at`) and names the
+  onboarding whose code was entered in `consent_from_onboarding_id` (an
+  event added from an added one still names the first). Timeline: "Added
+  under the owner's earlier code".
+- **Database** (migration `20261205120000_fieldops_more_events_one_code`):
+  the column, a CHECK that such a row is an event whose owner is verified,
+  and `fieldops_onboarding_owner_once_per_campaign` now leaves these rows
+  out, so every other second onboarding of an owner is still refused.
+- **The owner is told:** on the first submission the owner gets a text in
+  their language with the event's link and support's address
+  (`fieldOps/shared/ownerListingText.ts`, Hubtel, only to numbers whose
+  market texts through Hubtel; best-effort).
+- **No commission:** the lead's review leaves `rule_id` empty for these rows
+  (`lead/reviewCore`), so nothing is recorded; one owner, one commission.
+  Everything else (review, checklist, sweep) is unchanged.
+- **Consent wording:** the consent page and the member's code step say the
+  code also covers events the owner asks the team to add in the next 30 days.
+- **Web:** the member's submission page shows **Add another event for
+  <name>** with the date it closes; the event wizard opens such a row on the
+  event step.
+
 ## Lifecycle
 
 ```

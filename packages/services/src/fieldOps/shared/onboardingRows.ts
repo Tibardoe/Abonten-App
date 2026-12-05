@@ -57,6 +57,7 @@ export type OnboardingRow = {
   place_id: string | null;
   event_id: string | null;
   claim_request_id: string | null;
+  consent_from_onboarding_id: string | null;
   entity_created_at: string | null;
   submission_lat: number | null;
   submission_lng: number | null;
@@ -96,7 +97,7 @@ export type OnboardingRow = {
 };
 
 export const ONBOARDING_COLUMNS =
-  "id, client_request_id, campaign_id, team_id, member_id, member_user_id, assignment_id, territory_id, prospect_id, mode, kind, activity_key, business_name, business_phone_e164, business_whatsapp_e164, owner_full_name, owner_phone_e164, owner_user_id, owner_phone_verified_at, owner_is_new_account, owner_prior_places, owner_prior_events, place_id, event_id, claim_request_id, entity_created_at, submission_lat, submission_lng, submission_accuracy_m, submission_distance_m, inside_territory, similar_matches, duplicate_acknowledged, status, submitted_at, resubmission_count, reviewed_by, reviewed_at, review_decision, review_note, rule_id, holding_until, flags, flag_details, succeeded_at, rejected_at, rejection_reason, withdrawn_at, created_at, updated_at, fieldops_territory(name), fieldops_team_member(full_name_snapshot), place(id, name, slug, status), event(id, title, slug, status, starts_at), place_claim_request(id, status)";
+  "id, client_request_id, campaign_id, team_id, member_id, member_user_id, assignment_id, territory_id, prospect_id, mode, kind, activity_key, business_name, business_phone_e164, business_whatsapp_e164, owner_full_name, owner_phone_e164, owner_user_id, owner_phone_verified_at, owner_is_new_account, owner_prior_places, owner_prior_events, place_id, event_id, claim_request_id, consent_from_onboarding_id, entity_created_at, submission_lat, submission_lng, submission_accuracy_m, submission_distance_m, inside_territory, similar_matches, duplicate_acknowledged, status, submitted_at, resubmission_count, reviewed_by, reviewed_at, review_decision, review_note, rule_id, holding_until, flags, flag_details, succeeded_at, rejected_at, rejection_reason, withdrawn_at, created_at, updated_at, fieldops_territory(name), fieldops_team_member(full_name_snapshot), place(id, name, slug, status), event(id, title, slug, status, starts_at), place_claim_request(id, status)";
 
 export function mapOnboarding(
   r: OnboardingRow,
@@ -123,6 +124,8 @@ export function mapOnboarding(
     ownerFullName: r.owner_full_name,
     ownerPhoneMasked: mask(r.owner_phone_e164),
     ownerVerified: r.owner_user_id !== null,
+    ownerPhoneVerifiedAt: r.owner_phone_verified_at,
+    consentFromOnboardingId: r.consent_from_onboarding_id,
     ownerIsNewAccount: r.owner_is_new_account,
     ownerPriorPlaces: num(r.owner_prior_places),
     ownerPriorEvents: num(r.owner_prior_events),
