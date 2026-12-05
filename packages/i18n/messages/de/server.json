@@ -1627,5 +1627,6 @@
   "thisOnboardingWasWithdrawnOrRejected": "Diese Aufnahme wurde zurückgezogen oder abgelehnt und kann nicht für weitere Events genutzt werden. Beginne stattdessen eine neue Aufnahme.",
   "moreEventsCanBeAddedOnly": "Weitere Events können nur in den {days, plural, one {# Tag} other {# Tagen}} nach der Code-Eingabe des Inhabers hinzugefügt werden. Beginne eine neue Aufnahme und sende ihm einen neuen Code.",
   "theOwnerSAccountCanTTake": "Das Konto des Inhabers kann gerade keine neuen Einträge annehmen.",
-  "fieldOpsSmsEventAddedUnderYourCode": "Abonten: „{title}“ ist jetzt in deinem Konto eingetragen, wie mit unserem Team vereinbart. Ansehen: {link} Stimmt etwas nicht? Schreib an support@abontenhub.com"
+  "fieldOpsSmsEventAddedUnderYourCode": "Abonten: „{title}“ ist jetzt in deinem Konto eingetragen, wie mit unserem Team vereinbart. Ansehen: {link} Stimmt etwas nicht? Schreib an support@abontenhub.com",
+  "submittedTheOrganiserGetsA": "Eingereicht. Der Veranstalter bekommt eine SMS mit dem Link. Mit seinem bereits eingegebenen Code hinzugefügt: keine Provision."
 }

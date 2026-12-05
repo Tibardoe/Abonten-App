@@ -1627,5 +1627,6 @@
   "thisOnboardingWasWithdrawnOrRejected": "Esta integração foi retirada ou recusada, por isso não serve para adicionar mais eventos. Comece uma nova integração.",
   "moreEventsCanBeAddedOnly": "Só é possível adicionar mais eventos nos {days, plural, one {# dia} other {# dias}} seguintes a o proprietário introduzir o código. Comece uma nova integração e envie-lhe um novo código.",
   "theOwnerSAccountCanTTake": "A conta do proprietário não pode receber novos anúncios neste momento.",
-  "fieldOpsSmsEventAddedUnderYourCode": "Abonten: \"{title}\" já está publicado na sua conta, como combinado com a nossa equipa. Veja: {link} Algo errado? Escreva para support@abontenhub.com"
+  "fieldOpsSmsEventAddedUnderYourCode": "Abonten: \"{title}\" já está publicado na sua conta, como combinado com a nossa equipa. Veja: {link} Algo errado? Escreva para support@abontenhub.com",
+  "submittedTheOrganiserGetsA": "Submetido. O organizador recebe um SMS com o link. Adicionado com o código que já introduziu: sem comissão."
 }

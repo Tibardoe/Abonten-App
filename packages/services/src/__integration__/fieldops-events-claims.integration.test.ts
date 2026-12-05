@@ -847,6 +847,8 @@ describe("more events with one code", () => {
       submissionAccuracyM: 12,
     });
     expect(submitted.status, submitted.message).toBe(200);
+    // The member is not promised a commission for it.
+    expect(submitted.message).toMatch(/no commission/);
     const eventId = submitted.data?.eventId as string;
     eventIds.push(eventId);
     const { data: ev } = await svc

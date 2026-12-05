@@ -339,7 +339,10 @@ export async function submitEventOnboardingCore(
     .maybeSingle();
   return {
     status: 200,
-    message: tr("submittedYourCommissionIsConfirmedAfter"),
+    // An event added under the owner's earlier code earns nothing.
+    message: row.consent_from_onboarding_id
+      ? tr("submittedTheOrganiserGetsA")
+      : tr("submittedYourCommissionIsConfirmedAfter"),
     data: mapOnboarding((fresh ?? row) as unknown as OnboardingRow),
   };
 }
