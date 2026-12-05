@@ -522,6 +522,8 @@
     "theDefaultMarketCannotBePausedOr": "The default market cannot be paused or returned to draft",
     "theEditWindowForThisMessageHas": "The edit window for this message has passed.",
     "theHighestAmountMustBeTheLowest": "The highest amount must be the lowest amount plus whole steps.",
+    "theLastEditionMustBeOneOf": "The last edition must be one of your own events.",
+    "theLastEditionMustHaveTakenPlace": "The last edition must have taken place before this event.",
     "theMessageBeingRepliedToWasNot": "The message being replied to was not found.",
     "theNewDateMustBeAtLeast": "The new date must be at least two hours from now.",
     "theOwnerHasNotVerifiedTheirPhone": "The owner has not verified their phone yet",

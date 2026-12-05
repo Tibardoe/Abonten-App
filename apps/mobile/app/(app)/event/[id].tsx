@@ -8,6 +8,7 @@ import { AppHeader } from "@/components/app/AppHeader";
 import { QueryUnavailable } from "@/components/app/QueryUnavailable";
 import { FreeRsvpCard } from "@/components/checkout/FreeRsvpCard";
 import { PendingCheckoutBanner } from "@/components/checkout/PendingCheckoutBanner";
+import { EventSpotlightStrip } from "@/components/content/EventSpotlightStrip";
 import {
   IdentityCheckedPill,
   showsIdentityBadge,
@@ -26,6 +27,11 @@ import { useAttendingEventIds } from "@/features/discovery/useAttendingEventIds"
 import { useEventDetail } from "@/features/discovery/useEventDetail";
 import { useGeocode } from "@/features/discovery/useGeocode";
 import { useSimilarEvents } from "@/features/discovery/useSimilarEvents";
+import {
+  LastTimeSection,
+  NextEditionBanner,
+  useEventEditions,
+} from "@/features/events/EventEditions";
 import { EventShowsPicker } from "@/features/events/EventShowsPicker";
 import { GroupPricesNote } from "@/features/events/GroupPricesNote";
 import { useMarket } from "@/features/markets/MarketProvider";
@@ -156,6 +162,7 @@ export default function EventDetailScreen() {
   const detail = useEventDetail(id);
   const { data, isError, error, isRefetching, refetch } = detail;
   const detailView = useQueryView(detail);
+  const editions = useEventEditions(data?.event.id);
   useLogEventView(data?.event.id, src);
   const { session } = useSession();
   const { estimate } = useMarket();
@@ -535,6 +542,12 @@ export default function EventDetailScreen() {
         ) : null}
 
         <View className="gap-6 p-4">
+          {/* The organizer listed this event again: point to the new one
+              (docs/architecture/event-videos-and-last-time.md). */}
+          {editions.data?.next ? (
+            <NextEditionBanner next={editions.data.next} />
+          ) : null}
+
           {/* Organizer. One whose account was deleted is a "Former
               Abonten member": no profile to open, no Message. */}
           {event.user_info ? (
@@ -783,6 +796,16 @@ export default function EventDetailScreen() {
               <SectionTitle>{t("eventPhotos.title")}</SectionTitle>
               <PhotoGallery photos={galleryPhotos} />
             </View>
+          ) : null}
+
+          {/* The event's own videos, and how its previous edition went */}
+          <EventSpotlightStrip
+            eventId={event.id}
+            title={t("eventVideos.title")}
+            inset={false}
+          />
+          {editions.data?.previous ? (
+            <LastTimeSection previous={editions.data.previous} />
           ) : null}
 
           {/* Category + tags */}

@@ -167,7 +167,8 @@ export default function CreatorHub() {
       {composerKind ? (
         <ContentComposer
           initialKind={composerKind}
-          onClose={() => setParams({ new: null })}
+          initialEventId={searchParams.get("event")}
+          onClose={() => setParams({ new: null, event: null })}
         />
       ) : null}
     </div>

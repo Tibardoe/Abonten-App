@@ -56,6 +56,12 @@ Besides the flyer, an event can show up to 8 photos on its page: the venue, the 
 
 Only add photos you have the right to use, and that the people in them would be happy to see on Abonten. Lists, search, share images and Abonten Weekly keep showing the flyer. Abonten can take down a photo that breaks the rules without touching the rest of your listing.
 
+## Videos and "Last time"
+
+**Videos:** a Spotlight you link to your event shows on its page, under the photos. From the event's Manage page (Promotion) or Organizer › Events › your event in the app, choose **Post a video for this event** and the event is linked already. Only you, your team or the venue can link a video to your event, and only while it hasn't ended.
+
+**Last time:** when your event comes back (a monthly night, a yearly festival), open the new event's Manage page (Details) or **Last edition** in the app, and pick the earlier event it follows. The new page then shows how the last one went: its date, its rating, its photos and its reviewers' photos, and its videos. The old page shows "This event is back!" with a link to the new one, so people who find the old event land on the new one.
+
 ## Delete a draft or event
 
 Drafts can be deleted freely. A published event with sales should be **cancelled**, not deleted — see [Cancelling an event](/help/organizers/cancelling-an-event). Abonten never deletes your events by itself: once an event's last date has passed it is archived, which takes it out of Explore and search but keeps its page, its tickets and reviews, and its place on your profile as an event you hosted.

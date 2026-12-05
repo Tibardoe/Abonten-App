@@ -662,7 +662,9 @@
     "thisEventSellsTicketsOnAbontenRemove": "Cet événement vend des billets sur Abonten. Supprimez ses types de billets avant de laisser les gens réserver directement auprès de l'organisateur.",
     "promoCodesArenTAvailableOnAn": "Les codes promo ne sont pas disponibles pour un événement réservé directement auprès de l'organisateur.",
     "anEventCanHaveAtMost8": "Un événement peut avoir au plus 8 photos en plus de son affiche.",
-    "eventNotFound": "Événement introuvable"
+    "eventNotFound": "Événement introuvable",
+    "theLastEditionMustBeOneOf": "L'édition précédente doit être l'un de vos propres événements.",
+    "theLastEditionMustHaveTakenPlace": "L'édition précédente doit avoir eu lieu avant cet événement."
   },
   "defaultPaymentMethodUpdated": "Moyen de paiement par défaut mis à jour",
   "defaultPayoutAccountUpdated": "Compte de versement par défaut mis à jour",

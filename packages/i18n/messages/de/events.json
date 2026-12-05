@@ -667,5 +667,32 @@
     "removeConfirmTitle": "Dieses Foto entfernen?",
     "removeConfirmBody": "Es verschwindet sofort von der Eventseite.",
     "oneDidNotUpload": "Eines der Fotos wurde nicht hochgeladen."
+  },
+  "eventVideos": {
+    "title": "Videos",
+    "manageTitle": "Videos auf der Eventseite",
+    "manageIntro": "Ein mit diesem Event verknüpftes Spotlight erscheint auf seiner Seite. Poste eines von hier, dann ist es schon verknüpft.",
+    "post": "Ein Video zu diesem Event posten"
+  },
+  "lastTime": {
+    "title": "Letztes Mal",
+    "photoAlt": "Foto von {title}",
+    "rating": "{rating} aus {count, plural, one {# Bewertung} other {# Bewertungen}}",
+    "videos": "Videos vom letzten Mal",
+    "seeIt": "Sehen, wie es war",
+    "manageTitle": "Letzte Ausgabe",
+    "manageIntro": "Kommt dieses Event wieder? Wähle die frühere Ausgabe: ihre Fotos, Bewertungen und Videos erscheinen auf dieser Seite, und ihre Seite verweist hierher.",
+    "none": "Keine",
+    "option": "{title}, {date}",
+    "save": "Speichern",
+    "saved": "Gespeichert",
+    "couldNotLoad": "Deine früheren Events konnten nicht geladen werden.",
+    "couldNotSave": "Konnte nicht gespeichert werden. Versuch es noch einmal.",
+    "noEarlierEvents": "Du hast noch keine früheren Events auf Abonten."
+  },
+  "nextEdition": {
+    "title": "Dieses Event ist zurück!",
+    "withDate": "{title}, {date}",
+    "see": "Ansehen"
   }
 }

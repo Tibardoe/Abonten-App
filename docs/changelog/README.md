@@ -16,6 +16,10 @@ complianceReviewRequired: no
 
 Format: `YYYY-MM-DD · area · change · (doc versions affected)`.
 
+## 2026-12-05 — Event videos and "Last time"
+
+- Parts 2 and 3 of the founder's "more than one flyer" idea. The event page (website and app) shows a **Videos** row of the Spotlights linked to the event, and organizers get "Post a video for this event", which opens the composer with the event linked. An organizer can name an event's **Last edition** (one of their own earlier events, likeliest first): the new page shows how the last one went (date, rating, photos, its reviews' photos, its videos) and the old page says "This event is back!" with a link. Migration `20261205190000_event_previous_edition`. Docs: new `architecture/event-videos-and-last-time.md`; `architecture/event-photos.md`; help `organizers/creating-and-publishing-events` (all five languages).
+
 ## 2026-12-05 — Field Ops: add photos to an event already listed
 
 - The founder: a Field Ops member could add an organiser's photos only while listing the event. The submission page of an event onboarding now has **Photos besides the flyer**: the member adds the photos the organiser gave for 30 days after the organiser's code, and may remove only the ones they added. No migration. Docs: `architecture/event-photos.md` 1.1, `field-operations/onboarding-organizers-and-events.md` 1.6.

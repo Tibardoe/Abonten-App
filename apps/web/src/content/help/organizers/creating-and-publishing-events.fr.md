@@ -56,6 +56,12 @@ En plus de l'affiche, un événement peut montrer jusqu'à 8 photos sur sa page 
 
 N'ajoutez que des photos que vous avez le droit d'utiliser, et que les personnes qui y figurent seraient contentes de voir sur Abonten. Les listes, la recherche, les images de partage et Abonten Weekly continuent d'afficher l'affiche. Abonten peut retirer une photo qui enfreint les règles sans toucher au reste de votre annonce.
 
+## Vidéos et « La dernière fois »
+
+**Vidéos :** un Spotlight lié à votre événement s'affiche sur sa page, sous les photos. Depuis la page Gérer de l'événement (Promotion) ou Organisateur › Événements › votre événement dans l'application, choisissez **Publier une vidéo pour cet événement** : l'événement est déjà lié. Seuls vous, votre équipe ou le lieu pouvez lier une vidéo à votre événement, et seulement tant qu'il n'est pas terminé.
+
+**La dernière fois :** quand votre événement revient (une soirée mensuelle, un festival annuel), ouvrez la page Gérer du nouvel événement (Détails) ou **Édition précédente** dans l'application, et choisissez l'événement précédent. La nouvelle page montre alors comment s'est passée la dernière : sa date, sa note, ses photos et celles des avis, et ses vidéos. L'ancienne page affiche « Cet événement revient ! » avec un lien vers le nouveau, pour que ceux qui trouvent l'ancien arrivent sur le nouveau.
+
 ## Supprimer un brouillon ou un événement
 
 Les brouillons peuvent être supprimés librement. Un événement publié qui a des ventes doit être **annulé**, pas supprimé : voir [Annuler un événement](/help/organizers/cancelling-an-event). Abonten ne supprime jamais vos événements de lui-même : une fois la dernière date d'un événement passée, il est archivé, ce qui le retire d'Explorer et de la recherche, mais conserve sa page, ses billets et ses avis, et sa place sur votre profil parmi les événements que vous avez organisés.
