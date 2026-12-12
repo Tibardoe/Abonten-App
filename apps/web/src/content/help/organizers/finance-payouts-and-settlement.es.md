@@ -1,8 +1,8 @@
 ---
 title: Finanzas, retiros y liquidación
-summary: Saldo pendiente y disponible, la regla de liquidación de 48 horas, añadir una cuenta de cobro, pedir un retiro y leer tu registro.
+summary: Saldo pendiente y disponible, la regla de liquidación de 48 horas, añadir una cuenta de cobro, pedir un retiro, lo que te contamos y leer tu registro.
 order: 5
-lastUpdated: 2026-10-21
+lastUpdated: 2026-12-12
 status: Draft
 owner: Abonten Hub
 ---
@@ -38,9 +38,17 @@ Añade uno o varios destinos en **Cuentas de cobro**: **dinero móvil** (operado
 2. Escribe un importe que no supere tu saldo disponible y elige una cuenta de cobro.
 3. Envíalo. El importe queda retenido y se crea una solicitud de retiro con el estado *procesando*.
 
-El equipo de finanzas de Abonten paga por transferencia bancaria o de dinero móvil y marca el retiro como **completado** con una referencia; se te avisa. Si una transferencia falla, el retiro se marca como **fallido** y el dinero vuelve a tu saldo disponible. Por ahora no hay comisión por retiro.
+El equipo de finanzas de Abonten paga por transferencia bancaria o de dinero móvil y marca el retiro como **completado** con una referencia. Si una transferencia falla, el retiro se marca como **fallido**; si se detiene, como **cancelado**; en ambos casos el dinero vuelve a tu saldo disponible. Por ahora no hay comisión por retiro.
 
-**Revisiones y retenciones.** Un retiro puede quedar retenido para revisión cuando, por ejemplo, más de una quinta parte de las ventas de un evento se pagaron con Abonten Credit, o cuando hay una reclamación abierta de quien compró sobre uno de los pagos del evento. El equipo de finanzas aprueba o rechaza la revisión; se te avisa en ambos casos.
+**Revisiones y retenciones.** Un retiro puede quedar retenido para revisión cuando, por ejemplo, más de una quinta parte de las ventas de un evento se pagaron con Abonten Credit, o cuando hay una reclamación abierta de quien compró sobre uno de los pagos del evento. El equipo de finanzas aprueba la revisión o rechaza el retiro: si lo rechaza, el retiro se cancela y el dinero vuelve a tu saldo.
+
+## Lo que te contamos
+
+- **Tu dinero está listo.** Cuando se liquidan los ingresos de un evento, te decimos cuánto puedes retirar: en la aplicación, con una notificación push y por correo, entre las 9:00 y las 20:00. Varias funciones que terminan con poco tiempo de diferencia llegan en un solo mensaje. Si aún no has añadido una cuenta de cobro, el mensaje lo indica.
+- **Recordatorios.** Si el dinero sigue esperando 7 días después, y de nuevo 30 días después, te lo recordamos, salvo que hayas pedido un retiro desde entonces.
+- **Tu retiro.** Te avisamos cuando se envía un retiro (con su referencia y la cuenta a la que fue), y si falla, se cancela o se devuelve.
+
+En un equipo, estos mensajes los reciben los propietarios y los miembros de Finanzas. Tratan de tu dinero, así que no se pueden desactivar.
 
 ## Plazos
 

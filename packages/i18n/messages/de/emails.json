@@ -43,6 +43,14 @@
     "openTeam": "{team} auf Abonten öffnen",
     "whyTeam": "Du bekommst diese E-Mail, weil du Inhaber oder Mitglied in Finanzen von {team} auf Abonten Hub bist. Guthaben kann auf Abonten eingesetzt, aber nicht in Geld umgetauscht werden."
   },
+  "money": {
+    "intro": "{greeting} es gibt Neues zu dem Geld, das du auf Abonten verdient hast.",
+    "introTeam": "{greeting} es gibt Neues zum Geld von {team}, einem Team, das du mitführst.",
+    "open": "Finanzen öffnen",
+    "openTeam": "Finanzen von {team} öffnen",
+    "why": "Du erhältst diese E-Mail, weil du auf Abonten Hub Tickets verkaufst. E-Mails zu deinen Einnahmen und Auszahlungen gehören zu deinem Konto und lassen sich nicht abbestellen.",
+    "whyTeam": "Du erhältst diese E-Mail, weil du Inhaber oder Mitglied in Finanzen von {team} auf Abonten Hub bist. E-Mails zu den Einnahmen und Auszahlungen des Teams lassen sich nicht abbestellen."
+  },
   "ticket": {
     "amountPaid": "Gezahlter Betrag",
     "attached": "Dein Ticket hängt dieser E-Mail als PDF an. Du kannst es auch jederzeit unter „Meine Tickets“ in Abonten öffnen.",

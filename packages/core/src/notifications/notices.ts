@@ -244,6 +244,16 @@ export const NOTICES: Record<string, NoticeTemplate> = {
   team_payout_account_removed: n("team_payout_account_removed"),
   team_payout_account_default: n("team_payout_account_default"),
   team_payout_requested: n("team_payout_requested"),
+  // Organizer money (written by the database, migration 20261212100000):
+  // ticket earnings ready to withdraw once an event's 48 hours have passed,
+  // the 7- and 30-day reminders, and what became of a payout. `team` names
+  // the team when the money is a team's (its Owners and Finance get it).
+  payout_funds_ready: n("payout_funds_ready"),
+  payout_funds_reminder: n("payout_funds_reminder"),
+  payout_sent: n("payout_sent"),
+  payout_failed: n("payout_failed"),
+  payout_cancelled: n("payout_cancelled"),
+  payout_reversed: n("payout_reversed"),
   // Invited promoters (services, X33/X36): to the promoter
   promoter_added: n("promoter_added"),
   promoter_removed: n("promoter_removed"),

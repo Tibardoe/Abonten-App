@@ -4,8 +4,8 @@ purpose: Every scheduled job in production — what it does, when it runs, how t
 audience: Engineering, operations
 scope: pg_cron jobs in supabase/migrations
 status: Approved
-version: 1.8
-lastReviewed: 2026-11-21
+version: 1.9
+lastReviewed: 2026-12-12
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: no
@@ -20,7 +20,7 @@ All jobs are Postgres `pg_cron` schedules created in `supabase/migrations/` unle
 
 | Job | Schedule | Function | Purpose | If it stops |
 |---|---|---|---|---|
-| `abonten-health-check` | */2 min | `run_scheduled_health_check()` → `GET /api/observability/health` | Provider probes + synthetic `self` row | Health panel stale; `self` shows down |
+| `abonten-health-check` | */2 min | `run_scheduled_health_check()` → `GET /api/observability/health` | Provider probes + synthetic `self` row; then (production) emails new incidents to super-admins and new payout requests to `finance.payout` admins | Health panel stale; `self` shows down; nobody is emailed about incidents or payout requests |
 | `expire-stale-ticket-checkouts` (+ promotion / subscription variants) | */5 min | `expire_stale_ticket_checkouts()` etc. | Release seats and promo usage from expired checkouts (skips checkouts with a live payment attempt, or a paid but unissued one under seven days old) | Sold-out shows wrongly; seats stuck |
 | `recover-stale-payment-attempts` | */5 min | `recover_stale_payment_attempts()` | `processing` > 15 min → `fulfillment_failed` / `pending` | Stuck attempts; reconciliation incident after 1 h |
 | `financial-reconciliation` | */30 min | `run_financial_reconciliation()` | Ledger/ticket/inventory/credit/field-ops invariants → incidents | Silent divergence |
@@ -38,7 +38,7 @@ All jobs are Postgres `pg_cron` schedules created in `supabase/migrations/` unle
 | `rewards-notify-pending` | 18:00 | `rewards_notify_pending()` | Nudge notices for pending credit | — |
 | `rewards-monthly-rebates` | 03:00 on the 3rd | `rewards_run_monthly_rebates(null,null)` | Organizer/venue rebates, milestones, place visits | Run by hand from Admin › Rewards › Rebates |
 | `referral-touch-purge` | daily | `referral_purge_old_touches()` | 90-day retention on referral clicks | Retention promise broken |
-| `notification-delivery` | every minute | `run_notification_delivery()` → `POST /api/notifications/deliver` | Reward pushes/emails, app pushes for SQL-written notices, recommendation digests; reads due Expo push receipts and drops unread ones after a day | Reward/review/cancellation/recommendation pushes stop; retired device tokens are no longer pruned |
+| `notification-delivery` | every minute | `run_notification_delivery()` → `POST /api/notifications/deliver` | Reward pushes/emails, app pushes for SQL-written notices, recommendation digests, organizer money emails; reads due Expo push receipts and drops unread ones after a day | Reward/review/cancellation/recommendation pushes stop; retired device tokens are no longer pruned |
 | `fieldops-eligibility-sweep` | */15 min | `fieldops_run_eligibility_sweep(200); fieldops_sweep_content(200)` | Confirm field commissions after holding (no-op while the programme is off) | Field commissions never approve; `fieldops` health lag |
 | `fieldops-housekeeping` | 02:25 | `fieldops_run_housekeeping()` | Close stale reviews; count evidence due for purge | — |
 | `search-log-purge` | 03:35 | `search_log_purge()` | Delete search analytics older than `search_log_retention_days` (90) | Retention promise broken |
@@ -65,6 +65,7 @@ All jobs are Postgres `pg_cron` schedules created in `supabase/migrations/` unle
 | `content-attribute-conversions` | :35 hourly | `content_attribute_conversions()` | Credit ticket purchases to a promoted post tapped within 7 days | Conversion counts stop |
 | `content-campaign-reconcile` | :10, :40 | `content_campaign_reconcile()` | Promotion ledger vs paid/delivered/refunded amounts, live-without-payment, missing transaction, spend beyond delivery → critical incidents; completed promotions with unused budget unrefunded after 7 days → medium incident | Money drift goes unnoticed |
 | `listing-views-weekly` | Mondays 09:00 | `listing_views_weekly_notices()` (migration `20261121230000`) | One notice per account whose events or places were viewed in the past seven days: the views, the most viewed listing and how many came from Abonten's own tagged posts; pushed to a person, copied to a team's Owners. Once a week (`listing_views_weekly_run`) | Listers stop hearing what their listings drew; nothing else depends on it. Rerun by hand (`architecture/social-distribution.md` §3) |
+| `payout-notices` | :17 hourly | `payout_notices_run()` (migration `20261212100000`) | Tell organizer accounts when an event's ticket money becomes available to withdraw (09:00–19:59 on their clock, a run of shows told at once, at most one a day) and remind them after 7 and 30 days while it waits; push + email (source `money`) through `notification-delivery` ([architecture/payout-notices.md](../architecture/payout-notices.md)) | Organizers are no longer told their money is ready; payout sent/failed notices (a trigger) and staff payout-request emails (the health run) carry on |
 | `retire-ended-events` | 00:00 | `public.retire_ended_events()` (migration `20261004100000`) | Archive every event whose last date is over (its own dates if it has any, else its own end). Nothing is deleted: an archived event leaves discovery and keeps its page, tickets, attendance, reviews and its place on the organizer's profile (decision D8). | Ended events stay unarchived: their dates already keep them out of every list, the "Happening today" lists read a few more rows, and an organizer whose only event has ended keeps Spotlight eligibility longer. Runs in every environment; a failed run shows in Admin › Monitoring. Replaced, on 2026-10-04, the hand-made production job `cleanupExpiredEvents` and the `delete-expired-events` edge function it called (decision S8). |
 | `ensure-future-review-partitions` | 03:00 on the 1st | `ensure_future_review_partitions()` | Keep the next three monthly partitions of `review` made, each with row security on (migration `20261116110000`; the January 2027 one had been made without it) | Reviews fall into `review_default` (still saved, slower reads) |
 

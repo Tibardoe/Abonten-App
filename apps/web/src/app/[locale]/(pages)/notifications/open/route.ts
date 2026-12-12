@@ -20,11 +20,14 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // A copy of a team's notice (data.team_id: a reward email, a push about the
 // team) also switches "Managing as" to that team, when the person still is
 // one of its members, so the page opens the team's account, not their own.
+// A person's own money notice (data.kind "payout", no team) switches back
+// to their own account, so it never opens a team's Finances.
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const id = url.searchParams.get("id") ?? "";
   const target = safePath(url.searchParams.get("to"), url.origin);
   let teamId: string | null = null;
+  let ownMoney = false;
 
   if (UUID.test(id)) {
     try {
@@ -40,7 +43,9 @@ export async function GET(req: Request) {
           .eq("id", id)
           .eq("user_id", user.id)
           .maybeSingle();
-        const team = (row?.data as { team_id?: unknown } | null)?.team_id;
+        const data = row?.data as { team_id?: unknown; kind?: unknown } | null;
+        const team = data?.team_id;
+        if (!team && data?.kind === "payout") ownMoney = true;
         if (typeof team === "string" && UUID.test(team)) {
           const teams = await listActingTeams(
             getSupabaseServiceClient(),
@@ -64,6 +69,8 @@ export async function GET(req: Request) {
       path: "/",
       maxAge: 60 * 60 * 24 * 30,
     });
+  } else if (ownMoney) {
+    res.cookies.delete(ACTING_TEAM_COOKIE);
   }
   return res;
 }

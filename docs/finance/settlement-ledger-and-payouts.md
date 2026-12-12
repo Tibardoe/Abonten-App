@@ -4,8 +4,8 @@ purpose: How organizer earnings are recorded, when they become available, how pa
 audience: Finance admins, operations
 scope: organizer_ledger_entry, payout, payout_account, admin_settle_payout, admin_create_payout, Paystack Transfers (flag off)
 status: Approved
-version: 1.2
-lastReviewed: 2026-10-21
+version: 1.3
+lastReviewed: 2026-12-12
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: yes
@@ -29,6 +29,8 @@ complianceReviewRequired: yes
 
 `request_organizer_payout(account, amount, currency)` — SECURITY DEFINER, `authenticated`: verifies account ownership and status, takes `pg_advisory_xact_lock(organizer, currency)`, recomputes available = Σ settled earnings + refund entries + payout entries + commission entries, rejects `amount > available` (the UI shows "balance stale" and refreshes), inserts `payout` (`processing`) and a `payout_hold` (−amount). No minimum beyond > 0 (decision F3). `payout_guard_review` sets `review_status = required` when > 20% of the covered events' sales were credit-funded or a dispute is open on them.
 
+Since 2026-12-12 ([../architecture/payout-notices.md](../architecture/payout-notices.md)): organizers are told when an event's earnings become available (and reminded after 7 and 30 days while the money waits), and every request is emailed to the admins who hold `finance.payout` (production, within about two minutes: amount, organizer, masked destination, reference, review state).
+
 ## Paying out (finance admin) — current manual procedure
 
 **Prerequisites:** `finance.payout` permission, a fresh step-up (sign in again with `?stepup=1`, valid 10 minutes), access to the company bank / mobile-money account.
@@ -37,7 +39,7 @@ complianceReviewRequired: yes
 2. For each row: open the organizer (Finance › Organizers › [id]) and confirm outstanding ≥ payout amount, no open dispute (Finance › Transactions filter by the organizer's events), and `review_status` is `none` or `cleared`. If `required`: check the credit share and buyer/organizer linkage as described in `../architecture/rewards-ledger.md` "Held for review", then **Clear review** with a note, or settle as `cancelled` with a reason.
 3. Send the transfer from the company account to the masked destination (reveal with `users.view_pii`). Keep the bank/MoMo reference.
 4. Back in Payouts: **Settle…** → `completed` and paste the reference into the reason (`admin_settle_payout`; audit `finance.payout.settle`). If the transfer bounced: **Settle…** → `failed` with the reason — the ledger writes `payout_release` and the organizer's balance is restored.
-5. The organizer is notified in the app.
+5. The organizer is told in the app, by push and by email (`payout_sent` with the reference you entered and the masked destination, or `payout_failed` / `payout_cancelled` saying the money is back in their balance): a trigger on the payout's status, so every path tells them. Never put anything private in the reason: it is not shown to them, but keep it factual.
 
 Expected outcome: the payout row is `completed`, the ledger shows the `payout_hold` still standing (money left), the organizer's outstanding balance dropped by the amount.
 

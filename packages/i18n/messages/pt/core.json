@@ -1006,6 +1006,30 @@
       "title": "{actor} pediu um pagamento para {team}",
       "body": "{amount} para a conta de pagamento da equipa."
     },
+    "payout_funds_ready": {
+      "title": "{hasTeam, select, yes {{team} já pode levantar {amount}} other {Já pode levantar {amount}}}",
+      "body": "Receitas de {title}{others, plural, =0 {} one { e mais # evento} other { e mais # eventos}}. {showTotal, select, yes {O saldo disponível é de {available}. } other {}}{hasAccount, select, yes {Peça o levantamento em Finanças quando quiser.} other {Adicione uma conta de recebimento em Finanças e depois peça o levantamento.}}"
+    },
+    "payout_funds_reminder": {
+      "title": "{hasTeam, select, yes {{team} ainda tem {available} por levantar} other {Ainda tem {available} por levantar}}",
+      "body": "{hasTeam, select, yes {As receitas de bilhetes da equipa} other {As suas receitas de bilhetes}} já podem ser levantadas. {hasAccount, select, yes {Peça o levantamento em Finanças quando quiser.} other {Adicione uma conta de recebimento em Finanças e depois peça o levantamento.}}"
+    },
+    "payout_sent": {
+      "title": "{hasTeam, select, yes {Enviámos {amount} para {team}} other {Enviámos-lhe {amount}}}",
+      "body": "Foi para {hasProvider, select, yes {{provider}} other {a conta de recebimento}}{hasLast4, select, yes { terminada em {last4}} other {}}. Referência: {reference}."
+    },
+    "payout_failed": {
+      "title": "{hasTeam, select, yes {O levantamento de {amount} de {team} não foi concluído} other {O seu levantamento de {amount} não foi concluído}}",
+      "body": "O dinheiro voltou ao saldo. Verifique a conta de recebimento em Finanças e peça o levantamento de novo."
+    },
+    "payout_cancelled": {
+      "title": "{hasTeam, select, yes {O levantamento de {amount} de {team} foi cancelado} other {O seu levantamento de {amount} foi cancelado}}",
+      "body": "O dinheiro voltou ao saldo e pode pedir o levantamento de novo em Finanças."
+    },
+    "payout_reversed": {
+      "title": "{hasTeam, select, yes {O levantamento de {amount} de {team} foi devolvido} other {O seu levantamento de {amount} foi devolvido}}",
+      "body": "A transferência foi devolvida, por isso o dinheiro voltou ao saldo. Verifique a conta de recebimento em Finanças e peça o levantamento de novo."
+    },
     "verification_back_in_review": {
       "title": "O seu selo Verificado voltou a análise",
       "body": "O nome é agora {subject}, por isso o Abonten volta a verificá-lo. O selo volta a aparecer quando for aprovado."

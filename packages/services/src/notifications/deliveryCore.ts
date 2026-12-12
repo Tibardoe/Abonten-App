@@ -13,7 +13,10 @@ import { type PushResult, sendPushToUser } from "./sendPushNotification";
 // engine's notices (push + email, migrations 20260911152213 / 20260911163306),
 // the "New review" / "Event cancelled" notices (push only) and recommendation
 // digests (push, plus email for people who opted in once legal item G1
-// allows it to be switched on -- migration 20260915100300). The
+// allows it to be switched on -- migration 20260915100300), and organizer
+// money notices (ticket earnings ready to withdraw, payout sent / failed /
+// cancelled / returned: push + an email that is never held behind the
+// 12-hour gap -- migration 20261212100000). The
 // `notification-delivery` pg_cron job calls POST /api/notifications/deliver
 // while anything is due; that route checks the token and runs this. The
 // database decides what is due (quiet hours, one email per 12 hours); this
@@ -67,6 +70,26 @@ export type RecommendationEmail = {
   items: RecommendationEmailItem[];
 };
 
+/**
+ * One organizer money notice (source `money`): earnings ready to withdraw,
+ * a reminder, or what became of a payout. Transactional: it has no
+ * unsubscribe link and is not held behind the 12-hour email gap.
+ */
+export type MoneyEmail = {
+  userId: string;
+  to: string;
+  name: string | null;
+  /** The button goes through /notifications/open so the tap reads it. */
+  notificationId: string;
+  title: string;
+  body: string | null;
+  /**
+   * A copy of a team's notice (its Owners and Finance): the email names the
+   * team and its button opens Finances managing as the team.
+   */
+  team?: { id: string; name: string | null } | null;
+};
+
 /** How the transport's email send went. `retry` = try again next run. */
 export type EmailSendResult =
   | { ok: true }
@@ -83,6 +106,8 @@ export type DeliveryDeps = {
   sendRecommendationEmail?: (
     email: RecommendationEmail,
   ) => Promise<EmailSendResult>;
+  /** Renders and sends one money email. Omitted = those emails are skipped. */
+  sendMoneyEmail?: (email: MoneyEmail) => Promise<EmailSendResult>;
   /** Defaults to the Expo push sender. */
   sendPush?: (
     userId: string,
@@ -270,7 +295,12 @@ export async function deliverQueuedNotificationsCore(
       }
 
       const isRecommendation = group[0].source === "recommendations";
-      if (isRecommendation && !deps.sendRecommendationEmail) {
+      const isMoney = group[0].source === "money";
+      const sendMoney = deps.sendMoneyEmail;
+      if (
+        (isRecommendation && !deps.sendRecommendationEmail) ||
+        (isMoney && !sendMoney)
+      ) {
         await finish(ids, "skipped", "email_disabled");
         return;
       }
@@ -322,38 +352,50 @@ export async function deliverQueuedNotificationsCore(
         return;
       }
       const name = profile.data?.full_name || profile.data?.username || null;
-      const result =
-        isRecommendation && deps.sendRecommendationEmail
-          ? await deps.sendRecommendationEmail({
-              userId,
-              to: email,
-              name,
-              notificationId: group[0].notification_id,
-              headline: group[0].title,
-              items: recommendationItems,
-            })
-          : await deps.sendEmail({
-              userId,
-              to: email,
-              name,
-              items: group
-                .slice()
-                .sort((a, b) => a.created_at.localeCompare(b.created_at))
-                .map((r) => ({
-                  title: r.title,
-                  body: r.body,
-                  at: r.created_at,
-                })),
-              team: teamOf(group[0])
-                ? {
-                    ...(teamOf(group[0]) as {
-                      id: string;
-                      name: string | null;
-                    }),
-                    notificationId: group[0].notification_id,
-                  }
-                : null,
-            });
+      let result: EmailSendResult;
+      if (isMoney && sendMoney) {
+        result = await sendMoney({
+          userId,
+          to: email,
+          name,
+          notificationId: group[0].notification_id,
+          title: group[0].title,
+          body: group[0].body,
+          team: teamOf(group[0]),
+        });
+      } else if (isRecommendation && deps.sendRecommendationEmail) {
+        result = await deps.sendRecommendationEmail({
+          userId,
+          to: email,
+          name,
+          notificationId: group[0].notification_id,
+          headline: group[0].title,
+          items: recommendationItems,
+        });
+      } else {
+        result = await deps.sendEmail({
+          userId,
+          to: email,
+          name,
+          items: group
+            .slice()
+            .sort((a, b) => a.created_at.localeCompare(b.created_at))
+            .map((r) => ({
+              title: r.title,
+              body: r.body,
+              at: r.created_at,
+            })),
+          team: teamOf(group[0])
+            ? {
+                ...(teamOf(group[0]) as {
+                  id: string;
+                  name: string | null;
+                }),
+                notificationId: group[0].notification_id,
+              }
+            : null,
+        });
+      }
       if (result.ok) {
         await finish(ids, "sent");
         summary.emailSent += 1;

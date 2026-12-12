@@ -43,6 +43,14 @@
     "openTeam": "Ouvrir {team} sur Abonten",
     "whyTeam": "Vous recevez ce message parce que vous êtes propriétaire ou membre Finances de {team} sur Abonten Hub. Le crédit peut être utilisé sur Abonten et ne peut pas être échangé contre de l'argent."
   },
+  "money": {
+    "intro": "{greeting} voici des nouvelles de l'argent que vous avez gagné sur Abonten.",
+    "introTeam": "{greeting} voici des nouvelles de l'argent gagné par {team}, une équipe que vous aidez à gérer.",
+    "open": "Ouvrir Finances",
+    "openTeam": "Ouvrir Finances pour {team}",
+    "why": "Vous recevez ce message parce que vous vendez des billets sur Abonten Hub. Les e-mails sur vos recettes et vos versements font partie de votre compte et ne peuvent pas être désactivés.",
+    "whyTeam": "Vous recevez ce message parce que vous êtes propriétaire ou membre Finances de {team} sur Abonten Hub. Les e-mails sur les recettes et les versements de l'équipe ne peuvent pas être désactivés."
+  },
   "ticket": {
     "amountPaid": "Montant payé",
     "attached": "Votre billet est joint à cet e-mail au format PDF. Vous pouvez aussi l'ouvrir à tout moment depuis Mes billets dans Abonten.",

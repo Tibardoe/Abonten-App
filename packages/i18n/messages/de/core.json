@@ -1006,6 +1006,30 @@
       "title": "{actor} hat eine Auszahlung für {team} angefordert",
       "body": "{amount} auf das Auszahlungskonto des Teams."
     },
+    "payout_funds_ready": {
+      "title": "{hasTeam, select, yes {{team} kann sich {amount} auszahlen lassen} other {Du kannst dir {amount} auszahlen lassen}}",
+      "body": "Einnahmen aus {title}{others, plural, =0 {} one { und # weiteren Event} other { und # weiteren Events}}. {showTotal, select, yes {Das verfügbare Guthaben beträgt {available}. } other {}}{hasAccount, select, yes {Fordere die Auszahlung jederzeit unter Finanzen an.} other {Gib unter Finanzen an, wohin das Geld gehen soll, und fordere dann die Auszahlung an.}}"
+    },
+    "payout_funds_reminder": {
+      "title": "{hasTeam, select, yes {{team} hat noch {available} zum Auszahlen} other {Du hast noch {available} zum Auszahlen}}",
+      "body": "{hasTeam, select, yes {Die Ticketeinnahmen des Teams} other {Deine Ticketeinnahmen}} können ausgezahlt werden. {hasAccount, select, yes {Fordere die Auszahlung jederzeit unter Finanzen an.} other {Gib unter Finanzen an, wohin das Geld gehen soll, und fordere dann die Auszahlung an.}}"
+    },
+    "payout_sent": {
+      "title": "{hasTeam, select, yes {Wir haben {amount} für {team} überwiesen} other {Wir haben dir {amount} überwiesen}}",
+      "body": "Das Geld ging an {hasProvider, select, yes {{provider}} other {das Auszahlungskonto}}{hasLast4, select, yes { mit der Endung {last4}} other {}}. Referenz: {reference}."
+    },
+    "payout_failed": {
+      "title": "{hasTeam, select, yes {Die Auszahlung von {amount} für {team} hat nicht geklappt} other {Deine Auszahlung von {amount} hat nicht geklappt}}",
+      "body": "Das Geld ist wieder im Guthaben. Prüfe das Auszahlungskonto unter Finanzen und fordere die Auszahlung erneut an."
+    },
+    "payout_cancelled": {
+      "title": "{hasTeam, select, yes {Die Auszahlung von {amount} für {team} wurde storniert} other {Deine Auszahlung von {amount} wurde storniert}}",
+      "body": "Das Geld ist wieder im Guthaben und kann unter Finanzen erneut angefordert werden."
+    },
+    "payout_reversed": {
+      "title": "{hasTeam, select, yes {Die Auszahlung von {amount} für {team} kam zurück} other {Deine Auszahlung von {amount} kam zurück}}",
+      "body": "Die Überweisung wurde zurückgebucht, das Geld ist also wieder im Guthaben. Prüfe das Auszahlungskonto unter Finanzen und fordere die Auszahlung erneut an."
+    },
     "verification_back_in_review": {
       "title": "Dein Verifiziert-Abzeichen wird erneut geprüft",
       "body": "Der Name lautet jetzt {subject}, deshalb prüft Abonten ihn erneut. Das Abzeichen wird wieder angezeigt, sobald es genehmigt ist."

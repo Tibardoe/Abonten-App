@@ -39,6 +39,13 @@ export type NotificationEntityKind =
   /** A team's payout account or payout: opens Finances managing as it. */
   | "team_money"
   /**
+   * Organizer money (written by the database): earnings ready to withdraw,
+   * a reminder, a payout sent / failed / cancelled / returned. Opens the
+   * Finances of the account it is about: the team's for a member's copy
+   * (team_id), the person's own otherwise.
+   */
+  | "payout"
+  /**
    * The Monday note to listers ("Your listings had N views this week"):
    * routed by its link, the most viewed listing's manage page.
    */

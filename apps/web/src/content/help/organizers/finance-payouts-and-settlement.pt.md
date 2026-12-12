@@ -1,8 +1,8 @@
 ---
 title: Finanças, levantamentos e liquidação
-summary: Saldos pendente e disponível, a regra de liquidação de 48 horas, adicionar uma conta de recebimento, pedir um levantamento e ler o seu registo.
+summary: Saldos pendente e disponível, a regra de liquidação de 48 horas, adicionar uma conta de recebimento, pedir um levantamento, o que lhe dizemos e ler o seu registo.
 order: 5
-lastUpdated: 2026-10-21
+lastUpdated: 2026-12-12
 status: Draft
 owner: Abonten Hub
 ---
@@ -38,9 +38,17 @@ Adicione um ou mais destinos em **Contas de recebimento**: **mobile money** (red
 2. Introduza um montante até ao seu saldo disponível e escolha uma conta de recebimento.
 3. Envie. O montante fica retido e é criado um pedido de levantamento com o estado *em processamento*.
 
-A equipa financeira do Abonten paga por transferência bancária ou de mobile money e marca o levantamento como **concluído** com uma referência; é avisado. Se uma transferência falhar, o levantamento fica marcado como **falhado** e o dinheiro volta ao seu saldo disponível. De momento não há taxa de levantamento.
+A equipa financeira do Abonten paga por transferência bancária ou de mobile money e marca o levantamento como **concluído** com uma referência. Se uma transferência falhar, o levantamento fica marcado como **falhado**; se for parado, como **cancelado**; em ambos os casos o dinheiro volta ao seu saldo disponível. De momento não há taxa de levantamento.
 
-**Análises e retenções.** Um levantamento pode ficar retido para análise quando, por exemplo, mais de um quinto das vendas de um evento foram pagas com Abonten Credit, ou quando existe uma disputa de quem comprou aberta num dos pagamentos do evento. A equipa financeira aprova ou recusa a análise; é avisado em qualquer dos casos.
+**Análises e retenções.** Um levantamento pode ficar retido para análise quando, por exemplo, mais de um quinto das vendas de um evento foram pagas com Abonten Credit, ou quando existe uma disputa de quem comprou aberta num dos pagamentos do evento. A equipa financeira aprova a análise ou recusa o levantamento: se o recusar, o levantamento é cancelado e o dinheiro volta ao seu saldo.
+
+## O que lhe dizemos
+
+- **O seu dinheiro está pronto.** Quando as receitas de um evento são liquidadas, dizemos-lhe quanto pode levantar: na aplicação, por notificação push e por e-mail, entre as 9h e as 20h. Vários espetáculos que terminam com pouco intervalo chegam numa só mensagem. Se ainda não adicionou uma conta de recebimento, a mensagem indica-o.
+- **Lembretes.** Se o dinheiro ainda estiver à espera 7 dias depois, e de novo 30 dias depois, lembramos-lhe, a não ser que tenha pedido um levantamento entretanto.
+- **O seu levantamento.** Avisamos quando um levantamento é enviado (com a referência e a conta para onde foi), e se falhar, for cancelado ou for devolvido.
+
+Numa equipa, estas mensagens chegam aos proprietários e aos membros de Finanças. Dizem respeito ao seu dinheiro, por isso não podem ser desativadas.
 
 ## Prazos
 

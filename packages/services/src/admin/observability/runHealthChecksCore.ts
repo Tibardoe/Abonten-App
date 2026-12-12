@@ -18,6 +18,7 @@ import {
   type HealthCheckOutcome,
   recordHealthResultsCore,
 } from "./observabilityCore";
+import { alertPayoutRequestsCore } from "./payoutRequestAlertsCore";
 
 // Runs the dependency health checks and persists a row per check. Invoked
 // by GET /api/observability/health, which a pg_cron job hits every 1-2 min
@@ -427,6 +428,14 @@ export async function runHealthChecksCore(
     );
   } catch (error) {
     logger.error("Incident escalation/alert failed", error);
+  }
+
+  // Finance staff hear about every payout an organizer asks for (sent by
+  // hand while automatic transfers are off). Never fails the health run.
+  try {
+    await alertPayoutRequestsCore(serviceClient, config.sendAlertEmail);
+  } catch (error) {
+    logger.error("Payout request alert failed", error);
   }
 
   return { status: write.status === 200 ? 200 : 500, results };
