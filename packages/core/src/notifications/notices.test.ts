@@ -258,6 +258,93 @@ describe("renderNotice", () => {
       })?.body,
     ).toContain("GH₵5.00");
   });
+
+  // The shapes payout_notices_run() and the payout status trigger write
+  // (migration 20261212100000).
+  it("tells an organizer their earnings are ready, and what to do next", () => {
+    const ready = (params: Notice["params"]): Notice => ({
+      id: "payout_funds_ready",
+      params: {
+        amountMinor: 90000,
+        availableMinor: 90000,
+        currency: "GHS",
+        title: "Afro Night",
+        others: 0,
+        showTotal: "no",
+        hasAccount: "no",
+        team: null,
+        ...params,
+      },
+    });
+    expect(renderNotice(i18nEn, ready({}))).toEqual({
+      title: "GH₵900.00 is ready to withdraw",
+      body: "From Afro Night. Add where it should go in Finances, then request it.",
+    });
+    expect(
+      renderNotice(
+        i18nEn,
+        ready({
+          others: 2,
+          showTotal: "yes",
+          availableMinor: 130000,
+          hasAccount: "yes",
+          team: "Kente Nights Collective",
+        }),
+      ),
+    ).toEqual({
+      title: "GH₵900.00 for Kente Nights Collective is ready to withdraw",
+      body: "From Afro Night and 2 more events. The available balance is GH₵1,300.00. Request it in Finances whenever you like.",
+    });
+    expect(
+      renderNotice(i18nEn, ready({ others: 1 }))?.body?.startsWith(
+        "From Afro Night and 1 more event.",
+      ),
+    ).toBe(true);
+  });
+
+  it("says where a payout went and when one came back", () => {
+    const base = {
+      amountMinor: 90000,
+      currency: "GHS",
+      reference: "PO-1A2B3C",
+      team: null,
+    };
+    expect(
+      renderNotice(i18nEn, {
+        id: "payout_sent",
+        params: { ...base, provider: "MTN", last4: "4567" },
+      }),
+    ).toEqual({
+      title: "We sent you GH₵900.00",
+      body: "It went to MTN ending 4567. Reference: PO-1A2B3C.",
+    });
+    expect(
+      renderNotice(i18nEn, {
+        id: "payout_sent",
+        params: { ...base, provider: null, last4: null },
+      })?.body,
+    ).toBe("It went to the payout account. Reference: PO-1A2B3C.");
+    expect(
+      renderNotice(i18nEn, {
+        id: "payout_failed",
+        params: { ...base, team: "Kente Nights Collective" },
+      })?.title,
+    ).toBe(
+      "The payout of GH₵900.00 for Kente Nights Collective didn't go through",
+    );
+    for (const id of [
+      "payout_funds_reminder",
+      "payout_cancelled",
+      "payout_reversed",
+    ]) {
+      const words = renderNotice(i18nFr, {
+        id,
+        params: { ...base, availableMinor: 90000, hasAccount: "yes" },
+      });
+      expect(words?.title).toMatch(/GH₵900,00/);
+      expect(words?.title).not.toMatch(/\{|\}/);
+    }
+  });
 });
 
 // Rows written before notices carried their template (and every row the

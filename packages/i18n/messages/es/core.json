@@ -1006,6 +1006,30 @@
       "title": "{actor} pidió un cobro para {team}",
       "body": "{amount} a la cuenta de cobro del equipo."
     },
+    "payout_funds_ready": {
+      "title": "{hasTeam, select, yes {{team} ya puede retirar {amount}} other {Ya puedes retirar {amount}}}",
+      "body": "Ingresos de {title}{others, plural, =0 {} one { y # evento más} other { y # eventos más}}. {showTotal, select, yes {El saldo disponible es de {available}. } other {}}{hasAccount, select, yes {Pide el retiro en Finanzas cuando quieras.} other {Añade en Finanzas una cuenta de cobro y después pide el retiro.}}"
+    },
+    "payout_funds_reminder": {
+      "title": "{hasTeam, select, yes {{team} aún tiene {available} por retirar} other {Aún tienes {available} por retirar}}",
+      "body": "{hasTeam, select, yes {Los ingresos por entradas del equipo} other {Tus ingresos por entradas}} ya se pueden retirar. {hasAccount, select, yes {Pide el retiro en Finanzas cuando quieras.} other {Añade en Finanzas una cuenta de cobro y después pide el retiro.}}"
+    },
+    "payout_sent": {
+      "title": "{hasTeam, select, yes {Enviamos {amount} para {team}} other {Te enviamos {amount}}}",
+      "body": "Se envió a {hasProvider, select, yes {{provider}} other {la cuenta de cobro}}{hasLast4, select, yes { terminada en {last4}} other {}}. Referencia: {reference}."
+    },
+    "payout_failed": {
+      "title": "{hasTeam, select, yes {El retiro de {amount} de {team} no se completó} other {Tu retiro de {amount} no se completó}}",
+      "body": "El dinero ha vuelto al saldo. Revisa la cuenta de cobro en Finanzas y vuelve a pedir el retiro."
+    },
+    "payout_cancelled": {
+      "title": "{hasTeam, select, yes {El retiro de {amount} de {team} se canceló} other {Tu retiro de {amount} se canceló}}",
+      "body": "El dinero ha vuelto al saldo y puedes volver a pedir el retiro desde Finanzas."
+    },
+    "payout_reversed": {
+      "title": "{hasTeam, select, yes {El retiro de {amount} de {team} fue devuelto} other {Tu retiro de {amount} fue devuelto}}",
+      "body": "La transferencia se devolvió, así que el dinero ha vuelto al saldo. Revisa la cuenta de cobro en Finanzas y vuelve a pedir el retiro."
+    },
     "verification_back_in_review": {
       "title": "Tu insignia de Verificado vuelve a revisión",
       "body": "El nombre ahora es {subject}, así que Abonten lo vuelve a comprobar. La insignia se mostrará de nuevo cuando se apruebe."

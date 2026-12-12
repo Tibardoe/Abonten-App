@@ -1,8 +1,8 @@
 ---
 title: Finanzen, Auszahlungen und Abrechnung
-summary: Ausstehendes und verfügbares Guthaben, die 48-Stunden-Abrechnungsregel, ein Auszahlungskonto hinzufügen, eine Auszahlung anfordern und dein Kontobuch lesen.
+summary: Ausstehendes und verfügbares Guthaben, die 48-Stunden-Abrechnungsregel, ein Auszahlungskonto hinzufügen, eine Auszahlung anfordern, was wir dir mitteilen, und dein Kontobuch lesen.
 order: 5
-lastUpdated: 2026-10-21
+lastUpdated: 2026-12-12
 status: Draft
 owner: Abonten Hub
 ---
@@ -38,9 +38,17 @@ Füge unter **Auszahlungskonten** ein oder mehrere Ziele hinzu: **Mobile Money**
 2. Gib einen Betrag bis zur Höhe deines verfügbaren Guthabens ein und wähle ein Auszahlungskonto.
 3. Absenden. Der Betrag wird zurückgehalten, und eine Auszahlungsanforderung mit dem Status *In Bearbeitung* wird angelegt.
 
-Das Finanzteam von Abonten zahlt per Bank- oder Mobile-Money-Überweisung aus und markiert die Auszahlung mit einer Referenz als **abgeschlossen**; du wirst benachrichtigt. Schlägt eine Überweisung fehl, wird die Auszahlung als **fehlgeschlagen** markiert, und das Geld geht zurück auf dein verfügbares Guthaben. Derzeit fallen keine Auszahlungsgebühren an.
+Das Finanzteam von Abonten zahlt per Bank- oder Mobile-Money-Überweisung aus und markiert die Auszahlung mit einer Referenz als **abgeschlossen**. Schlägt eine Überweisung fehl, wird die Auszahlung als **fehlgeschlagen** markiert, wird sie gestoppt, als **storniert**; in beiden Fällen geht das Geld zurück auf dein verfügbares Guthaben. Derzeit fallen keine Auszahlungsgebühren an.
 
-**Prüfungen und Zurückhaltungen.** Eine Auszahlung kann zur Prüfung zurückgehalten werden, zum Beispiel wenn mehr als ein Fünftel der Verkäufe eines Events mit Abonten Credit bezahlt wurde oder wenn bei einer der Zahlungen für das Event ein Streitfall eines Käufers offen ist. Das Finanzteam gibt die Prüfung frei oder lehnt ab; du wirst in beiden Fällen benachrichtigt.
+**Prüfungen und Zurückhaltungen.** Eine Auszahlung kann zur Prüfung zurückgehalten werden, zum Beispiel wenn mehr als ein Fünftel der Verkäufe eines Events mit Abonten Credit bezahlt wurde oder wenn bei einer der Zahlungen für das Event ein Streitfall eines Käufers offen ist. Das Finanzteam gibt die Prüfung frei oder lehnt die Auszahlung ab: Wird sie abgelehnt, wird die Auszahlung storniert und das Geld geht zurück auf dein Guthaben.
+
+## Was wir dir mitteilen
+
+- **Dein Geld ist bereit.** Wenn die Einnahmen eines Events abgerechnet sind, sagen wir dir, welchen Betrag du dir auszahlen lassen kannst: in der App, als Push-Benachrichtigung und per E-Mail, zwischen 9 und 20 Uhr. Mehrere Vorstellungen, die kurz nacheinander enden, kommen in einer Nachricht. Hast du noch kein Auszahlungskonto hinzugefügt, steht das in der Nachricht.
+- **Erinnerungen.** Wartet das Geld 7 Tage später noch, und noch einmal 30 Tage später, erinnern wir dich daran, es sei denn, du hast inzwischen eine Auszahlung angefordert.
+- **Deine Auszahlung.** Wir sagen dir, wenn eine Auszahlung gesendet wurde (mit Referenz und dem Konto, auf das sie ging), und wenn sie fehlschlägt, storniert wird oder zurückkommt.
+
+Bei einem Team erhalten Inhaber und Mitglieder in Finanzen diese Nachrichten. Es geht um dein Geld, deshalb lassen sie sich nicht abbestellen.
 
 ## Dauer
 

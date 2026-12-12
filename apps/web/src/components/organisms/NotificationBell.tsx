@@ -13,6 +13,7 @@ import {
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useToast } from "@/hooks/useToast";
 import { useUnreadNotificationCount } from "@/hooks/useUnreadNotificationCount";
+import { ACTING_KEY } from "@/teams/useActingContext";
 import { actionUnreachable } from "@/utils/actionUnreachable";
 import { buildCloudinaryUrl } from "@abonten/core/cloudinaryUrl";
 import { getRelativeTime } from "@abonten/core/dateFormatter";
@@ -237,6 +238,18 @@ export default function NotificationBell({
     if (href && teamId) {
       const switched = await setActingTeam({ teamId }).catch(actionUnreachable);
       if (switched.status === 200) await queryClient.resetQueries();
+    } else if (href && notification.data?.kind === "payout") {
+      // The person's own money opens their own Finances, even while they
+      // are managing as a team.
+      const acting = queryClient.getQueryData<{ current?: unknown } | null>(
+        ACTING_KEY,
+      );
+      if (acting === undefined || acting?.current) {
+        const switched = await setActingTeam({ teamId: null }).catch(
+          actionUnreachable,
+        );
+        if (switched.status === 200) await queryClient.resetQueries();
+      }
     }
     if (href) {
       router.push(href);

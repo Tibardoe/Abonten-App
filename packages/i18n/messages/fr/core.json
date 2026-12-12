@@ -1006,6 +1006,30 @@
       "title": "{actor} a demandé un versement pour {team}",
       "body": "{amount} vers le compte de versement de l'équipe."
     },
+    "payout_funds_ready": {
+      "title": "{hasTeam, select, yes {{team} peut retirer {amount}} other {Vous pouvez retirer {amount}}}",
+      "body": "Recettes de {title}{others, plural, =0 {} one { et # autre événement} other { et # autres événements}}. {showTotal, select, yes {Le solde disponible est de {available}. } other {}}{hasAccount, select, yes {Demandez le versement dans Finances quand vous voulez.} other {Indiquez dans Finances où verser l'argent, puis demandez le versement.}}"
+    },
+    "payout_funds_reminder": {
+      "title": "{hasTeam, select, yes {Il reste {available} à retirer pour {team}} other {Il vous reste {available} à retirer}}",
+      "body": "{hasTeam, select, yes {Les recettes de billets de l'équipe} other {Vos recettes de billets}} peuvent être retirées. {hasAccount, select, yes {Demandez le versement dans Finances quand vous voulez.} other {Indiquez dans Finances où verser l'argent, puis demandez le versement.}}"
+    },
+    "payout_sent": {
+      "title": "{hasTeam, select, yes {Nous avons versé {amount} pour {team}} other {Nous vous avons versé {amount}}}",
+      "body": "Le versement est parti vers {hasProvider, select, yes {{provider}} other {le compte de versement}}{hasLast4, select, yes { se terminant par {last4}} other {}}. Référence : {reference}."
+    },
+    "payout_failed": {
+      "title": "{hasTeam, select, yes {Le versement de {amount} pour {team} n'a pas abouti} other {Votre versement de {amount} n'a pas abouti}}",
+      "body": "L'argent est revenu sur le solde. Vérifiez le compte de versement dans Finances, puis refaites la demande."
+    },
+    "payout_cancelled": {
+      "title": "{hasTeam, select, yes {Le versement de {amount} pour {team} a été annulé} other {Votre versement de {amount} a été annulé}}",
+      "body": "L'argent est revenu sur le solde ; vous pouvez refaire la demande depuis Finances."
+    },
+    "payout_reversed": {
+      "title": "{hasTeam, select, yes {Le versement de {amount} pour {team} a été renvoyé} other {Votre versement de {amount} a été renvoyé}}",
+      "body": "Le virement a été retourné, l'argent est donc revenu sur le solde. Vérifiez le compte de versement dans Finances, puis refaites la demande."
+    },
     "verification_back_in_review": {
       "title": "Votre badge Vérifié repasse en examen",
       "body": "Le nom est désormais {subject}, Abonten le vérifie donc de nouveau. Le badge réapparaîtra une fois approuvé."

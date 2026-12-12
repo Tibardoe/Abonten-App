@@ -43,6 +43,14 @@
     "openTeam": "Abrir {team} en Abonten",
     "whyTeam": "Recibes esto porque eres propietario o miembro de Finanzas de {team} en Abonten Hub. El crédito se puede usar en Abonten y no se puede cambiar por dinero."
   },
+  "money": {
+    "intro": "{greeting} te contamos novedades sobre el dinero que ganaste en Abonten.",
+    "introTeam": "{greeting} te contamos novedades sobre el dinero que ganó {team}, un equipo que ayudas a gestionar.",
+    "open": "Abrir Finanzas",
+    "openTeam": "Abrir Finanzas de {team}",
+    "why": "Recibes este mensaje porque vendes entradas en Abonten Hub. Los correos sobre tus ingresos y cobros forman parte de tu cuenta y no se pueden desactivar.",
+    "whyTeam": "Recibes este mensaje porque eres propietario o miembro de Finanzas de {team} en Abonten Hub. Los correos sobre los ingresos y cobros del equipo no se pueden desactivar."
+  },
   "ticket": {
     "amountPaid": "Importe pagado",
     "attached": "Tu entrada va adjunta a este correo en PDF. También puedes abrirla cuando quieras desde Mis entradas en Abonten.",

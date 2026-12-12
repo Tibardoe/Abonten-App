@@ -146,6 +146,11 @@ function targetFromData(
       // A team's payout account or payout: its Finances (the tap switches
       // "Managing as" to the team first; see manageAsNoticeTeam).
       return "/(app)/organizer/finance";
+    case "payout":
+      // Earnings ready to withdraw, or what became of a payout: Finances of
+      // the account it is about (the team's for a member's copy, the
+      // person's own otherwise; see manageAsNoticeTeam).
+      return "/(app)/organizer/finance";
     case "team":
       // A request to delete the team, or a request stopped, or an Owner
       // given another role: the team's own page, where Owners approve or

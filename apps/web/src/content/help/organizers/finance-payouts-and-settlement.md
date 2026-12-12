@@ -1,8 +1,8 @@
 ---
 title: Finance, payouts and settlement
-summary: Pending vs available balances, the 48-hour settlement rule, adding a payout account, requesting a payout, and reading your ledger.
+summary: Pending vs available balances, the 48-hour settlement rule, adding a payout account, requesting a payout, what we tell you, and reading your ledger.
 order: 5
-lastUpdated: 2026-10-21
+lastUpdated: 2026-12-12
 status: Draft
 owner: Abonten Hub
 ---
@@ -38,9 +38,17 @@ Add one or more destinations under **Payout accounts**: **mobile money** (networ
 2. Enter an amount up to your available balance and choose a payout account.
 3. Submit. The amount is placed on hold and a payout request is created with status *processing*.
 
-Abonten's finance team pays out by bank or mobile-money transfer and marks the payout **completed** with a reference; you are notified. If a transfer fails the payout is marked **failed** and the money returns to your available balance. There is no payout fee at present.
+Abonten's finance team pays out by bank or mobile-money transfer and marks the payout **completed** with a reference. If a transfer fails the payout is marked **failed**, if it is stopped it is marked **cancelled**, and in both cases the money returns to your available balance. There is no payout fee at present.
 
-**Reviews and holds.** A payout can be held for review when, for example, more than a fifth of an event's sales were paid with Abonten Credit, or when a buyer dispute is open on one of the event's payments. Finance staff clear or decline the review; you are notified either way.
+**Reviews and holds.** A payout can be held for review when, for example, more than a fifth of an event's sales were paid with Abonten Credit, or when a buyer dispute is open on one of the event's payments. Finance staff clear the review or decline the payout: if they decline it, the payout is cancelled and the money returns to your balance.
+
+## What we tell you
+
+- **Your money is ready.** When an event's earnings settle, we tell you the amount you can withdraw: in the app, as a push notification and by email, between 9 am and 8 pm. Several shows that end close together come as one message. If you haven't added a payout account yet, the message says so.
+- **Reminders.** If the money is still waiting 7 days later, and again 30 days later, we remind you, unless you have asked for a payout since.
+- **Your payout.** We tell you when a payout is sent (with its reference and the account it went to), and if it fails, is cancelled or comes back.
+
+For a team, the Owners and Finance members get these messages. They are about your money, so they can't be switched off.
 
 ## Timing
 

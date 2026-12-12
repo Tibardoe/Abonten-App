@@ -1006,6 +1006,30 @@
       "title": "{actor} asked for a payout for {team}",
       "body": "{amount} to the team's payout account."
     },
+    "payout_funds_ready": {
+      "title": "{hasTeam, select, yes {{amount} for {team} is ready to withdraw} other {{amount} is ready to withdraw}}",
+      "body": "From {title}{others, plural, =0 {} one { and # more event} other { and # more events}}. {showTotal, select, yes {The available balance is {available}. } other {}}{hasAccount, select, yes {Request it in Finances whenever you like.} other {Add where it should go in Finances, then request it.}}"
+    },
+    "payout_funds_reminder": {
+      "title": "{hasTeam, select, yes {{available} is waiting for {team}} other {{available} is waiting for you}}",
+      "body": "{hasTeam, select, yes {The team's ticket earnings} other {Your ticket earnings}} are ready to withdraw. {hasAccount, select, yes {Request them in Finances whenever you like.} other {Add where they should go in Finances, then request them.}}"
+    },
+    "payout_sent": {
+      "title": "{hasTeam, select, yes {We sent {amount} for {team}} other {We sent you {amount}}}",
+      "body": "It went to {hasProvider, select, yes {{provider}} other {the payout account}}{hasLast4, select, yes { ending {last4}} other {}}. Reference: {reference}."
+    },
+    "payout_failed": {
+      "title": "{hasTeam, select, yes {The payout of {amount} for {team} didn't go through} other {Your payout of {amount} didn't go through}}",
+      "body": "The money is back in the balance. Check the payout account in Finances, then request it again."
+    },
+    "payout_cancelled": {
+      "title": "{hasTeam, select, yes {The payout of {amount} for {team} was cancelled} other {Your payout of {amount} was cancelled}}",
+      "body": "The money is back in the balance, ready to request again from Finances."
+    },
+    "payout_reversed": {
+      "title": "{hasTeam, select, yes {The payout of {amount} for {team} came back} other {Your payout of {amount} came back}}",
+      "body": "The transfer was returned, so the money is back in the balance. Check the payout account in Finances, then request it again."
+    },
     "verification_back_in_review": {
       "title": "Your Verified badge is back in review",
       "body": "The name is now {subject}, so Abonten checks it again. The badge shows again once it's approved."

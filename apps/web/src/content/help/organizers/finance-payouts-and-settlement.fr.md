@@ -1,8 +1,8 @@
 ---
 title: Finances, versements et règlement
-summary: Soldes en attente et disponibles, la règle de règlement à 48 heures, ajouter un compte de versement, demander un versement et lire votre registre.
+summary: Soldes en attente et disponibles, la règle de règlement à 48 heures, ajouter un compte de versement, demander un versement, ce que nous vous disons et lire votre registre.
 order: 5
-lastUpdated: 2026-10-21
+lastUpdated: 2026-12-12
 status: Draft
 owner: Abonten Hub
 ---
@@ -38,9 +38,17 @@ Ajoutez une ou plusieurs destinations dans **Comptes de versement** : **mobile m
 2. Saisissez un montant ne dépassant pas votre solde disponible et choisissez un compte de versement.
 3. Envoyez. Le montant est bloqué et une demande de versement est créée avec le statut *en cours de traitement*.
 
-L'équipe financière d'Abonten effectue le versement par virement bancaire ou mobile money et marque le versement **terminé** avec une référence ; vous en êtes informé. Si un virement échoue, le versement est marqué **en échec** et l'argent revient sur votre solde disponible. Il n'y a pas de frais de versement pour le moment.
+L'équipe financière d'Abonten effectue le versement par virement bancaire ou mobile money et marque le versement **terminé** avec une référence. Si un virement échoue, le versement est marqué **en échec** ; s'il est arrêté, il est marqué **annulé** ; dans les deux cas, l'argent revient sur votre solde disponible. Il n'y a pas de frais de versement pour le moment.
 
-**Examens et blocages.** Un versement peut être bloqué pour examen, par exemple quand plus d'un cinquième des ventes d'un événement ont été payées avec de l'Abonten Credit, ou quand un litige d'acheteur est ouvert sur l'un des paiements de l'événement. L'équipe financière valide ou refuse l'examen ; vous êtes informé dans les deux cas.
+**Examens et blocages.** Un versement peut être bloqué pour examen, par exemple quand plus d'un cinquième des ventes d'un événement ont été payées avec de l'Abonten Credit, ou quand un litige d'acheteur est ouvert sur l'un des paiements de l'événement. L'équipe financière valide l'examen ou refuse le versement : s'il est refusé, le versement est annulé et l'argent revient sur votre solde.
+
+## Ce que nous vous disons
+
+- **Votre argent est disponible.** Quand les recettes d'un événement sont réglées, nous vous indiquons le montant que vous pouvez retirer : dans l'application, par notification push et par e-mail, entre 9 h et 20 h. Plusieurs spectacles qui se terminent à peu d'intervalle font l'objet d'un seul message. Si vous n'avez pas encore ajouté de compte de versement, le message le précise.
+- **Rappels.** Si l'argent attend toujours 7 jours plus tard, puis 30 jours plus tard, nous vous le rappelons, sauf si vous avez demandé un versement entre-temps.
+- **Votre versement.** Nous vous prévenons quand un versement est envoyé (avec sa référence et le compte qui l'a reçu), et s'il échoue, est annulé ou revient.
+
+Pour une équipe, ce sont les propriétaires et les membres Finances qui reçoivent ces messages. Ils concernent votre argent : ils ne peuvent pas être désactivés.
 
 ## Délais
 

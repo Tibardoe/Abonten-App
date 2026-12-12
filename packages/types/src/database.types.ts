@@ -8899,6 +8899,162 @@ export type Database = {
           },
         ]
       }
+      payout_notice: {
+        Row: {
+          account_id: string
+          amount: number
+          available: number
+          created_at: string
+          currency: string
+          id: string
+          kind: string
+          notification_id: string | null
+          ready_notice_id: string | null
+        }
+        Insert: {
+          account_id: string
+          amount: number
+          available: number
+          created_at?: string
+          currency: string
+          id?: string
+          kind: string
+          notification_id?: string | null
+          ready_notice_id?: string | null
+        }
+        Update: {
+          account_id?: string
+          amount?: number
+          available?: number
+          created_at?: string
+          currency?: string
+          id?: string
+          kind?: string
+          notification_id?: string | null
+          ready_notice_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payout_notice_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payout_notice_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "payout_notice_notification_id_fkey"
+            columns: ["notification_id"]
+            isOneToOne: false
+            referencedRelation: "notification"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payout_notice_ready_notice_id_fkey"
+            columns: ["ready_notice_id"]
+            isOneToOne: false
+            referencedRelation: "payout_notice"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payout_ready_event: {
+        Row: {
+          account_id: string
+          amount: number
+          baseline: boolean
+          created_at: string
+          currency: string
+          event_id: string
+          notice_id: string | null
+        }
+        Insert: {
+          account_id: string
+          amount: number
+          baseline?: boolean
+          created_at?: string
+          currency: string
+          event_id: string
+          notice_id?: string | null
+        }
+        Update: {
+          account_id?: string
+          amount?: number
+          baseline?: boolean
+          created_at?: string
+          currency?: string
+          event_id?: string
+          notice_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payout_ready_event_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payout_ready_event_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "payout_ready_event_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "event"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payout_ready_event_notice_id_fkey"
+            columns: ["notice_id"]
+            isOneToOne: false
+            referencedRelation: "payout_notice"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payout_staff_alert: {
+        Row: {
+          alerted_at: string | null
+          attempts: number
+          claimed_at: string | null
+          created_at: string
+          payout_id: string
+        }
+        Insert: {
+          alerted_at?: string | null
+          attempts?: number
+          claimed_at?: string | null
+          created_at?: string
+          payout_id: string
+        }
+        Update: {
+          alerted_at?: string | null
+          attempts?: number
+          claimed_at?: string | null
+          created_at?: string
+          payout_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payout_staff_alert_payout_id_fkey"
+            columns: ["payout_id"]
+            isOneToOne: true
+            referencedRelation: "payout"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       phone_otp_send_log: {
         Row: {
           created_at: string
@@ -19495,6 +19651,35 @@ export type Database = {
           p_title: string
         }
         Returns: undefined
+      }
+      payout_alert_recipients: {
+        Args: never
+        Returns: {
+          email: string
+        }[]
+      }
+      payout_notices_run: { Args: { p_now?: string }; Returns: Json }
+      payout_staff_alert_claim: {
+        Args: { p_limit?: number }
+        Returns: {
+          account_handle: string
+          account_kind: string
+          account_name: string
+          account_type: string
+          amount: number
+          currency: string
+          last4: string
+          payout_id: string
+          provider: string
+          reference: string
+          requested_at: string
+          requested_by_handle: string
+          review_status: string
+        }[]
+      }
+      payout_staff_alert_finish: {
+        Args: { p_ids: string[]; p_sent: boolean }
+        Returns: number
       }
       phone_otp_claim_send: {
         Args: {

@@ -49,6 +49,14 @@
     "openTeam": "Open {team} on Abonten",
     "whyTeam": "You're getting this because you're an Owner or a Finance member of {team} on Abonten Hub. Credit can be spent on Abonten and can't be exchanged for cash."
   },
+  "money": {
+    "intro": "{greeting} here is news about the money you earned on Abonten.",
+    "introTeam": "{greeting} here is news about the money earned by {team}, a team you help run.",
+    "open": "Open Finances",
+    "openTeam": "Open Finances for {team}",
+    "why": "You're getting this because you sell tickets on Abonten Hub. Emails about your earnings and payouts are part of your account and can't be switched off.",
+    "whyTeam": "You're getting this because you're an Owner or a Finance member of {team} on Abonten Hub. Emails about the team's earnings and payouts can't be switched off."
+  },
   "digest": {
     "intro": "{greeting} here {count, plural, one {is a pick} other {are # picks}} based on what you asked to hear about.",
     "seeAll": "See all your picks",

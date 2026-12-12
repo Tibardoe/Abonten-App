@@ -4,8 +4,8 @@ purpose: How in-app notifications, push and email are produced and delivered, ho
 audience: Operations, engineering, support
 scope: notification, device_token, web_push_subscription, push_receipt, notification_delivery queue, Expo push, web push, Resend, Supabase Auth SMTP
 status: Approved
-version: 1.3
-lastReviewed: 2026-11-22
+version: 1.4
+lastReviewed: 2026-12-12
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: no
@@ -25,7 +25,7 @@ complianceReviewRequired: no
 
 ## The delivery queue (rewards + app pushes)
 
-`notification_delivery` rows are claimed by `run_notification_delivery()` (pg_cron every minute) → `POST /api/notifications/deliver` (token from `notification_delivery_config`, **not** an env var) → `deliveryCore.ts` sends one push / one email per person and records the outcome. Rules: pushes only 08:00–21:00 Accra; one reward email per person per 12 h; stale rows dropped (push and recommendation email 1 day, other email 7 days); 5 failures → `failed`. The same route then reads due Expo push receipts; the minute job wakes it for those too. Switches: Admin › Rewards › Settings › Notifications. Statistics: same page (7 days).
+`notification_delivery` rows are claimed by `run_notification_delivery()` (pg_cron every minute) → `POST /api/notifications/deliver` (token from `notification_delivery_config`, **not** an env var) → `deliveryCore.ts` sends one push / one email per person and records the outcome. Rules: pushes only 08:00–21:00 Accra; one reward email per person per 12 h (organizer money emails, source `money`, are never held by that gap and cannot be switched off: [../architecture/payout-notices.md](../architecture/payout-notices.md)); stale rows dropped (push and recommendation email 1 day, other email 7 days); 5 failures → `failed`. The same route then reads due Expo push receipts; the minute job wakes it for those too. Switches: Admin › Rewards › Settings › Notifications. Statistics: same page (7 days).
 
 ## Recommendation notices and alerts (Discovery)
 
@@ -54,7 +54,7 @@ DNS for `abontenhub.com` is hosted on Vercel (`ns1/ns2.vercel-dns.com`; `vercel 
 
 | Sender | Envelope (SPF checked here) | Records |
 |---|---|---|
-| Resend (every app email: `tickets@`, `rewards@`, `picks@`, `alerts@`, sign-in codes through Supabase SMTP) | `send.abontenhub.com` | `send` TXT `v=spf1 include:amazonses.com ~all`, `send` MX to Amazon SES, `resend._domainkey` DKIM |
+| Resend (every app email: `tickets@`, `rewards@`, `picks@`, `alerts@`, `payouts@`, sign-in codes through Supabase SMTP) | `send.abontenhub.com` | `send` TXT `v=spf1 include:amazonses.com ~all`, `send` MX to Amazon SES, `resend._domainkey` DKIM |
 | Google Workspace (staff mailboxes, `support@` / `privacy@` / `security@`) | `abontenhub.com` | root MX `smtp.google.com`, `google._domainkey` DKIM, root TXT `v=spf1 include:_spf.google.com ~all` (added 2026-09-27; the root had no SPF before) |
 
 DMARC: `_dmarc` with `p=none` (reports only, to an internal mailbox). Never add Resend/SES to the root SPF: Resend's mail leaves from the `send` subdomain.
@@ -63,7 +63,7 @@ DMARC: `_dmarc` with `p=none` (reports only, to an internal mailbox). Never add 
 
 ## Templates
 
-`apps/web/src/components/organisms/{TicketPurchaseEmailTemplate,EventCancellationEmailTemplate,RewardUpdateEmailTemplate,RecommendationDigestEmailTemplate}.tsx` (+ `EmailParts.tsx`), Tailwind email config `apps/web/tailwind.email.config.ts`. Supabase Auth templates (Magic Link with `{{ .Token }}`, Confirm email change) are configured in the Supabase dashboard — see `../architecture/email-auth.md`.
+`apps/web/src/components/organisms/{TicketPurchaseEmailTemplate,EventCancellationEmailTemplate,RewardUpdateEmailTemplate,RecommendationDigestEmailTemplate,MoneyNoticeEmailTemplate}.tsx` (+ `EmailParts.tsx`), Tailwind email config `apps/web/tailwind.email.config.ts`. Supabase Auth templates (Magic Link with `{{ .Token }}`, Confirm email change) are configured in the Supabase dashboard — see `../architecture/email-auth.md`.
 
 The ticket email (a purchase or a free registration) ends, after its button, with "Follow Abonten for what's on in Accra" and the official channels as plain text links (`EmailFollowAbonten` in `EmailParts.tsx`, words `emails:common.followAbonten`, links from `@abonten/core/brand/socialLinks`); no image is fetched from the networks.
 
