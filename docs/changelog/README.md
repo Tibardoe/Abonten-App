@@ -16,6 +16,10 @@ complianceReviewRequired: no
 
 Format: `YYYY-MM-DD · area · change · (doc versions affected)`.
 
+## 2026-12-19 — Payout procedure: which reference the organizer sees
+
+- Corrected step 5 of the manual payout procedure: the "We sent you" notice carries the payout's own reference (`PYT-…`), not the MoMo/bank reference the admin types when settling, which stays in the audit log. Docs: `finance/settlement-ledger-and-payouts.md` 1.5.
+
 ## 2026-12-19 — Admin: show the full number a payout goes to
 
 - The founder, paying the first organizer payout by hand: every admin page showed the destination masked, and the procedure said to reveal it with `users.view_pii`, but no page could. A processing payout now has **Show full number** in Finance › Payouts and under Recent payouts on the organizer's finance page: `finance.payout` and `users.view_pii`, a fresh step-up and a reason, audited as `finance.payout.destination_view` before the number appears (no audit row, no number). Mobile money numbers show the way they are dialled at home, with a copy button. No migration. Docs: `finance/settlement-ledger-and-payouts.md` 1.4; `admin/finance.md` 1.6; `admin/audit-logs.md` 1.1; `finance/README.md` 1.2.
