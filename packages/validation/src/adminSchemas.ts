@@ -238,6 +238,15 @@ export const clearPayoutReviewSchema = z.object({
     .max(2000),
 });
 
+export const revealPayoutDestinationSchema = z.object({
+  payoutId: z.string().uuid(),
+  reason: z
+    .string()
+    .trim()
+    .min(5, "Say why you need the number (at least 5 characters)")
+    .max(500),
+});
+
 export const resendNotificationSchema = z.object({
   id: z.string().uuid(),
 });

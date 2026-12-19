@@ -4,8 +4,8 @@ purpose: How to read the append-only audit log and the full list of action names
 audience: analyst, finance_admin, super_admin, reviewers
 scope: /audit
 status: Approved
-version: 1.0
-lastReviewed: 2026-09-12
+version: 1.1
+lastReviewed: 2026-12-19
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: no
@@ -26,7 +26,7 @@ Permission `audit.view`. Filter by actor, action prefix, target, date. Source: `
 | Moderation | `moderation.hide`, `moderation.unhide`, `moderation.remove`, `moderation.restore`, `moderation.restrict`, `moderation.unrestrict`, `moderation.clear_review_response` |
 | Reports | `report.assign`, `report.escalate`, `report.status_change`, `report.request_info`, `report.resolve`, `report.resolve_group`, `admin_note.add` |
 | Claims | `claim.approved`, `claim.rejected` |
-| Finance | `finance.refund`, `finance.payout.settle`, `finance.payout.create`, `finance.payout.send`, `finance.payout.review_clear` |
+| Finance | `finance.refund`, `finance.payout.settle`, `finance.payout.create`, `finance.payout.send`, `finance.payout.review_clear`, `finance.payout.destination_view` (a payout's full number was shown, with the reason) |
 | Notifications | `notification.resend`, `notification.broadcast` |
 | Monitoring | `error_group.status`, `incident.create`, `incident.update` |
 | Admin settings | `admin.role_matrix.set`, `admin.role.grant`, `admin.role.revoke`, `admin.status` |

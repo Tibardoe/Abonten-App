@@ -4,8 +4,8 @@ purpose: Entry point for everything about money on Abonten — how a payment bec
 audience: Finance admins, operations, engineering
 scope: Ticket payments, promotions, refunds, organizer settlement and payouts, platform fee, credit tender, disputes, reconciliation
 status: Approved
-version: 1.1
-lastReviewed: 2026-10-22
+version: 1.2
+lastReviewed: 2026-12-19
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: no
@@ -42,9 +42,10 @@ complianceReviewRequired: yes
 | Send a payout via Paystack Transfers (flag off) | `finance.payout` | yes | `finance.payout.send` |
 | Clear a "held for review" payout | `finance.payout` | yes | `finance.payout.review_clear` |
 | Adjust Abonten Credit | `finance.adjust` | yes | `rewards.adjustment.*` |
-| See payer email/phone, payout account numbers | `users.view_pii` | no | — |
+| See payer email/phone | `users.view_pii` | no | — |
+| Show the full number a payout goes to (to send it by hand) | `finance.payout` + `users.view_pii` | yes | `finance.payout.destination_view` (written before the number shows) |
 
-Roles: `finance_admin` holds all finance permissions; `super_admin` everything; `operations` and `support_admin` can view transactions but not move money.
+Roles: `finance_admin` holds all finance permissions; `super_admin` everything; `operations` and `support_admin` can view transactions but not move money. `finance_admin` does not hold `users.view_pii` in the seed matrix, so a finance admin who sends payouts by hand needs it granted in Admin › Settings to use **Show full number**.
 
 ## Currency and rounding
 

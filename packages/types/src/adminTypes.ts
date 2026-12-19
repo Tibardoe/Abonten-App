@@ -1348,6 +1348,26 @@ export type PayoutListItem = {
   reviewEvents: PayoutReviewEvent[];
 };
 
+/**
+ * The full destination of one payout, for the admin sending it by hand.
+ * Only ever returned by revealPayoutDestinationCore (finance.payout +
+ * users.view_pii + step-up + a reason, audited); never listed or cached.
+ */
+export type PayoutDestination = {
+  payoutId: string;
+  reference: string | null;
+  amount: number;
+  currency: string;
+  status: string;
+  accountType: string | null;
+  provider: string | null;
+  holderName: string | null;
+  /** As stored: a mobile money number in international form, or a bank account number. */
+  accountNumber: string;
+  /** A mobile money number the way it is dialled at home ("024 123 4567"). */
+  localNumber: string | null;
+};
+
 export type PayoutReviewEvent = {
   eventId: string;
   title: string;

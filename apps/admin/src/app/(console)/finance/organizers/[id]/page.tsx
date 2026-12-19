@@ -13,6 +13,7 @@ import { loadOrganizerFinance } from "@/lib/data";
 import { STEP_UP_MAX_AGE_MS } from "@abonten/core/adminPermissions";
 import Link from "next/link";
 import { CreatePayoutPanel } from "../../CreatePayoutPanel";
+import { RevealPayoutDestination } from "../../RevealPayoutDestination";
 
 export default async function OrganizerFinancePage({
   params,
@@ -29,6 +30,8 @@ export default async function OrganizerFinancePage({
   }
   const f = res.data;
   const canCreatePayout = ctx.permissions.includes("finance.payout");
+  const canSeeDestination =
+    canCreatePayout && ctx.permissions.includes("users.view_pii");
   const stepUpFresh =
     !!ctx.reauthenticatedAt &&
     Date.now() - ctx.reauthenticatedAt < STEP_UP_MAX_AGE_MS;
@@ -177,6 +180,17 @@ export default async function OrganizerFinancePage({
                     {p.accountLabel ?? "—"} ·{" "}
                     {p.requestedAt ? timeAgo(p.requestedAt) : "—"}
                   </p>
+                  {canCreatePayout && p.status === "processing" ? (
+                    <div className="mt-2">
+                      <RevealPayoutDestination
+                        payoutId={p.id}
+                        reference={p.reference}
+                        canView={canSeeDestination}
+                        stepUpFresh={stepUpFresh}
+                        next={`/finance/organizers/${f.organizerId}`}
+                      />
+                    </div>
+                  ) : null}
                 </li>
               ))}
             </ul>
