@@ -12,10 +12,12 @@ import {
   sendPayoutAdminCore,
   settlePayoutAdminCore,
 } from "@abonten/services/admin/finance/financeActionsCore";
+import { revealPayoutDestinationCore } from "@abonten/services/admin/finance/payoutDestinationCore";
 import {
   adminRefundSchema,
   clearPayoutReviewSchema,
   createPayoutSchema,
+  revealPayoutDestinationSchema,
   sendPayoutSchema,
   settlePayoutSchema,
 } from "@abonten/validation/adminSchemas";
@@ -158,6 +160,31 @@ export async function sendPayout(input: unknown) {
       revalidatePath("/finance/payouts");
     }
     return res;
+  } catch (e) {
+    return adminError(e);
+  }
+}
+
+// The full number a payout goes to, for the admin sending it by hand.
+// finance.payout + users.view_pii + step-up + a reason; audited before the
+// number is returned (revealPayoutDestinationCore). Never cached.
+export async function revealPayoutDestination(input: unknown) {
+  const parsed = revealPayoutDestinationSchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      status: 400,
+      message: parsed.error.issues[0]?.message ?? "Invalid input",
+    };
+  }
+  try {
+    const ctx = await requireAdmin({ redirectOnFail: false });
+    assertStepUpFresh(ctx);
+    return await revealPayoutDestinationCore(
+      svc(),
+      ctx,
+      parsed.data,
+      await currentRequestMeta(),
+    );
   } catch (e) {
     return adminError(e);
   }

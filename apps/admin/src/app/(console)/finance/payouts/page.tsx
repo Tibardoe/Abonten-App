@@ -17,6 +17,7 @@ import { IdentitySummaryLink } from "../../identity/identityStatus";
 import { FinanceTabs } from "../FinanceTabs";
 import { PayoutReviewClear } from "../PayoutReviewClear";
 import { PayoutRowActions } from "../PayoutRowActions";
+import { RevealPayoutDestination } from "../RevealPayoutDestination";
 
 export default async function PayoutsPage({
   searchParams,
@@ -32,6 +33,8 @@ export default async function PayoutsPage({
     }),
   ]);
   const canManage = ctx.permissions.includes("finance.payout");
+  const canSeeDestination =
+    canManage && ctx.permissions.includes("users.view_pii");
   // Whether the person being paid has proved who they are (status only).
   const identity =
     ctx.permissions.includes("identity.view") && res.status === 200
@@ -45,7 +48,7 @@ export default async function PayoutsPage({
     <div>
       <PageHeader
         title="Payouts"
-        description="Organizer withdrawal requests and their processing state. Account numbers are masked."
+        description="Organizer withdrawal requests and their processing state. Account numbers are masked; the admin sending a payout can show its full number (audited)."
       />
       <FinanceTabs active="/finance/payouts" />
 
@@ -128,6 +131,17 @@ export default async function PayoutsPage({
                         payoutId={p.id}
                         stepUpFresh={stepUpFresh}
                       />
+                    ) : null}
+                    {p.status === "processing" ? (
+                      <div className="mb-1.5">
+                        <RevealPayoutDestination
+                          payoutId={p.id}
+                          reference={p.reference}
+                          canView={canSeeDestination}
+                          stepUpFresh={stepUpFresh}
+                          next="/finance/payouts?status=processing"
+                        />
+                      </div>
                     ) : null}
                     {p.status === "processing" ? (
                       <PayoutRowActions

@@ -4,8 +4,8 @@ purpose: How organizer earnings are recorded, when they become available, how pa
 audience: Finance admins, operations
 scope: organizer_ledger_entry, payout, payout_account, admin_settle_payout, admin_create_payout, Paystack Transfers (flag off)
 status: Approved
-version: 1.3
-lastReviewed: 2026-12-12
+version: 1.4
+lastReviewed: 2026-12-19
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: yes
@@ -37,7 +37,7 @@ Since 2026-12-12 ([../architecture/payout-notices.md](../architecture/payout-not
 
 1. Admin › Finance › **Payouts**. Filter `processing`.
 2. For each row: open the organizer (Finance › Organizers › [id]) and confirm outstanding ≥ payout amount, no open dispute (Finance › Transactions filter by the organizer's events), and `review_status` is `none` or `cleared`. If `required`: check the credit share and buyer/organizer linkage as described in `../architecture/rewards-ledger.md` "Held for review", then **Clear review** with a note, or settle as `cancelled` with a reason.
-3. Send the transfer from the company account to the masked destination (reveal with `users.view_pii`). Keep the bank/MoMo reference.
+3. **Show full number** on the payout (in Payouts, or under Recent payouts on the organizer page): it needs `finance.payout` **and** `users.view_pii`, a fresh step-up and a reason (prefilled "Paying <reference>"), and each look is audited as `finance.payout.destination_view` before the number appears; if the audit row cannot be written, the number stays hidden. A mobile money number is shown the way it is dialled at home ("024 123 4567") with a copy button, and in international form beneath. Send the transfer from the company account to it, check the name the network shows matches the account holder before confirming, and keep the bank/MoMo reference.
 4. Back in Payouts: **Settle…** → `completed` and paste the reference into the reason (`admin_settle_payout`; audit `finance.payout.settle`). If the transfer bounced: **Settle…** → `failed` with the reason — the ledger writes `payout_release` and the organizer's balance is restored.
 5. The organizer is told in the app, by push and by email (`payout_sent` with the reference you entered and the masked destination, or `payout_failed` / `payout_cancelled` saying the money is back in their balance): a trigger on the payout's status, so every path tells them. Never put anything private in the reason: it is not shown to them, but keep it factual.
 
