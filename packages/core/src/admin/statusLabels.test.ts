@@ -66,6 +66,8 @@ describe("statusMeta", () => {
       "payout_release",
       "promoter_commission",
       "promoter_commission_reversal",
+      "shop_sale",
+      "shop_refund",
     ]) {
       expect(STATUS_LABELS.ledgerEntry[s]).toBeDefined();
     }

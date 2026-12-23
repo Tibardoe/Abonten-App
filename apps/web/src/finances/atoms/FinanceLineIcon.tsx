@@ -52,6 +52,20 @@ export function getFinanceStatusMeta(status: string) {
   return STATUS_META[status] ?? STATUS_META.processing;
 }
 
+/** A ledger row's status label: a shop order's money settles per order. */
+export function financeLineStatusKey(
+  status: string,
+  line: OrganizerLedgerTransactionLine,
+): string {
+  if (
+    status === "pending" &&
+    (line === "shop_sale" || line === "shop_refund")
+  ) {
+    return "status.pendingUntilTheOrderSettles";
+  }
+  return getFinanceStatusMeta(status).labelKey;
+}
+
 // Catalog keys in the finances namespace.
 export const LINE_LABEL_KEYS: Record<OrganizerLedgerTransactionLine, string> = {
   ticket_sale: "line.ticketSale",
@@ -62,6 +76,8 @@ export const LINE_LABEL_KEYS: Record<OrganizerLedgerTransactionLine, string> = {
   payout_release: "line.payoutRelease",
   promoter_commission: "line.promoterCommission",
   promoter_commission_reversal: "line.promoterCommissionReversal",
+  shop_sale: "line.shopSale",
+  shop_refund: "line.shopRefund",
 };
 
 export default function FinanceLineIcon({

@@ -450,6 +450,93 @@ const SERVICE_ROLE_ONLY: Call[] = [
     args: { p_entry_id: ABSENT_ID, p_kind: "tap" },
     why: "2026-11-26: taps and follows are counted only after the service's own checks",
   },
+  {
+    name: "shop_order_create",
+    args: {
+      p_buyer: ABSENT_ID,
+      p_shop: ABSENT_ID,
+      p_items: [],
+      p_fulfilment: "pickup",
+      p_event: null,
+      p_delivery: null,
+      p_buyer_note: null,
+      p_fee_rate: 0.05,
+    },
+    why: "2026-12-22: places a shop order and holds its stock at the fee rate the service read; would let anyone order as someone else",
+  },
+  {
+    name: "shop_order_record_payment",
+    args: {
+      p_attempt_id: ABSENT_ID,
+      p_amount_minor: 1,
+      p_provider_fee_minor: 0,
+      p_provider_transaction_id: "x",
+      p_payer_email: null,
+      p_settlement_currency: null,
+      p_gateway_response: null,
+    },
+    why: "2026-12-22: records a shop payment finalizePayment verified with the provider",
+  },
+  {
+    name: "shop_order_transition",
+    args: {
+      p_order: ABSENT_ID,
+      p_action: "accept",
+      p_actor: ABSENT_ID,
+      p_actor_account: null,
+    },
+    why: "2026-12-22: the order's state machine; the services check who may act first",
+  },
+  {
+    name: "shop_order_refund_outcome",
+    args: { p_transaction_id: ABSENT_ID, p_outcome: "processed" },
+    why: "2026-12-22: the provider's refund webhook for a shop order",
+  },
+  {
+    name: "shop_order_admin_refund",
+    args: {
+      p_order: ABSENT_ID,
+      p_action: "retry",
+      p_actor: ABSENT_ID,
+      p_note: "x",
+    },
+    why: "2026-12-22: Admin › Shop: retry a refund or record it as done (shop.manage, audit)",
+  },
+  {
+    name: "shop_product_review",
+    args: { p_product: ABSENT_ID, p_decision: "approved", p_actor: ABSENT_ID },
+    why: "2026-12-22: staff check a new seller's first products (shop.review)",
+  },
+  {
+    name: "shop_products_list",
+    why: "2026-12-22: every product list reads through the service, which checks the programme first",
+  },
+  {
+    name: "shop_order_expire_due",
+    why: "2026-12-22: the shop job releases unpaid orders' stock",
+  },
+  {
+    name: "shop_work_due",
+    why: "2026-12-22: pg_cron shop-dispatch only",
+  },
+  {
+    name: "run_shop_dispatch",
+    why: "2026-12-22: pg_cron shop-dispatch only",
+  },
+  {
+    name: "shop_payout_notices_run",
+    why: "2026-12-22: the payout-notices job tells sellers their shop money is ready",
+  },
+  {
+    name: "shop_order_settled",
+    args: { p_order: ABSENT_ID },
+    why: "2026-12-22: used inside the finance functions only",
+  },
+  {
+    name: "admin_organizer_balance",
+    args: { p_organizer_id: ABSENT_ID },
+    why: "2026-12-22: the console's per-organizer balance (finance.view)",
+  },
 ];
 
 describe("database grants match how each function is actually reached", () => {

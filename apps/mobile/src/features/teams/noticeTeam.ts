@@ -1,5 +1,6 @@
 import { api } from "@/lib/api";
 import { queryClient } from "@/lib/queryClient";
+import { opensAsOwnAccount } from "@abonten/core/notifications/ownAccountNotice";
 import type { NotificationData } from "@abonten/types/notificationType";
 import { actingUserId, chooseActingTeam, getActingTeamId } from "./actingTeam";
 import { resetAccountQueries } from "./useTeams";
@@ -7,8 +8,8 @@ import { resetAccountQueries } from "./useTeams";
 /**
  * A notice about a team's listing or money (a member's copy carries the
  * team) opens managing as that team, as long as the person still runs it;
- * a person's own money notice (kind "payout", no team) opens managing as
- * the person. Best-effort: on any failure the screen opens as it would have.
+ * a person's own money or shop notice (no team) opens managing as the
+ * person. Best-effort: on any failure the screen opens as it would have.
  */
 export async function manageAsNoticeTeam(
   data: NotificationData | null | undefined,
@@ -16,7 +17,7 @@ export async function manageAsNoticeTeam(
   const teamId = data?.team_id;
   const userId = actingUserId();
   if (!userId) return;
-  if (!teamId && data?.kind === "payout" && getActingTeamId()) {
+  if (!teamId && opensAsOwnAccount(data?.kind) && getActingTeamId()) {
     chooseActingTeam(userId, null);
     resetAccountQueries(queryClient);
     return;

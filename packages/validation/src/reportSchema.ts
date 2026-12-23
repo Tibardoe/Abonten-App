@@ -23,6 +23,8 @@ const TARGET_TYPES = [
   "spotlight",
   "story",
   "content_comment",
+  "shop",
+  "shop_product",
 ] as const satisfies readonly ReportTargetType[];
 
 const CATEGORIES = [

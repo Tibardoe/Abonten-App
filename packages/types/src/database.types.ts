@@ -8085,6 +8085,7 @@ export type Database = {
           organizer_id: string
           payout_id: string | null
           refund_id: string | null
+          shop_order_id: string | null
           ticket_checkout_id: string | null
           transaction_id: string | null
         }
@@ -8100,6 +8101,7 @@ export type Database = {
           organizer_id: string
           payout_id?: string | null
           refund_id?: string | null
+          shop_order_id?: string | null
           ticket_checkout_id?: string | null
           transaction_id?: string | null
         }
@@ -8115,6 +8117,7 @@ export type Database = {
           organizer_id?: string
           payout_id?: string | null
           refund_id?: string | null
+          shop_order_id?: string | null
           ticket_checkout_id?: string | null
           transaction_id?: string | null
         }
@@ -8155,6 +8158,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "organizer_ledger_entry_shop_order_id_fkey"
+            columns: ["shop_order_id"]
+            isOneToOne: false
+            referencedRelation: "shop_order"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "organizer_ledger_entry_ticket_checkout_id_fkey"
             columns: ["ticket_checkout_id"]
             isOneToOne: false
@@ -8190,6 +8200,7 @@ export type Database = {
           place_promotion_checkout_id: string | null
           provider: string
           provider_reference: string | null
+          shop_order_id: string | null
           status: string
           subscription_checkout_id: string | null
           ticket_plan_id: string | null
@@ -8217,6 +8228,7 @@ export type Database = {
           place_promotion_checkout_id?: string | null
           provider: string
           provider_reference?: string | null
+          shop_order_id?: string | null
           status?: string
           subscription_checkout_id?: string | null
           ticket_plan_id?: string | null
@@ -8244,6 +8256,7 @@ export type Database = {
           place_promotion_checkout_id?: string | null
           provider?: string
           provider_reference?: string | null
+          shop_order_id?: string | null
           status?: string
           subscription_checkout_id?: string | null
           ticket_plan_id?: string | null
@@ -8286,6 +8299,13 @@ export type Database = {
             columns: ["place_promotion_checkout_id"]
             isOneToOne: false
             referencedRelation: "place_promotion_checkout"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_attempt_shop_order_id_fkey"
+            columns: ["shop_order_id"]
+            isOneToOne: false
+            referencedRelation: "shop_order"
             referencedColumns: ["id"]
           },
           {
@@ -9019,6 +9039,62 @@ export type Database = {
             columns: ["notice_id"]
             isOneToOne: false
             referencedRelation: "payout_notice"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payout_ready_shop_order: {
+        Row: {
+          account_id: string
+          amount: number
+          created_at: string
+          currency: string
+          notice_id: string | null
+          shop_order_id: string
+        }
+        Insert: {
+          account_id: string
+          amount: number
+          created_at?: string
+          currency: string
+          notice_id?: string | null
+          shop_order_id: string
+        }
+        Update: {
+          account_id?: string
+          amount?: number
+          created_at?: string
+          currency?: string
+          notice_id?: string | null
+          shop_order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payout_ready_shop_order_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payout_ready_shop_order_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "payout_ready_shop_order_notice_id_fkey"
+            columns: ["notice_id"]
+            isOneToOne: false
+            referencedRelation: "payout_notice"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payout_ready_shop_order_shop_order_id_fkey"
+            columns: ["shop_order_id"]
+            isOneToOne: true
+            referencedRelation: "shop_order"
             referencedColumns: ["id"]
           },
         ]
@@ -10121,6 +10197,7 @@ export type Database = {
           processing_cost: number | null
           refund_id: string | null
           service_fee: number
+          shop_order_id: string | null
           ticket_revenue: number
           total_customer_payment: number
           transaction_id: string
@@ -10137,6 +10214,7 @@ export type Database = {
           processing_cost?: number | null
           refund_id?: string | null
           service_fee: number
+          shop_order_id?: string | null
           ticket_revenue: number
           total_customer_payment: number
           transaction_id: string
@@ -10153,6 +10231,7 @@ export type Database = {
           processing_cost?: number | null
           refund_id?: string | null
           service_fee?: number
+          shop_order_id?: string | null
           ticket_revenue?: number
           total_customer_payment?: number
           transaction_id?: string
@@ -10163,6 +10242,13 @@ export type Database = {
             columns: ["event_id"]
             isOneToOne: false
             referencedRelation: "event"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "platform_fee_entry_shop_order_id_fkey"
+            columns: ["shop_order_id"]
+            isOneToOne: false
+            referencedRelation: "shop_order"
             referencedColumns: ["id"]
           },
           {
@@ -13184,6 +13270,742 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "seating_plan"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      shop: {
+        Row: {
+          about: string | null
+          account_id: string
+          auto_accept: boolean
+          closed_at: string | null
+          contact_phone: string | null
+          country_code: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          delivery_areas: string | null
+          delivery_enabled: boolean
+          delivery_fee: number
+          delivery_note: string | null
+          id: string
+          image_public_id: string | null
+          image_version: string | null
+          location: unknown
+          moderated_at: string | null
+          moderated_by: string | null
+          moderation_reason: string | null
+          moderation_state: string
+          name: string
+          paused_reason: string | null
+          pickup_address: string | null
+          pickup_enabled: boolean
+          pickup_instructions: string | null
+          place_id: string | null
+          ready_minutes: number | null
+          search_name: string | null
+          slug: string
+          status: string
+          timezone: string
+          trusted_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          about?: string | null
+          account_id: string
+          auto_accept?: boolean
+          closed_at?: string | null
+          contact_phone?: string | null
+          country_code: string
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          delivery_areas?: string | null
+          delivery_enabled?: boolean
+          delivery_fee?: number
+          delivery_note?: string | null
+          id?: string
+          image_public_id?: string | null
+          image_version?: string | null
+          location?: unknown
+          moderated_at?: string | null
+          moderated_by?: string | null
+          moderation_reason?: string | null
+          moderation_state?: string
+          name: string
+          paused_reason?: string | null
+          pickup_address?: string | null
+          pickup_enabled?: boolean
+          pickup_instructions?: string | null
+          place_id?: string | null
+          ready_minutes?: number | null
+          search_name?: string | null
+          slug: string
+          status?: string
+          timezone: string
+          trusted_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          about?: string | null
+          account_id?: string
+          auto_accept?: boolean
+          closed_at?: string | null
+          contact_phone?: string | null
+          country_code?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          delivery_areas?: string | null
+          delivery_enabled?: boolean
+          delivery_fee?: number
+          delivery_note?: string | null
+          id?: string
+          image_public_id?: string | null
+          image_version?: string | null
+          location?: unknown
+          moderated_at?: string | null
+          moderated_by?: string | null
+          moderation_reason?: string | null
+          moderation_state?: string
+          name?: string
+          paused_reason?: string | null
+          pickup_address?: string | null
+          pickup_enabled?: boolean
+          pickup_instructions?: string | null
+          place_id?: string | null
+          ready_minutes?: number | null
+          search_name?: string | null
+          slug?: string
+          status?: string
+          timezone?: string
+          trusted_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "shop_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "shop_currency_fkey"
+            columns: ["currency"]
+            isOneToOne: false
+            referencedRelation: "currency"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "shop_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "place"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shop_order: {
+        Row: {
+          accept_by: string | null
+          accepted_at: string | null
+          buyer_id: string
+          buyer_name: string | null
+          buyer_note: string | null
+          cancel_note: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          code: string
+          completed_at: string | null
+          country_code: string
+          created_at: string
+          currency: string
+          delivery_address: string | null
+          delivery_fee: number
+          delivery_note: string | null
+          delivery_phone: string | null
+          event_id: string | null
+          expired_at: string | null
+          expires_at: string
+          fee_rate: number
+          fulfilment: string
+          id: string
+          out_for_delivery_at: string | null
+          paid_at: string | null
+          pickup_code: string
+          problem_note: string | null
+          problem_reported_at: string | null
+          problem_resolution: string | null
+          problem_resolved_at: string | null
+          ready_at: string | null
+          refund_attempts: number
+          refund_claimed_at: string | null
+          refund_failure: string | null
+          refund_minor: number | null
+          refund_requested_at: string | null
+          refund_status: string
+          refunded_at: string | null
+          seller_account_id: string
+          service_fee: number
+          settles_at: string | null
+          shop_id: string
+          status: string
+          subtotal: number
+          total: number
+          transaction_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          accept_by?: string | null
+          accepted_at?: string | null
+          buyer_id: string
+          buyer_name?: string | null
+          buyer_note?: string | null
+          cancel_note?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          code: string
+          completed_at?: string | null
+          country_code: string
+          created_at?: string
+          currency: string
+          delivery_address?: string | null
+          delivery_fee?: number
+          delivery_note?: string | null
+          delivery_phone?: string | null
+          event_id?: string | null
+          expired_at?: string | null
+          expires_at: string
+          fee_rate: number
+          fulfilment: string
+          id?: string
+          out_for_delivery_at?: string | null
+          paid_at?: string | null
+          pickup_code: string
+          problem_note?: string | null
+          problem_reported_at?: string | null
+          problem_resolution?: string | null
+          problem_resolved_at?: string | null
+          ready_at?: string | null
+          refund_attempts?: number
+          refund_claimed_at?: string | null
+          refund_failure?: string | null
+          refund_minor?: number | null
+          refund_requested_at?: string | null
+          refund_status?: string
+          refunded_at?: string | null
+          seller_account_id: string
+          service_fee?: number
+          settles_at?: string | null
+          shop_id: string
+          status?: string
+          subtotal: number
+          total: number
+          transaction_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          accept_by?: string | null
+          accepted_at?: string | null
+          buyer_id?: string
+          buyer_name?: string | null
+          buyer_note?: string | null
+          cancel_note?: string | null
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          code?: string
+          completed_at?: string | null
+          country_code?: string
+          created_at?: string
+          currency?: string
+          delivery_address?: string | null
+          delivery_fee?: number
+          delivery_note?: string | null
+          delivery_phone?: string | null
+          event_id?: string | null
+          expired_at?: string | null
+          expires_at?: string
+          fee_rate?: number
+          fulfilment?: string
+          id?: string
+          out_for_delivery_at?: string | null
+          paid_at?: string | null
+          pickup_code?: string
+          problem_note?: string | null
+          problem_reported_at?: string | null
+          problem_resolution?: string | null
+          problem_resolved_at?: string | null
+          ready_at?: string | null
+          refund_attempts?: number
+          refund_claimed_at?: string | null
+          refund_failure?: string | null
+          refund_minor?: number | null
+          refund_requested_at?: string | null
+          refund_status?: string
+          refunded_at?: string | null
+          seller_account_id?: string
+          service_fee?: number
+          settles_at?: string | null
+          shop_id?: string
+          status?: string
+          subtotal?: number
+          total?: number
+          transaction_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_order_buyer_id_fkey"
+            columns: ["buyer_id"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_order_buyer_id_fkey"
+            columns: ["buyer_id"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "shop_order_currency_fkey"
+            columns: ["currency"]
+            isOneToOne: false
+            referencedRelation: "currency"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "shop_order_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "event"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_order_seller_account_id_fkey"
+            columns: ["seller_account_id"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_order_seller_account_id_fkey"
+            columns: ["seller_account_id"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "shop_order_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shop"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_order_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "transaction"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shop_order_event: {
+        Row: {
+          actor_account_id: string | null
+          actor_id: string | null
+          created_at: string
+          detail: Json
+          id: string
+          kind: string
+          order_id: string
+        }
+        Insert: {
+          actor_account_id?: string | null
+          actor_id?: string | null
+          created_at?: string
+          detail?: Json
+          id?: string
+          kind: string
+          order_id: string
+        }
+        Update: {
+          actor_account_id?: string | null
+          actor_id?: string | null
+          created_at?: string
+          detail?: Json
+          id?: string
+          kind?: string
+          order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_order_event_actor_account_id_fkey"
+            columns: ["actor_account_id"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_order_event_actor_account_id_fkey"
+            columns: ["actor_account_id"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "shop_order_event_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_order_event_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "shop_order_event_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "shop_order"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shop_order_item: {
+        Row: {
+          created_at: string
+          id: string
+          line_total: number
+          name: string
+          option_id: string | null
+          option_name: string | null
+          order_id: string
+          photo: Json | null
+          product_id: string | null
+          quantity: number
+          unit_price: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          line_total: number
+          name: string
+          option_id?: string | null
+          option_name?: string | null
+          order_id: string
+          photo?: Json | null
+          product_id?: string | null
+          quantity: number
+          unit_price: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          line_total?: number
+          name?: string
+          option_id?: string | null
+          option_name?: string | null
+          order_id?: string
+          photo?: Json | null
+          product_id?: string | null
+          quantity?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_order_item_option_id_fkey"
+            columns: ["option_id"]
+            isOneToOne: false
+            referencedRelation: "shop_product_option"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_order_item_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "shop_order"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_order_item_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "shop_product"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shop_product: {
+        Row: {
+          category: string
+          created_at: string
+          created_by: string | null
+          currency: string
+          description: string | null
+          event_id: string | null
+          id: string
+          max_per_order: number | null
+          moderated_at: string | null
+          moderated_by: string | null
+          moderation_reason: string | null
+          moderation_state: string
+          name: string
+          photos: Json
+          pickup_at_event: boolean
+          position: number
+          price: number
+          review_reason: string | null
+          review_state: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          search_name: string | null
+          search_tsv: unknown
+          sell_online: boolean
+          shop_id: string
+          sold_count: number
+          status: string
+          stock: number | null
+          updated_at: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          description?: string | null
+          event_id?: string | null
+          id?: string
+          max_per_order?: number | null
+          moderated_at?: string | null
+          moderated_by?: string | null
+          moderation_reason?: string | null
+          moderation_state?: string
+          name: string
+          photos?: Json
+          pickup_at_event?: boolean
+          position?: number
+          price: number
+          review_reason?: string | null
+          review_state?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          search_name?: string | null
+          search_tsv?: unknown
+          sell_online?: boolean
+          shop_id: string
+          sold_count?: number
+          status?: string
+          stock?: number | null
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          description?: string | null
+          event_id?: string | null
+          id?: string
+          max_per_order?: number | null
+          moderated_at?: string | null
+          moderated_by?: string | null
+          moderation_reason?: string | null
+          moderation_state?: string
+          name?: string
+          photos?: Json
+          pickup_at_event?: boolean
+          position?: number
+          price?: number
+          review_reason?: string | null
+          review_state?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          search_name?: string | null
+          search_tsv?: unknown
+          sell_online?: boolean
+          shop_id?: string
+          sold_count?: number
+          status?: string
+          stock?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_product_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_product_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "shop_product_currency_fkey"
+            columns: ["currency"]
+            isOneToOne: false
+            referencedRelation: "currency"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "shop_product_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "event"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_product_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shop"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shop_product_option: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          position: number
+          price: number | null
+          product_id: string
+          status: string
+          stock: number | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          position?: number
+          price?: number | null
+          product_id: string
+          status?: string
+          stock?: number | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          position?: number
+          price?: number | null
+          product_id?: string
+          status?: string
+          stock?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_product_option_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "shop_product"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      shop_program_setting: {
+        Row: {
+          accept_within_hours: number
+          audience: string
+          beta_user_ids: string[]
+          delivery_enabled: boolean
+          enabled: boolean
+          hold_minutes: number
+          id: number
+          max_lines_per_order: number
+          max_photos_per_product: number
+          max_products_per_shop: number
+          selling_enabled: boolean
+          settle_hours: number
+          uncollected_cancel_days: number
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          accept_within_hours?: number
+          audience?: string
+          beta_user_ids?: string[]
+          delivery_enabled?: boolean
+          enabled?: boolean
+          hold_minutes?: number
+          id?: number
+          max_lines_per_order?: number
+          max_photos_per_product?: number
+          max_products_per_shop?: number
+          selling_enabled?: boolean
+          settle_hours?: number
+          uncollected_cancel_days?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          accept_within_hours?: number
+          audience?: string
+          beta_user_ids?: string[]
+          delivery_enabled?: boolean
+          enabled?: boolean
+          hold_minutes?: number
+          id?: number
+          max_lines_per_order?: number
+          max_photos_per_product?: number
+          max_products_per_shop?: number
+          selling_enabled?: boolean
+          settle_hours?: number
+          uncollected_cancel_days?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_program_setting_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_program_setting_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
           },
         ]
       }
@@ -16965,6 +17787,7 @@ export type Database = {
       }
       _search_trgm_thresholds: { Args: never; Returns: undefined }
       _search_web_tsquery: { Args: { p_norm: string }; Returns: unknown }
+      _shop_order_settles_at: { Args: { p_order: string }; Returns: string }
       _team_active_owners: { Args: { p_team: string }; Returns: number }
       _team_fail: { Args: { p_code: string }; Returns: undefined }
       _team_log: {
@@ -19483,6 +20306,10 @@ export type Database = {
           ticket_id: string
         }[]
       }
+      ledger_entry_settled: {
+        Args: { p_event_id: string; p_shop_order_id: string }
+        Returns: boolean
+      }
       list_conversations: {
         Args: {
           p_account?: string
@@ -20059,6 +20886,7 @@ export type Database = {
       run_reschedule_text_dispatch: { Args: never; Returns: undefined }
       run_safety_dispatch: { Args: never; Returns: undefined }
       run_scheduled_health_check: { Args: never; Returns: undefined }
+      run_shop_dispatch: { Args: never; Returns: undefined }
       run_storage_purge_dispatch: { Args: never; Returns: undefined }
       run_ticket_plan_dispatch: { Args: never; Returns: undefined }
       safety_claim_check_in_reminders: { Args: never; Returns: string[] }
@@ -20281,6 +21109,110 @@ export type Database = {
         }
         Returns: undefined
       }
+      shop_order_admin_refund: {
+        Args: {
+          p_action: string
+          p_actor: string
+          p_note?: string
+          p_order: string
+        }
+        Returns: Json
+      }
+      shop_order_create: {
+        Args: {
+          p_buyer: string
+          p_buyer_note: string
+          p_delivery: Json
+          p_event: string
+          p_fee_rate: number
+          p_fulfilment: string
+          p_items: Json
+          p_shop: string
+        }
+        Returns: Json
+      }
+      shop_order_expire_due: { Args: never; Returns: number }
+      shop_order_record_payment: {
+        Args: {
+          p_amount_minor: number
+          p_attempt_id: string
+          p_gateway_response: Json
+          p_payer_email: string
+          p_provider_fee_minor: number
+          p_provider_transaction_id: string
+          p_settlement_currency: string
+        }
+        Returns: Json
+      }
+      shop_order_refund_outcome: {
+        Args: { p_detail?: string; p_outcome: string; p_transaction_id: string }
+        Returns: Json
+      }
+      shop_order_settled: { Args: { p_order: string }; Returns: boolean }
+      shop_order_transition: {
+        Args: {
+          p_action: string
+          p_actor: string
+          p_actor_account: string
+          p_note?: string
+          p_order: string
+          p_pickup_code?: string
+          p_reason?: string
+        }
+        Returns: Json
+      }
+      shop_payout_notices_run: { Args: { p_now?: string }; Returns: Json }
+      shop_product_review: {
+        Args: {
+          p_actor: string
+          p_decision: string
+          p_product: string
+          p_reason?: string
+        }
+        Returns: Json
+      }
+      shop_products_list: {
+        Args: {
+          p_category?: string
+          p_country?: string
+          p_cursor_at?: string
+          p_cursor_id?: string
+          p_cursor_km?: number
+          p_event?: string
+          p_include_menu?: boolean
+          p_lat?: number
+          p_limit?: number
+          p_lng?: number
+          p_product?: string
+          p_query?: string
+          p_shop?: string
+        }
+        Returns: {
+          account_id: string
+          category: string
+          created_at: string
+          currency: string
+          description: string
+          distance_km: number
+          event_id: string
+          has_options: boolean
+          in_stock: boolean
+          max_per_order: number
+          min_price: number
+          name: string
+          photos: Json
+          pickup_at_event: boolean
+          place_id: string
+          price: number
+          product_id: string
+          sell_online: boolean
+          shop_id: string
+          shop_name: string
+          shop_slug: string
+          sold_count: number
+        }[]
+      }
+      shop_work_due: { Args: never; Returns: boolean }
       showcase_admin_entries: {
         Args: { p_country_code: string }
         Returns: Json

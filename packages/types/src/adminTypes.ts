@@ -115,7 +115,10 @@ export type AdminPermissionKey =
   | "social.view"
   | "social.manage"
   | "showcase.view"
-  | "showcase.edit";
+  | "showcase.edit"
+  | "shop.view"
+  | "shop.review"
+  | "shop.manage";
 
 export type AdminUserStatus = "active" | "disabled";
 
@@ -146,7 +149,9 @@ export type ReportTargetType =
   | "conversation"
   | "spotlight"
   | "story"
-  | "content_comment";
+  | "content_comment"
+  | "shop"
+  | "shop_product";
 
 export type ReportCategory =
   | "spam"
@@ -278,6 +283,25 @@ export const REPORTABLE_CATEGORIES: Record<ReportTargetType, ReportCategory[]> =
       "misleading",
       "other",
     ],
+    shop: [
+      "fraud_scam",
+      "fake_listing",
+      "misleading",
+      "inappropriate",
+      "impersonation",
+      "spam",
+      "other",
+    ],
+    shop_product: [
+      "fraud_scam",
+      "fake_listing",
+      "misleading",
+      "inappropriate",
+      "safety",
+      "copyright",
+      "spam",
+      "other",
+    ],
     highlight: [
       "inappropriate",
       "harassment",
@@ -331,6 +355,8 @@ export const REPORT_TARGET_LABEL: Record<ReportTargetType, string> = {
   spotlight: "Spotlight",
   story: "Story",
   content_comment: "comment",
+  shop: "shop",
+  shop_product: "shop item",
 };
 
 export type ReportAttachmentInput = {
@@ -472,7 +498,9 @@ export type ModeratableTargetType =
 export type ReportModeratableTargetType =
   | ModeratableTargetType
   | "message"
-  | "conversation";
+  | "conversation"
+  | "shop"
+  | "shop_product";
 
 // ─────────────────────────────────────────────────────────────
 // Users
@@ -1181,6 +1209,7 @@ export type PaymentAttemptListItem = {
     | "event_promotion"
     | "place_promotion"
     | "spotlight_promotion"
+    | "shop_order"
     | "other";
   /** The event's title, for tickets. */
   orderTitle: string | null;

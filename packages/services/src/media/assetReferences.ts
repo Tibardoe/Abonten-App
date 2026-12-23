@@ -38,7 +38,7 @@ export type OwnRow = {
   draftId: string;
 };
 
-/** True when any listing, draft, gallery photo or avatar still uses it. */
+/** True when any listing, draft, gallery photo, avatar or shop still uses it. */
 export async function isAssetInUse(
   publicId: string,
   except?: OwnRow,
@@ -54,6 +54,26 @@ export async function isAssetInUse(
     }
     const { count, error } = await q;
     // Unsure means in use: never destroy on a failed check.
+    if (error || (count ?? 0) > 0) return true;
+  }
+  // The Shop keeps its pictures in JSON (a product's photos, the copy on
+  // each order line) and the shop's own picture in a column.
+  const shopChecks = [
+    service
+      .from("shop")
+      .select("id", { count: "exact", head: true })
+      .eq("image_public_id", publicId),
+    service
+      .from("shop_product")
+      .select("id", { count: "exact", head: true })
+      .contains("photos", [{ publicId }]),
+    service
+      .from("shop_order_item")
+      .select("id", { count: "exact", head: true })
+      .contains("photo", { publicId }),
+  ];
+  for (const check of shopChecks) {
+    const { count, error } = await check;
     if (error || (count ?? 0) > 0) return true;
   }
   return false;

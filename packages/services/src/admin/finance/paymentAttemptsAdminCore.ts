@@ -56,6 +56,7 @@ type AttemptRow = {
   place_promotion_checkout_id: string | null;
   content_campaign_checkout_id: string | null;
   ticket_plan_id: string | null;
+  shop_order_id: string | null;
   created_at: string;
   updated_at: string | null;
 };
@@ -66,6 +67,7 @@ function purposeOf(row: AttemptRow): PaymentAttemptListItem["purpose"] {
   if (row.event_promotion_checkout_id) return "event_promotion";
   if (row.place_promotion_checkout_id) return "place_promotion";
   if (row.content_campaign_checkout_id) return "spotlight_promotion";
+  if (row.shop_order_id) return "shop_order";
   return "other";
 }
 
@@ -103,7 +105,7 @@ export async function listPaymentAttemptsCore(
   let query = supabase
     .from("payment_attempt")
     .select(
-      "id, user_id, status, provider, provider_reference, amount, currency, failure_reason, metadata, transaction_id, checkout_session_id, event_promotion_checkout_id, place_promotion_checkout_id, content_campaign_checkout_id, ticket_plan_id, created_at, updated_at",
+      "id, user_id, status, provider, provider_reference, amount, currency, failure_reason, metadata, transaction_id, checkout_session_id, event_promotion_checkout_id, place_promotion_checkout_id, content_campaign_checkout_id, ticket_plan_id, shop_order_id, created_at, updated_at",
     )
     .order("created_at", { ascending: false })
     .order("id", { ascending: false })

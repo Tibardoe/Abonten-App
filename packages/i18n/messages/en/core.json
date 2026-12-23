@@ -1176,6 +1176,73 @@
     "team_deleted_by_staff": {
       "title": "Abonten closed {team}",
       "body": "The team was closed after a review, so you're no longer in it. Your own account isn't affected. If you have questions, contact Abonten support."
+    },
+    "shop_purchase_paid": {
+      "title": "Order {code} is placed",
+      "body": "{autoAccepted, select, yes {{shop} has it and is getting it ready.} other {{shop} has it. If they don't accept it by {deadline}, you get your money back.}}"
+    },
+    "shop_purchase_accepted": {
+      "title": "{shop} accepted your order",
+      "body": "Order {code}. You'll hear from Abonten when it's {fulfilment, select, delivery {on its way} other {ready to pick up}}."
+    },
+    "shop_purchase_ready": {
+      "title": "Your order from {shop} is ready",
+      "body": "Pick up order {code} and show your pickup code to the seller."
+    },
+    "shop_purchase_on_the_way": {
+      "title": "Your order from {shop} is on its way",
+      "body": "Order {code} is being delivered."
+    },
+    "shop_purchase_completed": {
+      "title": "Order {code} is complete",
+      "body": "Thanks for buying from {shop}. If something isn't right, report it in Orders by {deadline}."
+    },
+    "shop_purchase_cancelled": {
+      "title": "Order {code} was cancelled",
+      "body": "{reason, select, not_accepted {{shop} didn't accept it in time.} out_of_stock {{shop} ran out of something you ordered.} buyer_changed_mind {You cancelled it.} problem_refund {Abonten refunded it after your report.} staff {Abonten cancelled it.} other {{shop} cancelled it.}} {refund} is on its way back to you."
+    },
+    "shop_purchase_refunded": {
+      "title": "Refund complete: order {code}",
+      "body": "{refund} is back with you."
+    },
+    "shop_purchase_refund_problem": {
+      "title": "Your refund for order {code} is delayed",
+      "body": "It couldn't be sent yet. Our team is sorting it out with the payment provider; you don't need to do anything."
+    },
+    "shop_order_new": {
+      "title": "New order {code}: {sale}",
+      "body": "{items, plural, one {# item} other {# items}} for {fulfilment, select, delivery {delivery} other {pickup}}. {autoAccepted, select, yes {It's accepted: get it ready.} other {Accept it by {deadline}, or it's cancelled and refunded.}}"
+    },
+    "shop_order_cancelled_by_buyer": {
+      "title": "Order {code} was cancelled",
+      "body": "The buyer cancelled it before you accepted it. Its items are back in stock."
+    },
+    "shop_order_not_accepted": {
+      "title": "Order {code} was cancelled",
+      "body": "It wasn't accepted in time, so the buyer got their money back. Its items are back in stock."
+    },
+    "shop_order_cancelled_by_staff": {
+      "title": "Abonten cancelled order {code}",
+      "body": "The buyer gets their money back, and the sale comes off your balance."
+    },
+    "shop_order_problem": {
+      "title": "The buyer reported a problem with order {code}",
+      "body": "Abonten will look at it. The money for this order waits until then."
+    },
+    "shop_order_problem_resolved": {
+      "title": "The report on order {code} is closed",
+      "body": "Abonten looked at it and the sale stands."
+    },
+    "shop_product_approved": {
+      "title": "{product} is live in your shop",
+      "body": "Your shop passed its first check: from now on, new products show at once."
+    },
+    "shop_product_rejected": {
+      "title": "{product} can't be listed"
+    },
+    "payout_shop_funds_ready": {
+      "title": "{hasTeam, select, yes {{amount} of shop sales for {team} is ready to withdraw} other {{amount} of shop sales is ready to withdraw}}",
+      "body": "From {orders, plural, one {# order} other {# orders}} at {shop}. {showTotal, select, yes {The available balance is {available}. } other {}}{hasAccount, select, yes {Request it in Finances whenever you like.} other {Add where it should go in Finances, then request it.}}"
     }
   },
   "noticeWords": {
@@ -1210,7 +1277,7 @@
       "impersonation": "Impersonation",
       "other": "Other"
     },
-    "title": "{target, select, event {Report this event} place {Report this place} event_review {Report this review} place_review {Report this review} user_review {Report this review} user {Report this profile} organizer {Report this organizer} highlight {Report this highlight} message {Report this message} conversation {Report this conversation} spotlight {Report this Spotlight} story {Report this Story} content_comment {Report this comment} other {Report this}}",
+    "title": "{target, select, event {Report this event} place {Report this place} event_review {Report this review} place_review {Report this review} user_review {Report this review} user {Report this profile} organizer {Report this organizer} highlight {Report this highlight} message {Report this message} conversation {Report this conversation} spotlight {Report this Spotlight} story {Report this Story} content_comment {Report this comment} shop {Report this shop} shop_product {Report this item} other {Report this}}",
     "thanks": "Thank you — our team will review this report."
   },
   "fieldOpsEligibility": {

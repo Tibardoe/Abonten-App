@@ -1268,7 +1268,7 @@
       "spam": "Spam"
     },
     "thanks": "Danke — unser Team prüft diese Meldung.",
-    "title": "{target, select, event {Dieses Event melden} place {Diesen Ort melden} event_review {Diese Bewertung melden} place_review {Diese Bewertung melden} user_review {Diese Bewertung melden} user {Dieses Profil melden} organizer {Diesen Veranstalter melden} highlight {Dieses Highlight melden} message {Diese Nachricht melden} conversation {Diese Unterhaltung melden} spotlight {Dieses Spotlight melden} story {Diese Story melden} content_comment {Diesen Kommentar melden} other {Das melden}}"
+    "title": "{target, select, event {Dieses Event melden} place {Diesen Ort melden} event_review {Diese Bewertung melden} place_review {Diese Bewertung melden} user_review {Diese Bewertung melden} user {Dieses Profil melden} organizer {Diesen Veranstalter melden} highlight {Dieses Highlight melden} message {Diese Nachricht melden} conversation {Diese Unterhaltung melden} spotlight {Dieses Spotlight melden} story {Diese Story melden} content_comment {Diesen Kommentar melden} shop {Diesen Shop melden} shop_product {Diesen Artikel melden} other {Das melden}}"
   },
   "reviewSort": {
     "helpful": "Am hilfreichsten",

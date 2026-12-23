@@ -1,6 +1,13 @@
 export { createApiClient, ApiTransportError } from "./client";
 export type { ApiClient, ApiClientOptions } from "./client";
 export type {
+  ShopBrowseQuery,
+  ShopCheckoutBody,
+  ShopPaymentStart,
+  ShopResult,
+  ShopSellerActionBody,
+} from "./types";
+export type {
   AddBankPayoutBody,
   AddMobileMoneyPayoutBody,
   AddMomoWalletBody,

@@ -10,6 +10,7 @@ import {
 import type { Database } from "@abonten/types/database.types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { tr } from "../i18n/requestLocale";
+import { getSupabaseServiceClient } from "../supabase/serviceClient";
 
 // Post-auth body of the user-facing "Report this content" action. Shared
 // verbatim by the web submitReport Server Action and the mobile
@@ -62,7 +63,9 @@ type TargetTableName =
   | "message"
   | "conversation"
   | "content_post"
-  | "content_comment";
+  | "content_comment"
+  | "shop"
+  | "shop_product";
 
 const TARGET_TABLE: Record<
   ReportTargetType,
@@ -86,7 +89,43 @@ const TARGET_TABLE: Record<
   spotlight: { table: "content_post", idColumn: "id" },
   story: { table: "content_post", idColumn: "id" },
   content_comment: { table: "content_comment", idColumn: "id" },
+  // Shops and their items have no client access at all (service role
+  // only), so these two are looked up by shopTargetVisible below instead.
+  shop: { table: "shop", idColumn: "id" },
+  shop_product: { table: "shop_product", idColumn: "id" },
 };
+
+/**
+ * A shop or shop item a buyer can see: not closed or archived, not removed
+ * by staff. Read with the service role (the tables have no client grants);
+ * only a yes/no leaves this function.
+ */
+async function shopTargetVisible(
+  targetType: "shop" | "shop_product",
+  targetId: string,
+): Promise<boolean | null> {
+  const svc = getSupabaseServiceClient();
+  if (targetType === "shop") {
+    const { data, error } = await svc
+      .from("shop")
+      .select("id")
+      .eq("id", targetId)
+      .neq("status", "closed")
+      .neq("moderation_state", "removed")
+      .maybeSingle();
+    if (error) return null;
+    return !!data;
+  }
+  const { data, error } = await svc
+    .from("shop_product")
+    .select("id")
+    .eq("id", targetId)
+    .neq("status", "archived")
+    .neq("moderation_state", "removed")
+    .maybeSingle();
+  if (error) return null;
+  return !!data;
+}
 
 function seedPriority(category: ReportCategory): ReportPriority {
   return HIGH_PRIORITY_CATEGORIES.includes(category) ? "high" : "normal";
@@ -118,11 +157,18 @@ export async function submitReportCore(
 
   // 3. target must exist
   const map = TARGET_TABLE[targetType];
-  const { data: targetRow, error: targetErr } = await supabase
-    .from(map.table)
-    .select(map.idColumn)
-    .eq(map.idColumn, targetId)
-    .maybeSingle();
+  const { data: targetRow, error: targetErr } =
+    targetType === "shop" || targetType === "shop_product"
+      ? await shopTargetVisible(targetType, targetId).then((visible) => ({
+          data: visible ? { id: targetId } : null,
+          error:
+            visible === null ? { message: "shop target lookup failed" } : null,
+        }))
+      : await supabase
+          .from(map.table)
+          .select(map.idColumn)
+          .eq(map.idColumn, targetId)
+          .maybeSingle();
 
   if (targetErr) {
     logger.error(

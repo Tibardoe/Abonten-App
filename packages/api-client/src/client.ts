@@ -26,6 +26,25 @@ import type {
   SearchResults,
   SearchSuggestionsResponse,
 } from "@abonten/types/searchType";
+import type {
+  ShopBuyerOrder,
+  ShopInsights,
+  ShopManage,
+  ShopOrderHistoryEntry,
+  ShopOrderPage,
+  ShopPage,
+  ShopProductDetail,
+  ShopProductManage,
+  ShopProductPage,
+  ShopProductSaveInput,
+  ShopProductView,
+  ShopProgram,
+  ShopPublic,
+  ShopQuote,
+  ShopSaveInput,
+  ShopSellerHome,
+  ShopSellerOrder,
+} from "@abonten/types/shopType";
 import type { ShowcaseWall } from "@abonten/types/showcaseType";
 import type { InviteTarget, TeamRoleCode } from "@abonten/types/teamType";
 import type { SendTicketTarget } from "@abonten/types/ticketTransferType";
@@ -34,6 +53,13 @@ import type {
   WeeklyProgram,
   WeeklyTeaser,
 } from "@abonten/types/weeklyType";
+import type {
+  ShopBrowseQuery,
+  ShopCheckoutBody,
+  ShopPaymentStart,
+  ShopResult,
+  ShopSellerActionBody,
+} from "./types";
 import type {
   AcceptTeamTermsResult,
   AcceptTicketTransferResult,
@@ -3217,6 +3243,228 @@ export function createApiClient(options: ApiClientOptions) {
           "/api/mobile/ticket-plans/balance",
           { method: "GET", auth: true },
         );
+      },
+    },
+    /**
+     * The Shop (docs/architecture/shop.md): places and organizers sell
+     * items; buyers order for pickup (with a 6-digit code) or the seller's
+     * own delivery and pay through the usual providers, confirmed through
+     * `payments.verify`. Browsing works signed out. Seller calls act for
+     * the account chosen in "Managing as". Ships switched off:
+     * `program().data.enabled` says whether to show it.
+     */
+    shop: {
+      program() {
+        return request<ShopResult<ShopProgram>>("/api/mobile/shop/program", {
+          method: "GET",
+          auth: true,
+        });
+      },
+      products(query: ShopBrowseQuery = {}) {
+        const qs = new URLSearchParams();
+        for (const [key, value] of Object.entries(query)) {
+          if (value !== null && value !== undefined && value !== "") {
+            qs.set(key, String(value));
+          }
+        }
+        const tail = qs.toString();
+        return request<ShopResult<ShopProductPage>>(
+          `/api/mobile/shop/products${tail ? `?${tail}` : ""}`,
+          { method: "GET", auth: true },
+        );
+      },
+      product(productId: string) {
+        return request<ShopResult<ShopProductDetail>>(
+          `/api/mobile/shop/products/${encodeURIComponent(productId)}`,
+          { method: "GET", auth: true },
+        );
+      },
+      page(slug: string, cursor?: string | null) {
+        const qs = cursor ? `?cursor=${encodeURIComponent(cursor)}` : "";
+        return request<ShopResult<ShopPage>>(
+          `/api/mobile/shop/shops/${encodeURIComponent(slug)}${qs}`,
+          { method: "GET", auth: true },
+        );
+      },
+      /** A place's Shop tab; data null when it has nothing to show. */
+      place(placeId: string) {
+        return request<ShopResult<ShopPage | null>>(
+          `/api/mobile/shop/places/${encodeURIComponent(placeId)}`,
+          { method: "GET", auth: true },
+        );
+      },
+      /** An event's Extras, picked up at the event. */
+      eventExtras(eventId: string) {
+        return request<
+          ShopResult<{ items: ShopProductView[]; shops: ShopPublic[] }>
+        >(`/api/mobile/shop/events/${encodeURIComponent(eventId)}`, {
+          method: "GET",
+          auth: true,
+        });
+      },
+      quote(body: Pick<ShopCheckoutBody, "shopId" | "lines" | "fulfilment">) {
+        return request<ShopResult<ShopQuote>>("/api/mobile/shop/quote", {
+          method: "POST",
+          body,
+          auth: true,
+        });
+      },
+      /** Places the order and starts its payment (like `checkout.attempt`). */
+      placeOrder(body: ShopCheckoutBody) {
+        return request<ShopResult<ShopPaymentStart>>(
+          "/api/mobile/shop/orders",
+          {
+            method: "POST",
+            body,
+            auth: true,
+            timeoutMs: 25_000,
+          },
+        );
+      },
+      orders(cursor?: string | null) {
+        const qs = cursor ? `?cursor=${encodeURIComponent(cursor)}` : "";
+        return request<ShopResult<ShopOrderPage<ShopBuyerOrder>>>(
+          `/api/mobile/shop/orders${qs}`,
+          { method: "GET", auth: true },
+        );
+      },
+      order(code: string) {
+        return request<ShopResult<ShopBuyerOrder>>(
+          `/api/mobile/shop/orders/${encodeURIComponent(code)}`,
+          { method: "GET", auth: true },
+        );
+      },
+      payOrder(
+        code: string,
+        body: { paymentMethodId?: string | null; method?: string | null },
+      ) {
+        return request<ShopResult<ShopPaymentStart>>(
+          `/api/mobile/shop/orders/${encodeURIComponent(code)}/pay`,
+          { method: "POST", body, auth: true, timeoutMs: 25_000 },
+        );
+      },
+      cancelOrder(code: string) {
+        return request<ShopResult<ShopBuyerOrder>>(
+          `/api/mobile/shop/orders/${encodeURIComponent(code)}/cancel`,
+          { method: "POST", auth: true },
+        );
+      },
+      reportProblem(code: string, note: string) {
+        return request<ShopResult<ShopBuyerOrder>>(
+          `/api/mobile/shop/orders/${encodeURIComponent(code)}/problem`,
+          { method: "POST", body: { note }, auth: true },
+        );
+      },
+      /** The seller's side, for the account acting ("Managing as"). */
+      manage: {
+        home() {
+          return request<ShopResult<ShopSellerHome>>(
+            "/api/mobile/shop/manage",
+            {
+              method: "GET",
+              auth: true,
+            },
+          );
+        },
+        shop(shopId: string) {
+          return request<ShopResult<ShopManage>>(
+            `/api/mobile/shop/manage/shops/${encodeURIComponent(shopId)}`,
+            { method: "GET", auth: true },
+          );
+        },
+        /** Opens a shop (no shopId) or saves its details. */
+        saveShop(body: ShopSaveInput & { shopId?: string | null }) {
+          return request<ShopResult<ShopManage>>(
+            "/api/mobile/shop/manage/shops",
+            {
+              method: "POST",
+              body,
+              auth: true,
+            },
+          );
+        },
+        setStatus(shopId: string, status: "open" | "paused" | "closed") {
+          return request<ShopResult<ShopManage>>(
+            `/api/mobile/shop/manage/shops/${encodeURIComponent(shopId)}/status`,
+            { method: "POST", body: { status }, auth: true },
+          );
+        },
+        products(shopId: string) {
+          return request<ShopResult<ShopProductManage[]>>(
+            `/api/mobile/shop/manage/shops/${encodeURIComponent(shopId)}/products`,
+            { method: "GET", auth: true },
+          );
+        },
+        /** Adds an item (no productId) or saves one. */
+        saveProduct(
+          shopId: string,
+          body: ShopProductSaveInput & { productId?: string | null },
+        ) {
+          return request<ShopResult<ShopProductManage>>(
+            `/api/mobile/shop/manage/shops/${encodeURIComponent(shopId)}/products`,
+            { method: "POST", body, auth: true },
+          );
+        },
+        reorderProducts(shopId: string, productIds: string[]) {
+          return request<ShopResult<{ count: number }>>(
+            `/api/mobile/shop/manage/shops/${encodeURIComponent(shopId)}/products/order`,
+            { method: "POST", body: { productIds }, auth: true },
+          );
+        },
+        setProductStatus(
+          productId: string,
+          status: "active" | "hidden" | "archived",
+        ) {
+          return request<ShopResult<{ productId: string; status: string }>>(
+            `/api/mobile/shop/manage/products/${encodeURIComponent(productId)}/status`,
+            { method: "POST", body: { status }, auth: true },
+          );
+        },
+        /** The orders a buyer's 6-digit pickup code opens. */
+        pickup(shopId: string, pickupCode: string) {
+          return request<ShopResult<ShopSellerOrder[]>>(
+            `/api/mobile/shop/manage/shops/${encodeURIComponent(shopId)}/pickup`,
+            { method: "POST", body: { pickupCode }, auth: true },
+          );
+        },
+        insights(shopId: string, days?: number) {
+          const qs = days ? `?days=${days}` : "";
+          return request<ShopResult<ShopInsights>>(
+            `/api/mobile/shop/manage/shops/${encodeURIComponent(shopId)}/insights${qs}`,
+            { method: "GET", auth: true },
+          );
+        },
+        orders(
+          query: {
+            shopId?: string | null;
+            view?: "open" | "done" | "all";
+            cursor?: string | null;
+          } = {},
+        ) {
+          const qs = new URLSearchParams();
+          if (query.shopId) qs.set("shopId", query.shopId);
+          if (query.view) qs.set("view", query.view);
+          if (query.cursor) qs.set("cursor", query.cursor);
+          const tail = qs.toString();
+          return request<ShopResult<ShopOrderPage<ShopSellerOrder>>>(
+            `/api/mobile/shop/manage/orders${tail ? `?${tail}` : ""}`,
+            { method: "GET", auth: true },
+          );
+        },
+        order(code: string) {
+          return request<
+            ShopResult<ShopSellerOrder & { history: ShopOrderHistoryEntry[] }>
+          >(`/api/mobile/shop/manage/orders/${encodeURIComponent(code)}`, {
+            method: "GET",
+            auth: true,
+          });
+        },
+        act(code: string, body: ShopSellerActionBody) {
+          return request<ShopResult<ShopSellerOrder>>(
+            `/api/mobile/shop/manage/orders/${encodeURIComponent(code)}/action`,
+            { method: "POST", body, auth: true },
+          );
+        },
       },
     },
     /**

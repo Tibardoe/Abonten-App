@@ -1268,7 +1268,7 @@
       "spam": "Spam"
     },
     "thanks": "Gracias — nuestro equipo revisará esta denuncia.",
-    "title": "{target, select, event {Denunciar este evento} place {Denunciar este lugar} event_review {Denunciar esta reseña} place_review {Denunciar esta reseña} user_review {Denunciar esta reseña} user {Denunciar este perfil} organizer {Denunciar a este organizador} highlight {Denunciar este destacado} message {Denunciar este mensaje} conversation {Denunciar esta conversación} spotlight {Denunciar este Spotlight} story {Denunciar esta Story} content_comment {Denunciar este comentario} other {Denunciar esto}}"
+    "title": "{target, select, event {Denunciar este evento} place {Denunciar este lugar} event_review {Denunciar esta reseña} place_review {Denunciar esta reseña} user_review {Denunciar esta reseña} user {Denunciar este perfil} organizer {Denunciar a este organizador} highlight {Denunciar este destacado} message {Denunciar este mensaje} conversation {Denunciar esta conversación} spotlight {Denunciar este Spotlight} story {Denunciar esta Story} content_comment {Denunciar este comentario} shop {Denunciar esta tienda} shop_product {Denunciar este artículo} other {Denunciar esto}}"
   },
   "reviewSort": {
     "helpful": "Más útiles",

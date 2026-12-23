@@ -115,6 +115,9 @@ export const ADMIN_PERMISSION_KEYS: AdminPermissionKey[] = [
   "social.manage",
   "showcase.view",
   "showcase.edit",
+  "shop.view",
+  "shop.review",
+  "shop.manage",
 ];
 
 const MODERATOR: AdminPermissionKey[] = [
@@ -151,6 +154,8 @@ const MODERATOR: AdminPermissionKey[] = [
   "social.manage",
   "showcase.view",
   "showcase.edit",
+  "shop.view",
+  "shop.review",
 ];
 
 const FINANCE_ADMIN: AdminPermissionKey[] = [
@@ -186,6 +191,8 @@ const FINANCE_ADMIN: AdminPermissionKey[] = [
   "plans.configure",
   "transfers.view",
   "transfers.configure",
+  "shop.view",
+  "shop.manage",
 ];
 
 const SUPPORT_ADMIN: AdminPermissionKey[] = [
@@ -215,6 +222,7 @@ const SUPPORT_ADMIN: AdminPermissionKey[] = [
   "transfers.view",
   "teams.view",
   "showcase.view",
+  "shop.view",
 ];
 
 const ANALYST: AdminPermissionKey[] = [
@@ -375,6 +383,7 @@ export const STEP_UP_PERMISSIONS: AdminPermissionKey[] = [
   "plans.configure",
   "transfers.configure",
   "teams.configure",
+  "shop.manage",
   "teams.manage",
 ];
 

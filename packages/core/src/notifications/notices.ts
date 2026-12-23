@@ -254,6 +254,31 @@ export const NOTICES: Record<string, NoticeTemplate> = {
   payout_failed: n("payout_failed"),
   payout_cancelled: n("payout_cancelled"),
   payout_reversed: n("payout_reversed"),
+  // The Shop (services): to the buyer…
+  shop_purchase_paid: n("shop_purchase_paid"),
+  shop_purchase_accepted: n("shop_purchase_accepted"),
+  shop_purchase_ready: n("shop_purchase_ready"),
+  shop_purchase_on_the_way: n("shop_purchase_on_the_way"),
+  shop_purchase_completed: n("shop_purchase_completed"),
+  shop_purchase_cancelled: n("shop_purchase_cancelled"),
+  shop_purchase_refunded: n("shop_purchase_refunded"),
+  shop_purchase_refund_problem: n("shop_purchase_refund_problem"),
+  // …and to the seller (a team's members by role: orders.fulfil for orders,
+  // shop.manage for products)
+  shop_order_new: n("shop_order_new"),
+  shop_order_cancelled_by_buyer: n("shop_order_cancelled_by_buyer"),
+  shop_order_not_accepted: n("shop_order_not_accepted"),
+  shop_order_cancelled_by_staff: n("shop_order_cancelled_by_staff"),
+  shop_order_problem: n("shop_order_problem"),
+  shop_order_problem_resolved: n("shop_order_problem_resolved"),
+  shop_product_approved: n("shop_product_approved"),
+  shop_product_rejected: {
+    title: "notices.shop_product_rejected.title",
+    literalBody: "reason",
+  },
+  // Written by the database (migration 20261222100000): shop sales ready
+  // to withdraw once an order's 48 hours have passed.
+  payout_shop_funds_ready: n("payout_shop_funds_ready"),
   // Invited promoters (services, X33/X36): to the promoter
   promoter_added: n("promoter_added"),
   promoter_removed: n("promoter_removed"),

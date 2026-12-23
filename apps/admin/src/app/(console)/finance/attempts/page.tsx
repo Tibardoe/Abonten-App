@@ -36,6 +36,7 @@ const PURPOSE: Record<PaymentAttemptListItem["purpose"], string> = {
   event_promotion: "Event promotion",
   place_promotion: "Place promotion",
   spotlight_promotion: "Spotlight promotion",
+  shop_order: "Shop order",
   other: "Other",
 };
 

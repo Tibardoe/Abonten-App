@@ -151,6 +151,20 @@ function targetFromData(
       // the account it is about (the team's for a member's copy, the
       // person's own otherwise; see manageAsNoticeTeam).
       return "/(app)/organizer/finance";
+    case "shop_purchase":
+      // The buyer's order: its page (code, status, pickup code).
+      return data.orderCode
+        ? `/(app)/orders/${data.orderCode}`
+        : "/(app)/orders";
+    case "shop_sale":
+      // The seller's order (a team member's copy switches "Managing as"
+      // to the team first; see manageAsNoticeTeam).
+      return data.orderCode
+        ? `/(app)/organizer/shop/orders/${data.orderCode}`
+        : "/(app)/organizer/shop";
+    case "shop_product":
+      // An item approved or turned down at its first check.
+      return "/(app)/organizer/shop?tab=products";
     case "team":
       // A request to delete the team, or a request stopped, or an Owner
       // given another role: the team's own page, where Owners approve or

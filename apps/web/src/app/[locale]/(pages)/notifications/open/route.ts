@@ -1,6 +1,7 @@
 import { createClient } from "@/config/supabase/server";
 import { ACTING_TEAM_COOKIE } from "@/utils/teamActor";
 import { logger } from "@abonten/core/logger";
+import { opensAsOwnAccount } from "@abonten/core/notifications/ownAccountNotice";
 import { markNotificationReadFor } from "@abonten/services/notifications/notificationsQuery";
 import { getSupabaseServiceClient } from "@abonten/services/supabase/serviceClient";
 import { listActingTeams } from "@abonten/services/teams/actingAccount";
@@ -20,8 +21,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // A copy of a team's notice (data.team_id: a reward email, a push about the
 // team) also switches "Managing as" to that team, when the person still is
 // one of its members, so the page opens the team's account, not their own.
-// A person's own money notice (data.kind "payout", no team) switches back
-// to their own account, so it never opens a team's Finances.
+// A person's own money or shop notice (opensAsOwnAccount, no team) switches
+// back to their own account, so it never opens a team's Finances or shop.
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const id = url.searchParams.get("id") ?? "";
@@ -45,7 +46,7 @@ export async function GET(req: Request) {
           .maybeSingle();
         const data = row?.data as { team_id?: unknown; kind?: unknown } | null;
         const team = data?.team_id;
-        if (!team && data?.kind === "payout") ownMoney = true;
+        if (!team && opensAsOwnAccount(data?.kind)) ownMoney = true;
         if (typeof team === "string" && UUID.test(team)) {
           const teams = await listActingTeams(
             getSupabaseServiceClient(),

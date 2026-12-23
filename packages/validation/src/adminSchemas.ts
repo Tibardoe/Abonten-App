@@ -85,6 +85,8 @@ export const moderationActionSchema = z.object({
     "spotlight",
     "story",
     "content_comment",
+    "shop",
+    "shop_product",
   ]),
   targetId: z.string().uuid(),
   action: z.enum([

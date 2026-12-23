@@ -45,7 +45,7 @@ export default function PendingEarningsList() {
         <div className="space-y-2">
           {rows.map((row) => (
             <div
-              key={`${row.event_id}-${row.currency}`}
+              key={`${row.event_id ?? `shop:${row.event_title}`}-${row.currency}`}
               className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card text-card-foreground p-4"
             >
               <div>
@@ -59,12 +59,21 @@ export default function PendingEarningsList() {
                 <p className="font-semibold text-sm">
                   {formatMoney(row.currency, row.amount, { locale })}
                 </p>
-                <Link
-                  href={`/manage/events/${row.event_id}?tab=insights`}
-                  className="text-xs font-medium text-primary hover:underline"
-                >
-                  {t("viewEvent")}
-                </Link>
+                {row.event_id ? (
+                  <Link
+                    href={`/manage/events/${row.event_id}?tab=insights`}
+                    className="text-xs font-medium text-primary hover:underline"
+                  >
+                    {t("viewEvent")}
+                  </Link>
+                ) : (
+                  <Link
+                    href="/manage/shop"
+                    className="text-xs font-medium text-primary hover:underline"
+                  >
+                    {t("viewShop")}
+                  </Link>
+                )}
               </div>
             </div>
           ))}

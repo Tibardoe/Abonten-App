@@ -294,7 +294,8 @@ export type UploadSignatureKind =
   | "event_flyer"
   | "event_photo"
   | "event_review_photo"
-  | "place_review_photo";
+  | "place_review_photo"
+  | "shop_photo";
 
 export type CloudinarySignatureData = {
   timestamp: number;
@@ -2270,7 +2271,9 @@ export type SubmitReportBody = {
     | "conversation"
     | "spotlight"
     | "story"
-    | "content_comment";
+    | "content_comment"
+    | "shop"
+    | "shop_product";
   targetId: string;
   category:
     | "spam"
@@ -2954,3 +2957,65 @@ export type PayTicketPlanPartResult =
       status: 400 | 401 | 403 | 404 | 409 | 500 | 503;
       message: string;
     };
+
+// ── Shop (docs/architecture/shop.md) ────────────────────────────────
+
+/** Every /api/mobile/shop/** answer: the data, or a worded refusal. */
+export type ShopResult<T> =
+  | { status: 200; data: T; message?: string }
+  | {
+      status: 400 | 401 | 403 | 404 | 409 | 429 | 500 | 503;
+      message: string;
+      data?: undefined;
+    };
+
+/** An order placed or paid: the attempt and the provider's payment. */
+export type ShopPaymentStart = {
+  orderId: string;
+  code: string;
+  attemptId: string;
+  currency: string;
+  totalMinor: number;
+  payment: PaymentInit;
+};
+
+export type ShopBrowseQuery = {
+  shopId?: string | null;
+  eventId?: string | null;
+  category?: string | null;
+  query?: string | null;
+  lat?: number | null;
+  lng?: number | null;
+  countryCode?: string | null;
+  cursor?: string | null;
+  limit?: number;
+};
+
+export type ShopCheckoutBody = {
+  shopId: string;
+  lines: { productId: string; optionId?: string | null; quantity: number }[];
+  fulfilment: "pickup" | "delivery";
+  delivery?: { address: string; phone: string; note?: string | null } | null;
+  buyerNote?: string | null;
+  paymentMethodId?: string | null;
+  method?: string | null;
+};
+
+export type ShopSellerActionBody = {
+  action:
+    | "accept"
+    | "ready"
+    | "out_for_delivery"
+    | "complete"
+    | "decline"
+    | "cancel_seller";
+  reason?:
+    | "out_of_stock"
+    | "cannot_fulfil"
+    | "not_collected"
+    | "shop_closed"
+    | "other"
+    | null;
+  note?: string | null;
+  pickupCode?: string | null;
+};

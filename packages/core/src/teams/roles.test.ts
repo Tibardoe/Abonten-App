@@ -26,16 +26,21 @@ describe("team roles", () => {
       "bookings.manage",
       "attendees.view",
       "checkin.scan",
+      "shop.manage",
+      "orders.fulfil",
+      "announcements.post",
     ]);
     expect(teamRoleCapabilities("content")).toEqual([
       "messages.reply",
       "content.post",
       "reviews.reply",
+      "announcements.post",
     ]);
     expect(teamRoleCapabilities("door")).toEqual(["checkin.scan"]);
     expect(teamRoleCapabilities("front_desk")).toEqual([
       "bookings.manage",
       "visit.show",
+      "orders.fulfil",
     ]);
   });
 

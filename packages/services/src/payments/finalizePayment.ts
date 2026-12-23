@@ -34,6 +34,7 @@ import {
   getReservationForAttempt,
   releaseReservation,
 } from "../rewards/creditRedemptionCore";
+import { noticeShopOrderPaid } from "../shop/shopNotices";
 import { getSupabaseServiceClient } from "../supabase/serviceClient";
 import { endTicketPlan } from "../ticketPlans/ticketPlanLifecycle";
 import { noticePlanPartReceived } from "../ticketPlans/ticketPlanNotices";
@@ -164,6 +165,8 @@ type PaymentAttemptFullRow = {
   content_campaign_checkout_id: string | null;
   /** Set on a part of a Pay small small plan. */
   ticket_plan_id: string | null;
+  /** Set on the payment for a shop order (docs/architecture/shop.md). */
+  shop_order_id: string | null;
   transaction_id: string | null;
   metadata: Record<string, unknown> | null;
   updated_at: string;
@@ -193,7 +196,7 @@ export type FinalizeResult =
   | { status: "not_found" };
 
 const PAYMENT_ATTEMPT_FULL_SELECT =
-  "id, user_id, status, amount, currency, provider, country_code, provider_reference, payment_group_id, checkout_session_id, place_promotion_checkout_id, event_promotion_checkout_id, content_campaign_checkout_id, ticket_plan_id, transaction_id, metadata, updated_at";
+  "id, user_id, status, amount, currency, provider, country_code, provider_reference, payment_group_id, checkout_session_id, place_promotion_checkout_id, event_promotion_checkout_id, content_campaign_checkout_id, ticket_plan_id, shop_order_id, transaction_id, metadata, updated_at";
 
 function reservationTarget(
   attempt: PaymentAttemptFullRow,
@@ -647,6 +650,18 @@ export async function finalizePayment(
     });
   }
 
+  // A shop order is recorded by the database in one step (the transaction,
+  // the fee, the seller's sale, the order): nothing is issued here.
+  if (primary.shop_order_id) {
+    return recordShopPayment({
+      supabase,
+      primary,
+      verification,
+      provider: providerImpl,
+      account,
+    });
+  }
+
   return completeVerifiedPayment({
     supabase,
     primary,
@@ -820,6 +835,98 @@ async function recordPlanPart({
         `finalizePayment: plan ${result.plan_id} settlement is ${settled.status}; the ticket-plans job will finish it`,
       );
     }
+  }
+
+  return { status: "succeeded" };
+}
+
+/**
+ * A verified payment for a shop order (docs/architecture/shop.md). The
+ * database records it in one step (shop_order_record_payment): the
+ * transaction, the platform fee, the seller's sale and the order, while
+ * this request holds the attempt. Money for an order that closed meanwhile
+ * (expired, cancelled) or for another amount is refunded in full as an
+ * orphan capture. The seller and the buyer are told once, when recorded.
+ */
+async function recordShopPayment({
+  supabase,
+  primary,
+  verification,
+  provider,
+  account,
+}: {
+  supabase: SupabaseClient<Database>;
+  primary: PaymentAttemptFullRow;
+  verification: VerificationResult;
+  provider: PaymentProvider;
+  account: ProviderAccount;
+}): Promise<FinalizeResult> {
+  const fee =
+    verification.providerFee &&
+    verification.providerFee.currency === verification.amount.currency
+      ? verification.providerFee.amountMinor
+      : null;
+  const { data, error } = await supabase.rpc("shop_order_record_payment", {
+    p_attempt_id: primary.id,
+    p_amount_minor: verification.amount.amountMinor,
+    p_provider_fee_minor: fee,
+    p_provider_transaction_id: verification.providerTransactionId,
+    p_payer_email: verification.customerEmail ?? null,
+    p_settlement_currency: account.settlementCurrency,
+    p_gateway_response: (verification.raw ?? {}) as Json,
+    // The SQL takes null for each optional value; the generated types do
+    // not say so.
+  } as unknown as Database["public"]["Functions"]["shop_order_record_payment"]["Args"]);
+
+  if (error) {
+    logger.error(
+      `finalizePayment: shop payment ${primary.id} not recorded (${error.message})`,
+      paymentLogData(primary, "shop_payment_not_recorded"),
+    );
+    // The money is confirmed; recording it is retried by the next verify,
+    // webhook redelivery or reconcile sweep.
+    await supabase
+      .from("payment_attempt")
+      .update({ status: "pending", updated_at: new Date().toISOString() })
+      .eq("id", primary.id)
+      .eq("status", "processing");
+    return { status: "pending", message: tr("weReSortingOutThisPayment") };
+  }
+
+  const result = (data ?? {}) as {
+    outcome?: "recorded" | "already" | "closed" | "mismatch";
+    orderId?: string;
+    status?: string;
+    autoAccepted?: boolean;
+  };
+
+  if (result.outcome === "closed" || result.outcome === "mismatch") {
+    await supabase
+      .from("payment_attempt")
+      .update({
+        status: "failed",
+        failure_reason:
+          result.outcome === "closed"
+            ? "The order had closed when this payment arrived"
+            : "This payment did not match the order's total",
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", primary.id);
+    const refunded = await refundOrphanCapture({
+      provider,
+      account,
+      verification,
+      attempt: primary,
+      source: "verify",
+      reason: `shop order ${result.orderId}: ${result.outcome}`,
+    });
+    return refunded.status === "refund_requested"
+      ? { status: "failed", message: tr("shopOrderClosedBeforePayment") }
+      : { status: "pending", message: tr("weReSortingOutThisPayment") };
+  }
+
+  if (result.outcome === "recorded" && result.orderId) {
+    await noticeShopOrderPaid(result.orderId, !!result.autoAccepted);
   }
 
   return { status: "succeeded" };

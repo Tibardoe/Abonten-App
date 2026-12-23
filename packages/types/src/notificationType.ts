@@ -49,7 +49,13 @@ export type NotificationEntityKind =
    * The Monday note to listers ("Your listings had N views this week"):
    * routed by its link, the most viewed listing's manage page.
    */
-  | "listing_views";
+  | "listing_views"
+  /** A shop order the reader bought (opens it in Orders). */
+  | "shop_purchase"
+  /** A shop order to the seller (opens it in the shop's orders). */
+  | "shop_sale"
+  /** A product's first check (approved or not): opens the shop's products. */
+  | "shop_product";
 
 export type NotificationData = {
   kind?: NotificationEntityKind;
@@ -99,6 +105,11 @@ export type NotificationData = {
   planId?: string;
   /** With kind "ticket_transfer": the offer. */
   transferId?: string;
+  /** With kind "shop_purchase" / "shop_sale": the order's code. */
+  orderCode?: string;
+  /** With kind "shop_sale" / "shop_product": the shop. */
+  shopId?: string;
+  productId?: string;
   /** With kind "team": the team, and the invitation or member it is about. */
   teamId?: string;
   inviteId?: string;

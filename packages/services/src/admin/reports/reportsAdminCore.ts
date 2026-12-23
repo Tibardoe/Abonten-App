@@ -134,6 +134,16 @@ const TARGET_SNAPSHOT: Record<
     columns:
       "id, post_id, author_id, body, status, moderation_state, created_at",
   },
+  shop: {
+    table: "shop",
+    columns:
+      "id, account_id, place_id, name, slug, about, status, paused_reason, moderation_state, trusted_at, created_at",
+  },
+  shop_product: {
+    table: "shop_product",
+    columns:
+      "id, shop_id, name, description, category, price, currency, photos, status, review_state, moderation_state, created_at",
+  },
 };
 
 async function fetchTargetSnapshot(

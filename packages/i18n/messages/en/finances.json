@@ -38,7 +38,7 @@
   "finances": "Finances",
   "financesSection": "Finances section",
   "forEventsThatEndedIn": "+{formatCredit} for events that ended in {monthOf}",
-  "fundsBecomeAvailable48HoursAfter": "Funds become available 48 hours after each event ends, once settlement conditions are met.",
+  "fundsBecomeAvailable48HoursAfter": "Funds become available 48 hours after each event ends, or after each shop order is completed, once settlement conditions are met.",
   "line": {
     "payout": "Organizer payout",
     "payoutRelease": "Payout returned",
@@ -47,7 +47,9 @@
     "promoterCommissionReversal": "Promoter commission returned",
     "refund": "Refund",
     "refundRelease": "Refund reversed",
-    "ticketSale": "Ticket sale"
+    "ticketSale": "Ticket sale",
+    "shopSale": "Shop sale",
+    "shopRefund": "Shop refund"
   },
   "loadMore": "Load more",
   "loading": "Loading…",
@@ -101,7 +103,8 @@
     "pendingUntilTheEventSettles": "Pending until the event settles",
     "processed": "Processed",
     "processing": "Processing",
-    "successful": "Successful"
+    "successful": "Successful",
+    "pendingUntilTheOrderSettles": "Pending until the order settles"
   },
   "submitting": "Submitting…",
   "theFirstTimeOneOfYour": "The first time one of your events sells to {uniqueBuyers} different people, you get {formatCredit}.",
@@ -127,5 +130,6 @@
   "couldnTLoadYourPayouts": "Couldn't load your payouts.",
   "sending": "Sending…",
   "aNewCodeIsOnItsWay": "A new code is on its way.",
-  "weLlTextACodeToThis": "We'll text a code to this number to check it's right. The verified phone number on your account doesn't need one."
+  "weLlTextACodeToThis": "We'll text a code to this number to check it's right. The verified phone number on your account doesn't need one.",
+  "viewShop": "View shop"
 }
