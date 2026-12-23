@@ -8,6 +8,8 @@ import { isExploreTab } from "@/places/exploreTab";
 import ExploreTabs from "@/places/organisms/ExploreTabs";
 import PlacesTabContent from "@/places/organisms/PlacesTabContent";
 import AccountSetupReminder from "@/settings/organisms/AccountSetupReminder";
+import ExploreShopLink from "@/shop/buyer/molecules/ExploreShopLink";
+import SponsoredRow from "@/tools/organisms/SponsoredRow";
 import { geocodeAddress } from "@/utils/geocodeServerSide";
 import { indexedCityForSlug } from "@/utils/searchIndexing";
 import WeeklyTeaser from "@/weekly/organisms/WeeklyTeaser";
@@ -181,6 +183,15 @@ export default async function page({
       <Suspense fallback={null}>
         <WeeklyTeaser lat={lat ?? null} lng={lng ?? null} />
       </Suspense>
+
+      {/* Shop near this area, once the Shop is open to the visitor. */}
+      <Suspense fallback={null}>
+        <ExploreShopLink lat={lat ?? null} lng={lng ?? null} />
+      </Suspense>
+
+      {/* Boosted updates near this area, labelled Sponsored (hidden while
+          announcements are off for the visitor or none run here). */}
+      <SponsoredRow lat={lat ?? null} lng={lng ?? null} className="my-3" />
 
       <ExploreTabs
         initialTab={initialTab}

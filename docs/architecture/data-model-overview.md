@@ -4,8 +4,8 @@ purpose: Orientation to the ~175 tables — grouped by domain with the key relat
 audience: Engineering
 scope: supabase/migrations (source of truth: the baseline 20260810084821_remote_schema.sql plus dated migrations)
 status: Approved
-version: 1.3
-lastReviewed: 2026-10-21
+version: 1.4
+lastReviewed: 2026-12-23
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: no
@@ -54,6 +54,14 @@ Search reads generated `search_tsv` columns on `event`, `place`, `user_info`, `p
 ## Abonten Weekly
 
 `weekly_program_setting` (one row), `weekly_scope` (Ghana seeded; regional centre + radius), `weekly_edition` (one per scope per Monday, `version` for concurrency), `weekly_section`, `weekly_item` (polymorphic `subject_type` + `subject_id`, no foreign key; validity computed at read time). All service-role only. See [weekly-highlights.md](weekly-highlights.md).
+
+## The Shop
+
+`shop_program_setting` (one row: switches, audience, hold, accept window, settle hours, limits), `shop` (one per place or one of an account's own; currency and market fixed at opening; `trusted_at` after the first approved product), `shop_product` + `shop_product_option` (catalogue and menu: review state, moderation, stock), `shop_order` + `shop_order_item` (names and prices copied) + `shop_order_event` (append-only trace), `payout_ready_shop_order`. Money: `payment_attempt.shop_order_id`, transaction reason `Shop_Purchase`, ledger types `shop_sale` / `shop_refund` settled by `shop_order_settled()`. Service role only ([shop.md](shop.md)).
+
+## Business tools
+
+`tool_program_setting` (one row per tool), `page_link` / `page_faq` (owner: account, place or event), `announcement` + `announcement_delivery`, `tool_price_tier` + `tool_purchase` (boosts and featured shops; `payment_attempt.tool_purchase_id`, reason `Tool_Purchase`), `announcement_boost`, `shop_feature`, `event_waitlist` + `event_waitlist_state` + `event_waitlist_release`. Service role only ([business-tools.md](business-tools.md)).
 
 ## On Abonten showcase
 

@@ -4,8 +4,8 @@ import { Button, cn } from "@/components/ui";
 import { applyModeration } from "@/server/actions/moderation";
 import type {
   AdminPermissionKey,
-  ModeratableTargetType,
   ModerationState,
+  ReportModeratableTargetType,
 } from "@abonten/types/adminTypes";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -16,7 +16,10 @@ export function ContentActions({
   state,
   permissions,
 }: {
-  targetType: ModeratableTargetType;
+  // Also used outside the Content module (Admin › Tools › Updates hides and
+  // removes announcements with it), so any target the moderation action
+  // accepts.
+  targetType: ReportModeratableTargetType;
   targetId: string;
   state: ModerationState | null;
   permissions: AdminPermissionKey[];

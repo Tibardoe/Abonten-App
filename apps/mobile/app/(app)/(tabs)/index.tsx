@@ -51,6 +51,8 @@ import {
   useMarket,
 } from "@/features/markets/MarketProvider";
 import { useAreaCoverage } from "@/features/markets/useAreaCoverage";
+import { ShopExploreEntry } from "@/features/shop/buyer/ShopExploreEntry";
+import { SponsoredRow } from "@/features/tools/SponsoredRow";
 import { useQueryView } from "@/lib/useQueryView";
 import {
   eventCategoryLabel,
@@ -318,6 +320,8 @@ export default function Explore() {
               )
             }
           />
+          {/* Boosted updates near this area, labelled Sponsored. */}
+          <SponsoredRow location={coords} />
           <EventSliderRow
             title={t("happeningToday")}
             events={eventRows.happeningToday}
@@ -358,6 +362,7 @@ export default function Explore() {
           places={placeRows.openNow}
           onViewAll={() => openSection("place", "openNow", t("openNow"))}
         />
+        <SponsoredRow location={coords} />
         <PlaceSliderRow
           title={t("topRated")}
           places={placeRows.topRated}
@@ -419,6 +424,9 @@ export default function Explore() {
 
       {/* Signed-in, setup unfinished, not put away recently. */}
       <AccountSetupCard className="mx-4 mt-4" />
+
+      {/* The Shop, once it is on for this person. */}
+      <ShopExploreEntry className="mx-4 mt-4" />
 
       {activeChips.length > 0 ? (
         <View className="pt-4">

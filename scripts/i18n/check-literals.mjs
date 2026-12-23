@@ -198,6 +198,12 @@ const TARGETS = {
       /^(recordAdminAudit|recordAudit|audit\w*)$/,
       /^(Sentry|logger)\.\w+$/,
       /\.(startSpan|setTag|setContext|addBreadcrumb)$/,
+      // The body of a reconciliation incident, read by staff in the admin
+      // console (English, like the rest of it).
+      /^open\w*Incident$/,
+      // A mobile route's operation label ("GET shop.program"): it names the
+      // route in the logs, never shown to a person.
+      /^shopRoute(<[\s\S]*>)?\(\)$/,
     ],
   },
 };
@@ -652,8 +658,7 @@ function inNonTextPosition(node, sf) {
       p.operatorToken.kind,
     ) &&
     ONE_CAPITALISED.test((node.text ?? "").trim());
-  const nameExcuses =
-    !isSentence(node) && !isPhrase(node) && !isFallbackWord;
+  const nameExcuses = !isSentence(node) && !isPhrase(node) && !isFallbackWord;
   // imports, exports, types, directives
   for (let cur = p; cur; cur = cur.parent) {
     if (

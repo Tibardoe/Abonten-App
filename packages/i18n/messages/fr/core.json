@@ -1105,6 +1105,92 @@
     "team_deleted_by_staff": {
       "title": "Abonten a fermé {team}",
       "body": "L'équipe a été fermée après un examen, vous n'en faites donc plus partie. Votre propre compte n'est pas touché. Pour toute question, contactez le support Abonten."
+    },
+    "shop_purchase_paid": {
+      "title": "Commande {code} passée",
+      "body": "{autoAccepted, select, yes {{shop} l'a reçue et la prépare.} other {{shop} l'a reçue. Si elle n'est pas acceptée d'ici {deadline}, votre argent vous est rendu.}}"
+    },
+    "shop_purchase_accepted": {
+      "title": "{shop} a accepté votre commande",
+      "body": "Commande {code}. Abonten vous préviendra quand elle sera {fulfilment, select, delivery {en route} other {prête à retirer}}."
+    },
+    "shop_purchase_ready": {
+      "title": "Votre commande chez {shop} est prête",
+      "body": "Retirez la commande {code} et montrez votre code de retrait au vendeur."
+    },
+    "shop_purchase_on_the_way": {
+      "title": "Votre commande chez {shop} est en route",
+      "body": "La commande {code} est en cours de livraison."
+    },
+    "shop_purchase_completed": {
+      "title": "Commande {code} terminée",
+      "body": "Merci d'avoir acheté chez {shop}. Si quelque chose ne va pas, signalez-le dans Commandes d'ici {deadline}."
+    },
+    "shop_purchase_cancelled": {
+      "title": "La commande {code} a été annulée",
+      "body": "{reason, select, not_accepted {{shop} ne l'a pas acceptée à temps.} out_of_stock {{shop} n'avait plus un article que vous avez commandé.} buyer_changed_mind {Vous l'avez annulée.} problem_refund {Abonten l'a remboursée après votre signalement.} staff {Abonten l'a annulée.} other {{shop} l'a annulée.}} Le remboursement de {refund} est en cours."
+    },
+    "shop_purchase_refunded": {
+      "title": "Remboursement effectué : commande {code}",
+      "body": "Vous avez récupéré {refund}."
+    },
+    "shop_purchase_refund_problem": {
+      "title": "Le remboursement de votre commande {code} est retardé",
+      "body": "Il n'a pas encore pu être envoyé. Notre équipe règle la question avec le prestataire de paiement ; vous n'avez rien à faire."
+    },
+    "shop_order_new": {
+      "title": "Nouvelle commande {code} : {sale}",
+      "body": "{items, plural, one {# article} other {# articles}} {fulfilment, select, delivery {à livrer} other {à retirer}}. {autoAccepted, select, yes {Elle est acceptée : préparez-la.} other {Acceptez-la d'ici {deadline}, sinon elle sera annulée et remboursée.}}"
+    },
+    "shop_order_cancelled_by_buyer": {
+      "title": "La commande {code} a été annulée",
+      "body": "L'acheteur l'a annulée avant que vous ne l'acceptiez. Ses articles sont de nouveau en stock."
+    },
+    "shop_order_not_accepted": {
+      "title": "La commande {code} a été annulée",
+      "body": "Elle n'a pas été acceptée à temps, l'acheteur a donc été remboursé. Ses articles sont de nouveau en stock."
+    },
+    "shop_order_cancelled_by_staff": {
+      "title": "Abonten a annulé la commande {code}",
+      "body": "L'acheteur est remboursé et la vente est retirée de votre solde."
+    },
+    "shop_order_problem": {
+      "title": "L'acheteur a signalé un problème avec la commande {code}",
+      "body": "Abonten va l'examiner. L'argent de cette commande attend jusque-là."
+    },
+    "shop_order_problem_resolved": {
+      "title": "Le signalement sur la commande {code} est clos",
+      "body": "Abonten l'a examiné et la vente est maintenue."
+    },
+    "shop_product_approved": {
+      "title": "{product} est en ligne dans votre boutique",
+      "body": "Votre boutique a passé sa première vérification : désormais, les nouveaux produits s'affichent aussitôt."
+    },
+    "shop_product_rejected": {
+      "title": "{product} ne peut pas être mis en vente"
+    },
+    "payout_shop_funds_ready": {
+      "title": "{hasTeam, select, yes {{team} peut retirer {amount} de ventes en boutique} other {Vous pouvez retirer {amount} de ventes en boutique}}",
+      "body": "Provenant de {orders, plural, one {# commande} other {# commandes}} chez {shop}. {showTotal, select, yes {Le solde disponible est de {available}. } other {}}{hasAccount, select, yes {Demandez le versement dans Finances quand vous voulez.} other {Indiquez dans Finances où verser l'argent, puis demandez le versement.}}"
+    },
+    "announcement_posted": {
+      "title": "{name} a publié une nouvelle"
+    },
+    "waitlist_tickets_back": {
+      "title": "Des billets sont de retour pour {title}",
+      "body": "Les billets que vous attendiez sont de nouveau en vente. Ils partent au premier qui les achète."
+    },
+    "tool_boost_live": {
+      "title": "Votre nouvelle est boostée",
+      "body": "Les gens à proximité la voient dans Explorer jusqu’au {deadline}."
+    },
+    "tool_feature_live": {
+      "title": "{shop} est à la une",
+      "body": "Elle apparaît en haut de la Boutique jusqu’au {deadline}."
+    },
+    "tool_purchase_refunded": {
+      "title": "Remboursement effectué",
+      "body": "{kind, select, announcement_boost {Vous avez récupéré {amount} pour votre boost.} other {Vous avez récupéré {amount} pour la mise à la une de votre boutique.}}"
     }
   },
   "openStatus": {
@@ -1268,7 +1354,7 @@
       "spam": "Spam"
     },
     "thanks": "Merci — notre équipe va examiner ce signalement.",
-    "title": "{target, select, event {Signaler cet événement} place {Signaler ce lieu} event_review {Signaler cet avis} place_review {Signaler cet avis} user_review {Signaler cet avis} user {Signaler ce profil} organizer {Signaler cet organisateur} highlight {Signaler ce temps fort} message {Signaler ce message} conversation {Signaler cette conversation} spotlight {Signaler ce Spotlight} story {Signaler cette Story} content_comment {Signaler ce commentaire} shop {Signaler cette boutique} shop_product {Signaler cet article} other {Signaler ceci}}"
+    "title": "{target, select, event {Signaler cet événement} place {Signaler ce lieu} event_review {Signaler cet avis} place_review {Signaler cet avis} user_review {Signaler cet avis} user {Signaler ce profil} organizer {Signaler cet organisateur} highlight {Signaler ce temps fort} message {Signaler ce message} conversation {Signaler cette conversation} spotlight {Signaler ce Spotlight} story {Signaler cette Story} content_comment {Signaler ce commentaire} shop {Signaler cette boutique} shop_product {Signaler cet article} announcement {Signaler cette nouvelle} other {Signaler ceci}}"
   },
   "reviewSort": {
     "helpful": "Les plus utiles",

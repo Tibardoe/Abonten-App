@@ -69,7 +69,7 @@
   "role": "{role, select, owner {Inhaber} finance {Finanzen} manager {Verwaltung} content {Inhalte und Nachrichten} door {Einlass} front_desk {Empfang} other {Mitglied}}",
   "roleChangedToast": "Rolle geändert.",
   "roleDoesNotCover": "Deine Rolle in diesem Team deckt das nicht ab. Wechsle zu deinem eigenen Konto, um deines zu sehen.",
-  "roleHelp": "{role, select, owner {Alles, auch Mitglieder und das Auszahlungskonto.} finance {Auszahlungen, Erstattungen, Hervorhebungen und Geldberichte.} manager {Events, die Seite des Ortes, Promo-Codes und Buchungen.} content {Spotlight, Stories, Nachrichten und Antworten auf Bewertungen.} door {Tickets am Einlass scannen, sonst nichts.} front_desk {Buchungsanfragen und der Besuchs-QR.} other {}}",
+  "roleHelp": "{role, select, owner {Alles, auch Mitglieder und das Auszahlungskonto.} finance {Auszahlungen, Erstattungen, Hervorhebungen und Geldberichte.} manager {Events, die Seite des Ortes, der Shop und seine Bestellungen, Promo-Codes und Buchungen.} content {Spotlight, Stories, Neuigkeiten, Nachrichten und Antworten auf Bewertungen.} door {Tickets am Einlass scannen, sonst nichts.} front_desk {Buchungsanfragen, Shop-Bestellungen und der Besuchs-QR.} other {}}",
   "roleLabel": "Rolle",
   "save": "Speichern",
   "sendInvite": "Einladung senden",
@@ -180,7 +180,7 @@
     "note4": "Team-Konten öffnen sich für Unternehmen nach und nach. Abonten schaltet sie für dein Unternehmen frei, bevor du anfängst.",
     "getApp": "Hol dir die Abonten-App",
     "readHelp": "Hilfeseite zu Team-Konten lesen",
-    "roleBody": "{role, select, owner {Alles: Mitglieder und Rollen, das Profil des Teams, Auszahlungskonto und Auszahlungen, Erstattungen, Events, Orte, Einlass, Nachrichten und Verifizierung. Ein Team hat immer mindestens einen Inhaber.} finance {Einnahmen, Auszahlungen, Erstattungen und Finanzberichte sowie das Hervorheben der Events des Teams.} manager {Events, die Seite des Ortes, Ticketarten, Promo-Codes, Buchungen, die Gästeliste und der Einlass.} content {Nachrichten von Kunden, Spotlight-Videos und Stories sowie Antworten auf Bewertungen.} door {Tickets am Eingang scannen, sonst nichts. Sie sehen nie, wer kommt.} front_desk {Buchungsanfragen und der Besuchs-QR-Code des Ortes. Inhaber können sie auf einige Orte des Teams beschränken.} other {}}"
+    "roleBody": "{role, select, owner {Alles: Mitglieder und Rollen, das Profil des Teams, Auszahlungskonto und Auszahlungen, Erstattungen, Events, Orte, der Shop, Einlass, Nachrichten und Verifizierung. Ein Team hat immer mindestens einen Inhaber.} finance {Einnahmen, Auszahlungen, Erstattungen und Finanzberichte sowie das Hervorheben der Events des Teams.} manager {Events, die Seite des Ortes, Ticketarten, Promo-Codes, Buchungen, die Gästeliste, der Einlass, der Shop und seine Bestellungen sowie Neuigkeiten.} content {Nachrichten von Kunden, Spotlight-Videos und Stories, Neuigkeiten sowie Antworten auf Bewertungen.} door {Tickets am Eingang scannen, sonst nichts. Sie sehen nie, wer kommt.} front_desk {Buchungsanfragen, Shop-Bestellungen und der Besuchs-QR-Code des Ortes. Inhaber können sie auf einige Orte des Teams beschränken.} other {}}"
   },
   "editProfile": "Teamprofil bearbeiten",
   "profileTitle": "Teamprofil",

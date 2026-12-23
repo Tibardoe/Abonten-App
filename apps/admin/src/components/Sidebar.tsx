@@ -28,10 +28,12 @@ import {
   ShieldAlert,
   ShieldBan,
   ShieldCheck,
+  ShoppingBag,
   Store,
   Users,
   UsersRound,
   Wallet,
+  Wrench,
   X,
 } from "lucide-react";
 import Link from "next/link";
@@ -110,6 +112,18 @@ const ITEMS: Item[] = [
     permission: "events.view",
   },
   { href: "/places", label: "Places", icon: Store, permission: "places.view" },
+  {
+    href: "/shop",
+    label: "Shop",
+    icon: ShoppingBag,
+    permission: "shop.view",
+  },
+  {
+    href: "/tools",
+    label: "Tools",
+    icon: Wrench,
+    permission: "tools.view",
+  },
   {
     href: "/finance",
     label: "Finance",

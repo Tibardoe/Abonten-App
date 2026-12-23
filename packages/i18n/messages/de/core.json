@@ -1105,6 +1105,92 @@
     "team_deleted_by_staff": {
       "title": "Abonten hat {team} geschlossen",
       "body": "Das Team wurde nach einer Prüfung geschlossen, deshalb bist du nicht mehr darin. Dein eigenes Konto ist davon nicht betroffen. Bei Fragen wende dich an den Abonten-Support."
+    },
+    "shop_purchase_paid": {
+      "title": "Bestellung {code} ist aufgegeben",
+      "body": "{autoAccepted, select, yes {{shop} hat sie erhalten und macht sie fertig.} other {{shop} hat sie erhalten. Wenn sie nicht bis {deadline} angenommen wird, bekommst du dein Geld zurück.}}"
+    },
+    "shop_purchase_accepted": {
+      "title": "{shop} hat deine Bestellung angenommen",
+      "body": "Bestellung {code}. Abonten meldet sich, sobald sie {fulfilment, select, delivery {unterwegs} other {abholbereit}} ist."
+    },
+    "shop_purchase_ready": {
+      "title": "Deine Bestellung bei {shop} ist fertig",
+      "body": "Hol Bestellung {code} ab und zeig dem Verkäufer deinen Abholcode."
+    },
+    "shop_purchase_on_the_way": {
+      "title": "Deine Bestellung bei {shop} ist unterwegs",
+      "body": "Bestellung {code} wird gerade geliefert."
+    },
+    "shop_purchase_completed": {
+      "title": "Bestellung {code} ist abgeschlossen",
+      "body": "Danke für deinen Einkauf bei {shop}. Wenn etwas nicht stimmt, melde es bis {deadline} unter Bestellungen."
+    },
+    "shop_purchase_cancelled": {
+      "title": "Bestellung {code} wurde storniert",
+      "body": "{reason, select, not_accepted {{shop} hat sie nicht rechtzeitig angenommen.} out_of_stock {{shop} hatte etwas, das du bestellt hast, nicht mehr vorrätig.} buyer_changed_mind {Du hast sie storniert.} problem_refund {Abonten hat sie nach deiner Meldung erstattet.} staff {Abonten hat sie storniert.} other {{shop} hat sie storniert.}} {refund} ist auf dem Weg zurück zu dir."
+    },
+    "shop_purchase_refunded": {
+      "title": "Erstattung abgeschlossen: Bestellung {code}",
+      "body": "{refund} ist wieder bei dir."
+    },
+    "shop_purchase_refund_problem": {
+      "title": "Die Erstattung für Bestellung {code} verzögert sich",
+      "body": "Sie konnte noch nicht gesendet werden. Unser Team klärt das mit dem Zahlungsanbieter; du musst nichts tun."
+    },
+    "shop_order_new": {
+      "title": "Neue Bestellung {code}: {sale}",
+      "body": "{items, plural, one {# Artikel} other {# Artikel}} zur {fulfilment, select, delivery {Lieferung} other {Abholung}}. {autoAccepted, select, yes {Sie ist angenommen: Mach sie fertig.} other {Nimm sie bis {deadline} an, sonst wird sie storniert und erstattet.}}"
+    },
+    "shop_order_cancelled_by_buyer": {
+      "title": "Bestellung {code} wurde storniert",
+      "body": "Der Käufer hat sie storniert, bevor du sie angenommen hast. Ihre Artikel sind wieder vorrätig."
+    },
+    "shop_order_not_accepted": {
+      "title": "Bestellung {code} wurde storniert",
+      "body": "Sie wurde nicht rechtzeitig angenommen, deshalb hat der Käufer sein Geld zurückbekommen. Ihre Artikel sind wieder vorrätig."
+    },
+    "shop_order_cancelled_by_staff": {
+      "title": "Abonten hat Bestellung {code} storniert",
+      "body": "Der Käufer bekommt sein Geld zurück, und der Verkauf wird von deinem Guthaben abgezogen."
+    },
+    "shop_order_problem": {
+      "title": "Der Käufer hat ein Problem mit Bestellung {code} gemeldet",
+      "body": "Abonten sieht es sich an. Das Geld für diese Bestellung wartet bis dahin."
+    },
+    "shop_order_problem_resolved": {
+      "title": "Die Meldung zu Bestellung {code} ist geschlossen",
+      "body": "Abonten hat sie geprüft, und der Verkauf bleibt bestehen."
+    },
+    "shop_product_approved": {
+      "title": "{product} ist jetzt in deinem Shop online",
+      "body": "Dein Shop hat seine erste Prüfung bestanden: Ab jetzt erscheinen neue Produkte sofort."
+    },
+    "shop_product_rejected": {
+      "title": "{product} kann nicht angeboten werden"
+    },
+    "payout_shop_funds_ready": {
+      "title": "{hasTeam, select, yes {{team} kann sich {amount} aus Shop-Verkäufen auszahlen lassen} other {Du kannst dir {amount} aus Shop-Verkäufen auszahlen lassen}}",
+      "body": "Aus {orders, plural, one {# Bestellung} other {# Bestellungen}} bei {shop}. {showTotal, select, yes {Das verfügbare Guthaben beträgt {available}. } other {}}{hasAccount, select, yes {Fordere die Auszahlung jederzeit unter Finanzen an.} other {Gib unter Finanzen an, wohin das Geld gehen soll, und fordere dann die Auszahlung an.}}"
+    },
+    "announcement_posted": {
+      "title": "{name} hat eine Neuigkeit gepostet"
+    },
+    "waitlist_tickets_back": {
+      "title": "Wieder Tickets für {title}",
+      "body": "Die Tickets, auf die du gewartet hast, sind wieder im Verkauf. Wer zuerst kauft, bekommt sie."
+    },
+    "tool_boost_live": {
+      "title": "Deine Neuigkeit wird geboostet",
+      "body": "Leute in der Nähe sehen sie bis {deadline} unter Entdecken."
+    },
+    "tool_feature_live": {
+      "title": "{shop} wird hervorgehoben",
+      "body": "Der Shop steht bis {deadline} oben im Bereich Shop."
+    },
+    "tool_purchase_refunded": {
+      "title": "Erstattung abgeschlossen",
+      "body": "{kind, select, announcement_boost {{amount} für deinen Boost ist wieder bei dir.} other {{amount} für die Hervorhebung deines Shops ist wieder bei dir.}}"
     }
   },
   "openStatus": {
@@ -1268,7 +1354,7 @@
       "spam": "Spam"
     },
     "thanks": "Danke — unser Team prüft diese Meldung.",
-    "title": "{target, select, event {Dieses Event melden} place {Diesen Ort melden} event_review {Diese Bewertung melden} place_review {Diese Bewertung melden} user_review {Diese Bewertung melden} user {Dieses Profil melden} organizer {Diesen Veranstalter melden} highlight {Dieses Highlight melden} message {Diese Nachricht melden} conversation {Diese Unterhaltung melden} spotlight {Dieses Spotlight melden} story {Diese Story melden} content_comment {Diesen Kommentar melden} shop {Diesen Shop melden} shop_product {Diesen Artikel melden} other {Das melden}}"
+    "title": "{target, select, event {Dieses Event melden} place {Diesen Ort melden} event_review {Diese Bewertung melden} place_review {Diese Bewertung melden} user_review {Diese Bewertung melden} user {Dieses Profil melden} organizer {Diesen Veranstalter melden} highlight {Dieses Highlight melden} message {Diese Nachricht melden} conversation {Diese Unterhaltung melden} spotlight {Dieses Spotlight melden} story {Diese Story melden} content_comment {Diesen Kommentar melden} shop {Diesen Shop melden} shop_product {Diesen Artikel melden} announcement {Diese Neuigkeit melden} other {Das melden}}"
   },
   "reviewSort": {
     "helpful": "Am hilfreichsten",

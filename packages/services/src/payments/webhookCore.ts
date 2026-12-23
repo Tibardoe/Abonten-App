@@ -23,6 +23,7 @@ import { createNotificationCore } from "../notifications/createNotification";
 import { recordShopRefundOutcome } from "../shop/shopRefunds";
 import { getSupabaseServiceClient } from "../supabase/serviceClient";
 import { handlePlanPartRefundOutcome } from "../ticketPlans/ticketPlanRefunds";
+import { recordToolRefundOutcome } from "../tools/toolRefunds";
 import { type FinalizeResult, finalizePayment } from "./finalizePayment";
 import type { PaymentFulfillmentDeps } from "./fulfillmentDeps";
 import { markOrphanCaptureRefund } from "./orphanCapture";
@@ -251,6 +252,21 @@ async function handleRefundOutcome(
       detail: event.type === "refund.failed" ? event.detail : null,
     });
     return shop === "error"
+      ? {
+          status: WEBHOOK_ACK_RETRY,
+          body: { error: "Server error" },
+          settled: false,
+        }
+      : { status: WEBHOOK_ACK_OK, body: { received: true }, settled: true };
+  }
+  // A boost or a featured shop is refunded whole, like a shop order.
+  if (match?.reason === "Tool_Purchase") {
+    const tool = await recordToolRefundOutcome(supabase, {
+      transactionId: match.id as string,
+      outcome: event.type === "refund.processed" ? "processed" : "failed",
+      detail: event.type === "refund.failed" ? event.detail : null,
+    });
+    return tool === "error"
       ? {
           status: WEBHOOK_ACK_RETRY,
           body: { error: "Server error" },

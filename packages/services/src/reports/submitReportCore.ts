@@ -65,7 +65,8 @@ type TargetTableName =
   | "content_post"
   | "content_comment"
   | "shop"
-  | "shop_product";
+  | "shop_product"
+  | "announcement";
 
 const TARGET_TABLE: Record<
   ReportTargetType,
@@ -93,6 +94,8 @@ const TARGET_TABLE: Record<
   // only), so these two are looked up by shopTargetVisible below instead.
   shop: { table: "shop", idColumn: "id" },
   shop_product: { table: "shop_product", idColumn: "id" },
+  // Announcements have no client access either (shopTargetVisible).
+  announcement: { table: "announcement", idColumn: "id" },
 };
 
 /**
@@ -101,10 +104,21 @@ const TARGET_TABLE: Record<
  * only a yes/no leaves this function.
  */
 async function shopTargetVisible(
-  targetType: "shop" | "shop_product",
+  targetType: "shop" | "shop_product" | "announcement",
   targetId: string,
 ): Promise<boolean | null> {
   const svc = getSupabaseServiceClient();
+  if (targetType === "announcement") {
+    const { data, error } = await svc
+      .from("announcement")
+      .select("id")
+      .eq("id", targetId)
+      .eq("status", "published")
+      .neq("moderation_state", "removed")
+      .maybeSingle();
+    if (error) return null;
+    return !!data;
+  }
   if (targetType === "shop") {
     const { data, error } = await svc
       .from("shop")
@@ -158,11 +172,16 @@ export async function submitReportCore(
   // 3. target must exist
   const map = TARGET_TABLE[targetType];
   const { data: targetRow, error: targetErr } =
-    targetType === "shop" || targetType === "shop_product"
+    targetType === "shop" ||
+    targetType === "shop_product" ||
+    targetType === "announcement"
       ? await shopTargetVisible(targetType, targetId).then((visible) => ({
           data: visible ? { id: targetId } : null,
+          // Logged only (below), never shown to the reporter.
           error:
-            visible === null ? { message: "shop target lookup failed" } : null,
+            visible === null
+              ? new Error(`${targetType} visibility check failed`)
+              : null,
         }))
       : await supabase
           .from(map.table)

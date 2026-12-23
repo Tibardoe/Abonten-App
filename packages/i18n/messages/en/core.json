@@ -1243,6 +1243,25 @@
     "payout_shop_funds_ready": {
       "title": "{hasTeam, select, yes {{amount} of shop sales for {team} is ready to withdraw} other {{amount} of shop sales is ready to withdraw}}",
       "body": "From {orders, plural, one {# order} other {# orders}} at {shop}. {showTotal, select, yes {The available balance is {available}. } other {}}{hasAccount, select, yes {Request it in Finances whenever you like.} other {Add where it should go in Finances, then request it.}}"
+    },
+    "announcement_posted": {
+      "title": "{name} posted an update"
+    },
+    "waitlist_tickets_back": {
+      "title": "Tickets are back for {title}",
+      "body": "Tickets you were waiting for are on sale again. They go to whoever buys first."
+    },
+    "tool_boost_live": {
+      "title": "Your update is boosted",
+      "body": "People nearby see it in Explore until {deadline}."
+    },
+    "tool_feature_live": {
+      "title": "{shop} is featured",
+      "body": "It shows at the top of Shop until {deadline}."
+    },
+    "tool_purchase_refunded": {
+      "title": "Refund complete",
+      "body": "{kind, select, announcement_boost {{amount} for your boost is back with you.} other {{amount} for featuring your shop is back with you.}}"
     }
   },
   "noticeWords": {
@@ -1277,7 +1296,7 @@
       "impersonation": "Impersonation",
       "other": "Other"
     },
-    "title": "{target, select, event {Report this event} place {Report this place} event_review {Report this review} place_review {Report this review} user_review {Report this review} user {Report this profile} organizer {Report this organizer} highlight {Report this highlight} message {Report this message} conversation {Report this conversation} spotlight {Report this Spotlight} story {Report this Story} content_comment {Report this comment} shop {Report this shop} shop_product {Report this item} other {Report this}}",
+    "title": "{target, select, event {Report this event} place {Report this place} event_review {Report this review} place_review {Report this review} user_review {Report this review} user {Report this profile} organizer {Report this organizer} highlight {Report this highlight} message {Report this message} conversation {Report this conversation} spotlight {Report this Spotlight} story {Report this Story} content_comment {Report this comment} shop {Report this shop} shop_product {Report this item} announcement {Report this update} other {Report this}}",
     "thanks": "Thank you — our team will review this report."
   },
   "fieldOpsEligibility": {

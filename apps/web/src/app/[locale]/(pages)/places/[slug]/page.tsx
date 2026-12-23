@@ -24,8 +24,11 @@ import PlaceWebsiteLink from "@/places/molecules/PlaceWebsiteLink";
 import PlaceActionButtons from "@/places/organisms/PlaceActionButtons";
 import { loadReviewPreview } from "@/reviews/loadReviews";
 import ReviewsPreview from "@/reviews/organisms/ReviewsPreview";
+import PlaceShopSection from "@/shop/buyer/organisms/PlaceShopSection";
 import FollowButton from "@/spotlight/molecules/FollowButton";
 import PublisherSpotlightGrid from "@/spotlight/organisms/PublisherSpotlightGrid";
+import PageExtrasSection from "@/tools/organisms/PageExtrasSection";
+import UpdatesSection from "@/tools/organisms/UpdatesSection";
 import { cityAt, isIndexedAccount } from "@/utils/searchIndexing";
 import VerifiedBadgePopover from "@/verification/molecules/VerifiedBadgePopover";
 import { APP_STORE_LISTINGS } from "@abonten/core/brand/qrLinks";
@@ -410,6 +413,10 @@ export default async function page({
               </p>
             </div>
 
+            {/* What the place told its followers lately (hidden while
+                announcements are off for the visitor or there are none) */}
+            <UpdatesSection placeId={place.id} />
+
             {/* Opening Hours */}
             <div className="bg-card text-card-foreground rounded-xl p-4 md:p-6 shadow-sm">
               <h2 className="text-lg md:text-xl font-semibold mb-3 md:mb-4 text-card-foreground">
@@ -490,6 +497,13 @@ export default async function page({
                 </div>
               </div>
             )}
+
+            {/* Shop or menu (hidden while off for the visitor or empty) */}
+            <PlaceShopSection placeId={place.id} />
+
+            {/* The place's links and common questions (hidden while the
+                tool is off for the visitor or there are none) */}
+            <PageExtrasSection ownerKind="place" ownerId={place.id} />
 
             {/* Photos */}
             {galleryPhotos.length > 0 && (

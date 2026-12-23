@@ -4,8 +4,8 @@ purpose: Explain the Abonten admin console (admin.abontenhub.com) — signing in
 audience: Abonten staff with admin access; the founder; engineers supporting them
 scope: apps/admin, the admin service layer in packages/services/src/admin, the RBAC tables
 status: Approved
-version: 1.5
-lastReviewed: 2026-11-21
+version: 1.6
+lastReviewed: 2026-12-23
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: no
@@ -49,6 +49,8 @@ The live matrix is the `admin_role_permission` table (editable in Admin Settings
 | Abonten Weekly | `weekly.view` | [weekly.md](weekly.md) |
 | Social | `social.view` | [social.md](social.md) |
 | Showcase | `showcase.view` | [showcase.md](showcase.md) |
+| Shop | `shop.view` | [shop.md](shop.md) |
+| Tools | `tools.view` | [tools.md](tools.md) |
 | Safety | `safety.view` | [safety.md](safety.md) |
 | Identity | `identity.view` | [identity.md](identity.md) |
 | Pay small small | `plans.view` | [ticket-plans.md](ticket-plans.md) |

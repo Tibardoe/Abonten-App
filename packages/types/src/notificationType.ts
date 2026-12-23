@@ -55,7 +55,14 @@ export type NotificationEntityKind =
   /** A shop order to the seller (opens it in the shop's orders). */
   | "shop_sale"
   /** A product's first check (approved or not): opens the shop's products. */
-  | "shop_product";
+  | "shop_product"
+  /**
+   * An update from an organizer or place the reader follows (written by the
+   * database): opens the page it was posted on (placeId, else accountId).
+   */
+  | "announcement"
+  /** A boost or a featured shop the reader paid for: opens Tools. */
+  | "tool_purchase";
 
 export type NotificationData = {
   kind?: NotificationEntityKind;
@@ -110,6 +117,11 @@ export type NotificationData = {
   /** With kind "shop_sale" / "shop_product": the shop. */
   shopId?: string;
   productId?: string;
+  /** With kind "announcement": the update and who posted it. */
+  announcementId?: string;
+  accountId?: string;
+  /** With kind "tool_purchase": the purchase. */
+  purchaseId?: string;
   /** With kind "team": the team, and the invitation or member it is about. */
   teamId?: string;
   inviteId?: string;

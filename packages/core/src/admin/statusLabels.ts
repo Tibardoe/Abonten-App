@@ -646,6 +646,7 @@ const REPORT_TARGET_LABELS: Record<string, string> = {
   message: "Message",
   shop: "Shop",
   shop_product: "Shop item",
+  announcement: "Update to followers",
 };
 
 export function reportTargetLabel(targetType: string): string {

@@ -348,6 +348,7 @@ export type OrderRow = {
     image_version: string | null;
     pickup_address: string | null;
     pickup_instructions: string | null;
+    timezone: string | null;
   } | null;
   event: { title: string | null } | null;
   items: {
@@ -364,7 +365,7 @@ export type OrderRow = {
 };
 
 export const ORDER_COLUMNS =
-  "id, code, shop_id, seller_account_id, buyer_id, status, fulfilment, event_id, delivery_address, delivery_phone, delivery_note, buyer_note, buyer_name, currency, subtotal, delivery_fee, service_fee, total, pickup_code, expires_at, paid_at, accept_by, accepted_at, ready_at, out_for_delivery_at, completed_at, settles_at, cancelled_at, cancelled_by, cancel_reason, cancel_note, refund_status, problem_reported_at, problem_resolved_at, problem_resolution, created_at, shop:shop_id(name, slug, place_id, image_public_id, image_version, pickup_address, pickup_instructions), event:event_id(title), items:shop_order_item(id, product_id, option_id, name, option_name, photo, unit_price, quantity, line_total)";
+  "id, code, shop_id, seller_account_id, buyer_id, status, fulfilment, event_id, delivery_address, delivery_phone, delivery_note, buyer_note, buyer_name, currency, subtotal, delivery_fee, service_fee, total, pickup_code, expires_at, paid_at, accept_by, accepted_at, ready_at, out_for_delivery_at, completed_at, settles_at, cancelled_at, cancelled_by, cancel_reason, cancel_note, refund_status, problem_reported_at, problem_resolved_at, problem_resolution, created_at, shop:shop_id(name, slug, place_id, image_public_id, image_version, pickup_address, pickup_instructions, timezone), event:event_id(title), items:shop_order_item(id, product_id, option_id, name, option_name, photo, unit_price, quantity, line_total)";
 
 export function orderViewFrom(row: OrderRow): ShopOrderView {
   const currency = row.currency.trim();
@@ -393,6 +394,8 @@ export function orderViewFrom(row: OrderRow): ShopOrderView {
     fulfilment: row.fulfilment as ShopFulfilment,
     eventId: row.event_id,
     eventTitle: row.event?.title ?? null,
+    // The shop's zone: times on the order are read there.
+    timezone: row.shop?.timezone ?? "UTC",
     currency,
     subtotalMinor: minor(row.subtotal, currency),
     deliveryFeeMinor: minor(row.delivery_fee, currency),

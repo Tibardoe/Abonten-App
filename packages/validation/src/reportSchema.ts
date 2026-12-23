@@ -25,6 +25,7 @@ const TARGET_TYPES = [
   "content_comment",
   "shop",
   "shop_product",
+  "announcement",
 ] as const satisfies readonly ReportTargetType[];
 
 const CATEGORIES = [

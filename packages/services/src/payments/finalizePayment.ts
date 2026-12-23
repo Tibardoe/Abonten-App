@@ -38,6 +38,7 @@ import { noticeShopOrderPaid } from "../shop/shopNotices";
 import { getSupabaseServiceClient } from "../supabase/serviceClient";
 import { endTicketPlan } from "../ticketPlans/ticketPlanLifecycle";
 import { noticePlanPartReceived } from "../ticketPlans/ticketPlanNotices";
+import { noticeToolPurchaseLive } from "../tools/toolNotices";
 import type { PaymentFulfillmentDeps } from "./fulfillmentDeps";
 import { refundOrphanCapture } from "./orphanCapture";
 import { NoProviderError, resolveProviderAccount } from "./providers/registry";
@@ -167,6 +168,8 @@ type PaymentAttemptFullRow = {
   ticket_plan_id: string | null;
   /** Set on the payment for a shop order (docs/architecture/shop.md). */
   shop_order_id: string | null;
+  /** Set on a boost or a featured shop (docs/architecture/business-tools.md). */
+  tool_purchase_id: string | null;
   transaction_id: string | null;
   metadata: Record<string, unknown> | null;
   updated_at: string;
@@ -196,7 +199,7 @@ export type FinalizeResult =
   | { status: "not_found" };
 
 const PAYMENT_ATTEMPT_FULL_SELECT =
-  "id, user_id, status, amount, currency, provider, country_code, provider_reference, payment_group_id, checkout_session_id, place_promotion_checkout_id, event_promotion_checkout_id, content_campaign_checkout_id, ticket_plan_id, shop_order_id, transaction_id, metadata, updated_at";
+  "id, user_id, status, amount, currency, provider, country_code, provider_reference, payment_group_id, checkout_session_id, place_promotion_checkout_id, event_promotion_checkout_id, content_campaign_checkout_id, ticket_plan_id, shop_order_id, tool_purchase_id, transaction_id, metadata, updated_at";
 
 function reservationTarget(
   attempt: PaymentAttemptFullRow,
@@ -662,6 +665,18 @@ export async function finalizePayment(
     });
   }
 
+  // A boost or a featured shop: the database records the payment and opens
+  // the window in one step.
+  if (primary.tool_purchase_id) {
+    return recordToolPayment({
+      supabase,
+      primary,
+      verification,
+      provider: providerImpl,
+      account,
+    });
+  }
+
   return completeVerifiedPayment({
     supabase,
     primary,
@@ -927,6 +942,92 @@ async function recordShopPayment({
 
   if (result.outcome === "recorded" && result.orderId) {
     await noticeShopOrderPaid(result.orderId, !!result.autoAccepted);
+  }
+
+  return { status: "succeeded" };
+}
+
+/**
+ * A verified payment for a business tool (an announcement boost, a featured
+ * shop): tool_purchase_record_payment writes the transaction and opens the
+ * window (after any window already bought). Money for a purchase that
+ * closed meanwhile, or whose subject was taken down, is refunded in full.
+ */
+async function recordToolPayment({
+  supabase,
+  primary,
+  verification,
+  provider,
+  account,
+}: {
+  supabase: SupabaseClient<Database>;
+  primary: PaymentAttemptFullRow;
+  verification: VerificationResult;
+  provider: PaymentProvider;
+  account: ProviderAccount;
+}): Promise<FinalizeResult> {
+  const fee =
+    verification.providerFee &&
+    verification.providerFee.currency === verification.amount.currency
+      ? verification.providerFee.amountMinor
+      : null;
+  const { data, error } = await supabase.rpc("tool_purchase_record_payment", {
+    p_attempt_id: primary.id,
+    p_amount_minor: verification.amount.amountMinor,
+    p_provider_fee_minor: fee,
+    p_provider_transaction_id: verification.providerTransactionId,
+    p_payer_email: verification.customerEmail ?? null,
+    p_settlement_currency: account.settlementCurrency,
+    p_gateway_response: (verification.raw ?? {}) as Json,
+    // The SQL takes null for each optional value; the generated types do
+    // not say so.
+  } as unknown as Database["public"]["Functions"]["tool_purchase_record_payment"]["Args"]);
+
+  if (error) {
+    logger.error(
+      `finalizePayment: tool payment ${primary.id} not recorded (${error.message})`,
+      paymentLogData(primary, "tool_payment_not_recorded"),
+    );
+    await supabase
+      .from("payment_attempt")
+      .update({ status: "pending", updated_at: new Date().toISOString() })
+      .eq("id", primary.id)
+      .eq("status", "processing");
+    return { status: "pending", message: tr("weReSortingOutThisPayment") };
+  }
+
+  const result = (data ?? {}) as {
+    outcome?: "recorded" | "already" | "closed" | "mismatch";
+    purchaseId?: string;
+  };
+
+  if (result.outcome === "closed" || result.outcome === "mismatch") {
+    await supabase
+      .from("payment_attempt")
+      .update({
+        status: "failed",
+        failure_reason:
+          result.outcome === "closed"
+            ? "The purchase had closed when this payment arrived"
+            : "This payment did not match the purchase's price",
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", primary.id);
+    const refunded = await refundOrphanCapture({
+      provider,
+      account,
+      verification,
+      attempt: primary,
+      source: "verify",
+      reason: `tool purchase ${result.purchaseId}: ${result.outcome}`,
+    });
+    return refunded.status === "refund_requested"
+      ? { status: "failed", message: tr("toolPurchaseClosedBeforePayment") }
+      : { status: "pending", message: tr("weReSortingOutThisPayment") };
+  }
+
+  if (result.outcome === "recorded" && result.purchaseId) {
+    await noticeToolPurchaseLive(result.purchaseId);
   }
 
   return { status: "succeeded" };

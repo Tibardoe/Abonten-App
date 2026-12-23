@@ -43,6 +43,9 @@ import {
   logEventShare,
   useReferralCode,
 } from "@/features/rewards/useReferralCode";
+import { EventExtrasSection } from "@/features/shop/buyer/EventExtrasSection";
+import { PageFaqSection } from "@/features/tools/PageExtrasSections";
+import { WaitlistCard } from "@/features/tools/WaitlistCard";
 import { coordsFromLocation } from "@/lib/directions";
 import { isNotFoundError } from "@/lib/queryErrors";
 import { eventShareUrl } from "@/lib/share";
@@ -797,10 +800,14 @@ export default function EventDetailScreen() {
                 </AppText>
               </View>
             ) : soldOut ? (
-              <View className="items-center rounded-xl bg-muted px-4 py-3">
-                <AppText variant="muted" className="font-semibold">
-                  {t("soldOut")}
-                </AppText>
+              <View className="gap-3">
+                <View className="items-center rounded-xl bg-muted px-4 py-3">
+                  <AppText variant="muted" className="font-semibold">
+                    {t("soldOut")}
+                  </AppText>
+                </View>
+                {/* Told when tickets come back (business-tools.md). */}
+                <WaitlistCard eventId={event.id} />
               </View>
             ) : booking ? (
               <View className="gap-2 rounded-xl border border-border bg-card p-4">
@@ -863,6 +870,12 @@ export default function EventDetailScreen() {
               </View>
             )}
           </View>
+
+          {/* Extras picked up at the event (docs/architecture/shop.md) */}
+          <EventExtrasSection eventId={event.id} />
+
+          {/* Questions people ask, set by the organizer (Tools › Your page) */}
+          <PageFaqSection ownerKind="event" ownerId={event.id} />
 
           {/* Reviews: a summary and the top few; "See all" opens the rest. */}
           <ReviewsPreviewSection subject={reviewSubject} />

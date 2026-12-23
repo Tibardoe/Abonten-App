@@ -53,7 +53,7 @@ import {
   shopPublicFrom,
 } from "./shopShared";
 
-// The seller's side of the Shop (docs/architecture/shop.md §3.1): a person
+// The seller's side of the Shop (docs/architecture/shop.md): a person
 // or a team (members by role: shop.manage for the shop and its products,
 // orders.fulfil for orders, checked by the transport's resolveActingAccount)
 // runs one shop of their own and one per place they own. Every write goes
@@ -204,24 +204,45 @@ export async function getSellerHomeCore(
     rows.map((r) => manageView(svc, r, program.sellingEnabled)),
   );
 
-  const { data: places, error: placeError } = await svc
-    .from("place")
-    .select("id, name, slug")
-    .eq("owner_id", actor.accountId)
-    .order("name", { ascending: true })
-    .limit(200);
+  const [{ data: places, error: placeError }, { data: account }] =
+    await Promise.all([
+      svc
+        .from("place")
+        .select("id, name, slug, country_code")
+        .eq("owner_id", actor.accountId)
+        .order("name", { ascending: true })
+        .limit(200),
+      svc
+        .from("user_info")
+        .select("country_code")
+        .eq("id", actor.accountId)
+        .maybeSingle(),
+    ]);
   if (placeError) return fail("places read failed", placeError.message);
   const withShop = new Set(rows.map((r) => r.place_id).filter(Boolean));
+  const open = (places ?? [])
+    .filter((p) => !withShop.has(p.id))
+    .filter((p) => !actor.placeIds || actorReachesPlace(actor, p.id));
+  // The currency a new shop will sell in, so the form can take its
+  // delivery fee in it before the shop exists (saveShopCore uses the same
+  // market rule).
+  const currencyOf = async (country: string | null | undefined) =>
+    (await getMarketOrDefault(country ?? null)).defaultCurrency;
   return {
     status: 200,
     data: {
       program,
       shops,
-      places: (places ?? [])
-        .filter((p) => !withShop.has(p.id))
-        .filter((p) => !actor.placeIds || actorReachesPlace(actor, p.id))
-        .map((p) => ({ id: p.id, name: p.name, slug: p.slug ?? null })),
+      places: await Promise.all(
+        open.map(async (p) => ({
+          id: p.id,
+          name: p.name,
+          slug: p.slug ?? null,
+          currency: await currencyOf(p.country_code),
+        })),
+      ),
       canOpenOwnShop: !actor.placeIds && !rows.some((r) => r.place_id === null),
+      ownShopCurrency: await currencyOf(account?.country_code),
     },
   };
 }

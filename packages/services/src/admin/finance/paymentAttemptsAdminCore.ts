@@ -57,6 +57,7 @@ type AttemptRow = {
   content_campaign_checkout_id: string | null;
   ticket_plan_id: string | null;
   shop_order_id: string | null;
+  tool_purchase_id: string | null;
   created_at: string;
   updated_at: string | null;
 };
@@ -68,6 +69,7 @@ function purposeOf(row: AttemptRow): PaymentAttemptListItem["purpose"] {
   if (row.place_promotion_checkout_id) return "place_promotion";
   if (row.content_campaign_checkout_id) return "spotlight_promotion";
   if (row.shop_order_id) return "shop_order";
+  if (row.tool_purchase_id) return "tool_purchase";
   return "other";
 }
 
@@ -105,7 +107,7 @@ export async function listPaymentAttemptsCore(
   let query = supabase
     .from("payment_attempt")
     .select(
-      "id, user_id, status, provider, provider_reference, amount, currency, failure_reason, metadata, transaction_id, checkout_session_id, event_promotion_checkout_id, place_promotion_checkout_id, content_campaign_checkout_id, ticket_plan_id, shop_order_id, created_at, updated_at",
+      "id, user_id, status, provider, provider_reference, amount, currency, failure_reason, metadata, transaction_id, checkout_session_id, event_promotion_checkout_id, place_promotion_checkout_id, content_campaign_checkout_id, ticket_plan_id, shop_order_id, tool_purchase_id, created_at, updated_at",
     )
     .order("created_at", { ascending: false })
     .order("id", { ascending: false })
@@ -165,37 +167,81 @@ export async function listPaymentAttemptsCore(
   const closedAttemptIds = page
     .filter((r) => r.status === "failed" || r.status === "cancelled")
     .map((r) => r.id);
-  const [people, checkouts, paidLater, lateCaptures] = await Promise.all([
-    userIds.length > 0
-      ? supabase
-          .from("user_info")
-          .select("id, username, full_name")
-          .in("id", userIds)
-      : Promise.resolve({ data: [], error: null }),
-    sessionIds.length > 0
-      ? supabase
-          .from("ticket_checkout")
-          .select("checkout_session_id, quantity, event:event_id(title)")
-          .in("checkout_session_id", sessionIds)
-      : Promise.resolve({ data: [], error: null }),
-    closedSessionIds.length > 0
-      ? supabase
-          .from("payment_attempt")
-          .select("checkout_session_id, created_at")
-          .in("checkout_session_id", closedSessionIds)
-          .in("status", ["succeeded", "refunded", "fulfillment_failed"])
-      : Promise.resolve({ data: [], error: null }),
-    closedAttemptIds.length > 0
-      ? supabase
-          .from("payment_orphan_capture")
-          .select("payment_attempt_id, status")
-          .in("payment_attempt_id", closedAttemptIds)
-      : Promise.resolve({ data: [], error: null }),
-  ]);
+  const shopOrderIds = [
+    ...new Set(
+      page.map((r) => r.shop_order_id).filter((x): x is string => !!x),
+    ),
+  ];
+  const toolPurchaseIds = [
+    ...new Set(
+      page.map((r) => r.tool_purchase_id).filter((x): x is string => !!x),
+    ),
+  ];
+  const [people, checkouts, paidLater, lateCaptures, shopOrders, toolBuys] =
+    await Promise.all([
+      userIds.length > 0
+        ? supabase
+            .from("user_info")
+            .select("id, username, full_name")
+            .in("id", userIds)
+        : Promise.resolve({ data: [], error: null }),
+      sessionIds.length > 0
+        ? supabase
+            .from("ticket_checkout")
+            .select("checkout_session_id, quantity, event:event_id(title)")
+            .in("checkout_session_id", sessionIds)
+        : Promise.resolve({ data: [], error: null }),
+      closedSessionIds.length > 0
+        ? supabase
+            .from("payment_attempt")
+            .select("checkout_session_id, created_at")
+            .in("checkout_session_id", closedSessionIds)
+            .in("status", ["succeeded", "refunded", "fulfillment_failed"])
+        : Promise.resolve({ data: [], error: null }),
+      closedAttemptIds.length > 0
+        ? supabase
+            .from("payment_orphan_capture")
+            .select("payment_attempt_id, status")
+            .in("payment_attempt_id", closedAttemptIds)
+        : Promise.resolve({ data: [], error: null }),
+      shopOrderIds.length > 0
+        ? supabase
+            .from("shop_order")
+            .select("id, code, shop:shop_id(name)")
+            .in("id", shopOrderIds)
+        : Promise.resolve({ data: [], error: null }),
+      toolPurchaseIds.length > 0
+        ? supabase
+            .from("tool_purchase")
+            .select("id, kind, days")
+            .in("id", toolPurchaseIds)
+        : Promise.resolve({ data: [], error: null }),
+    ]);
   if (people.error) return fail(people.error.message);
   if (checkouts.error) return fail(checkouts.error.message);
   if (paidLater.error) return fail(paidLater.error.message);
   if (lateCaptures.error) return fail(lateCaptures.error.message);
+  if (shopOrders.error) return fail(shopOrders.error.message);
+  if (toolBuys.error) return fail(toolBuys.error.message);
+  const shopOrderById = new Map(
+    (
+      (shopOrders.data ?? []) as unknown as {
+        id: string;
+        code: string;
+        shop: { name: string } | null;
+      }[]
+    ).map((o) => [o.id, o.shop?.name ? `${o.code} · ${o.shop.name}` : o.code]),
+  );
+  // Staff-facing English, like the rest of the console.
+  const TOOL_TITLE: Record<string, string> = {
+    announcement_boost: "Announcement boost",
+    shop_feature: "Featured shop",
+  };
+  const toolTitleById = new Map(
+    ((toolBuys.data ?? []) as { id: string; kind: string; days: number }[]).map(
+      (t) => [t.id, `${TOOL_TITLE[t.kind] ?? t.kind} · ${t.days} days`],
+    ),
+  );
   const lateCaptureByAttempt = new Map<string, string>();
   for (const c of (lateCaptures.data ?? []) as {
     payment_attempt_id: string | null;
@@ -257,7 +303,18 @@ export async function listPaymentAttemptsCore(
       method: typeof method === "string" ? method : null,
       mode: typeof mode === "string" ? mode : null,
       purpose: purposeOf(r),
-      orderTitle: order?.title ?? null,
+      orderTitle:
+        order?.title ??
+        (r.shop_order_id ? shopOrderById.get(r.shop_order_id) : undefined) ??
+        (r.tool_purchase_id
+          ? toolTitleById.get(r.tool_purchase_id)
+          : undefined) ??
+        null,
+      orderHref: r.shop_order_id
+        ? `/shop/orders/${r.shop_order_id}`
+        : r.tool_purchase_id
+          ? `/tools/purchases?id=${r.tool_purchase_id}`
+          : null,
       ticketCount: order?.tickets ?? null,
       buyerId: r.user_id,
       buyerUsername: person?.username ?? null,

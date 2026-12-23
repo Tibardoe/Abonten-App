@@ -38,7 +38,7 @@
   "finances": "Finanzas",
   "financesSection": "Sección de finanzas",
   "forEventsThatEndedIn": "+{formatCredit} por eventos que terminaron en {monthOf}",
-  "fundsBecomeAvailable48HoursAfter": "Los fondos están disponibles 48 horas después de que termine cada evento, cuando se cumplen las condiciones de liquidación.",
+  "fundsBecomeAvailable48HoursAfter": "Los fondos están disponibles 48 horas después de que termine cada evento o de que se complete cada pedido de la tienda, cuando se cumplen las condiciones de liquidación.",
   "line": {
     "payout": "Pago al organizador",
     "payoutRelease": "Pago devuelto",
@@ -47,7 +47,9 @@
     "promoterCommissionReversal": "Comisión de promotor devuelta",
     "refund": "Reembolso",
     "refundRelease": "Reembolso revertido",
-    "ticketSale": "Venta de entrada"
+    "ticketSale": "Venta de entrada",
+    "shopSale": "Venta de la tienda",
+    "shopRefund": "Reembolso de la tienda"
   },
   "loadMore": "Cargar más",
   "loading": "Cargando…",
@@ -101,7 +103,8 @@
     "pendingUntilTheEventSettles": "Pendiente hasta que se liquide el evento",
     "processed": "Procesado",
     "processing": "Procesando",
-    "successful": "Completado"
+    "successful": "Completado",
+    "pendingUntilTheOrderSettles": "Pendiente hasta que se liquide el pedido"
   },
   "submitting": "Enviando…",
   "theFirstTimeOneOfYour": "La primera vez que uno de tus eventos vende a {uniqueBuyers} personas distintas, recibes {formatCredit}.",
@@ -127,5 +130,6 @@
   "couldnTLoadYourPayouts": "No se pudieron cargar tus retiros.",
   "sending": "Enviando…",
   "aNewCodeIsOnItsWay": "Un nuevo código va de camino.",
-  "weLlTextACodeToThis": "Enviaremos un código por SMS a este número para comprobar que es correcto. El número verificado de tu cuenta no lo necesita."
+  "weLlTextACodeToThis": "Enviaremos un código por SMS a este número para comprobar que es correcto. El número verificado de tu cuenta no lo necesita.",
+  "viewShop": "Ver tienda"
 }

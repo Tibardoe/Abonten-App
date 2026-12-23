@@ -8,8 +8,10 @@ import { useOpenConversation } from "@/features/messaging/useOpenConversation";
 import { unregisterPushToken } from "@/features/notifications/usePushRegistration";
 import { useProfile } from "@/features/profile/useProfile";
 import { useRewardsProgram } from "@/features/rewards/useRewards";
-import { useIsOrganizer } from "@/features/roles/useRoles";
+import { useIsOrganizer, useIsPlaceOwner } from "@/features/roles/useRoles";
 import { useSafetyProgram } from "@/features/safety/useSafety";
+import { useMyShopOrders, useShopEnabled } from "@/features/shop/buyer/useShop";
+import { useActingTeams } from "@/features/teams/useTeams";
 import { useBalance } from "@/features/ticketPlans/useTicketPlans";
 import { isPlanOpen } from "@abonten/core/ticketPlans/rules";
 import {
@@ -54,8 +56,21 @@ export default function Account() {
   const { session, signOut } = useSession();
   const { data: profile } = useProfile();
   const isOrganizer = useIsOrganizer();
+  const isPlaceOwner = useIsPlaceOwner();
+  const actingTeams = useActingTeams();
+  // Tools serves events, places and teams alike: a place owner who hosts
+  // no events, or a team member, needs the way in too.
+  const showTools = isOrganizer || isPlaceOwner || actingTeams.teams.length > 0;
   const router = useRouter();
   const t = useTranslations("navigation");
+  const tShop = useTranslations("shopApp");
+  const tTools = useTranslations("toolsApp");
+  // Orders stay reachable after the Shop is switched off for someone who
+  // has some (the list is asked for only then).
+  const shopEnabled = useShopEnabled();
+  const shopOrders = useMyShopOrders(!!session && !shopEnabled);
+  const showOrders =
+    shopEnabled || (shopOrders.data?.pages[0]?.items.length ?? 0) > 0;
   const tSettings = useTranslations("settings");
   const listPadding = useTabBarListPadding();
   const openSupport = useOpenConversation();
@@ -194,6 +209,13 @@ export default function Account() {
               }
             />
           ) : null}
+          {showOrders ? (
+            <NavRow
+              icon="bag-handle-outline"
+              label={tShop("yourOrders")}
+              onPress={() => router.push("/(app)/orders")}
+            />
+          ) : null}
           <NavRow
             icon="swap-horizontal-outline"
             label={t("transactions")}
@@ -228,6 +250,13 @@ export default function Account() {
               icon="grid-outline"
               label={t("organizer")}
               onPress={() => router.push("/(app)/organizer")}
+            />
+          ) : null}
+          {showTools ? (
+            <NavRow
+              icon="construct-outline"
+              label={tTools("navEntry")}
+              onPress={() => router.push("/(app)/organizer/tools")}
             />
           ) : null}
           <NavRow

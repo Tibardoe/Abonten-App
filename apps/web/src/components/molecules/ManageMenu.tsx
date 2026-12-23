@@ -9,6 +9,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useSellerShopProgram } from "@/shop/seller/hooks/useSellerShopProgram";
 import { useContentProgram } from "@/spotlight/hooks/useContentProgram";
 import {
   useActingContext,
@@ -17,10 +18,13 @@ import {
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { GiPartyFlags } from "react-icons/gi";
 import {
+  IoBagHandleOutline,
   IoCalendarNumberOutline,
   IoCalendarOutline,
+  IoConstructOutline,
   IoPlayCircleOutline,
   IoStorefrontOutline,
 } from "react-icons/io5";
@@ -55,6 +59,8 @@ export default function ManageMenu({
 }: ManageMenuProps) {
   const t = useTranslations("navigation");
   const tt = useTranslations("teams");
+  const ts = useTranslations("shopSeller");
+  const tTools = useTranslations("tools");
   const pathname = usePathname();
   // "Managing as": the person's own account or one of their teams. With a
   // team chosen, the menu offers only what the person's role covers there;
@@ -90,6 +96,15 @@ export default function ManageMenu({
   const isDraftsActive = pathname.startsWith("/manage/drafts");
   const isBookingsActive = pathname.startsWith(`/user/${username}/bookings`);
   const isSpotlightActive = pathname.startsWith("/manage/spotlight");
+  const isShopActive = pathname.startsWith("/manage/shop");
+  const isToolsActive = pathname.startsWith("/tools");
+  // The Shop's programme is asked for only once the menu has been opened
+  // (or on the Shop's own pages), not on every page the header is on.
+  const [opened, setOpened] = useState(false);
+  const shopProgram = useSellerShopProgram(opened || isShopActive);
+  const showShop =
+    !!shopProgram.data?.enabled &&
+    (!team || acting.can("shop.manage", "orders.fulfil"));
   const { program } = useContentProgram();
   const showSpotlight =
     !team &&
@@ -104,12 +119,14 @@ export default function ManageMenu({
     isMyEventsActive ||
     isDraftsActive ||
     isBookingsActive ||
-    isSpotlightActive;
+    isSpotlightActive ||
+    isShopActive ||
+    isToolsActive;
 
   const itemClass = (active: boolean) => cn("gap-2", active && "text-primary");
 
   return (
-    <DropdownMenu>
+    <DropdownMenu onOpenChange={(open) => (open ? setOpened(true) : undefined)}>
       <DropdownMenuTrigger asChild>
         <button
           type="button"
@@ -161,6 +178,21 @@ export default function ManageMenu({
             <DropdownMenuSeparator />
           </>
         ) : null}
+
+        {/* Every tool the account being managed may use, in one place
+            (docs/architecture/business-tools.md). */}
+        <DropdownMenuItem asChild>
+          <Link
+            href="/tools"
+            onClick={onNavigate}
+            className={itemClass(isToolsActive)}
+          >
+            <IoConstructOutline className="text-lg" />
+            {tTools("nav.tools")}
+          </Link>
+        </DropdownMenuItem>
+
+        <DropdownMenuSeparator />
 
         {showMoney && (
           <>
@@ -225,6 +257,19 @@ export default function ManageMenu({
             >
               <IoStorefrontOutline className="text-lg" />
               {t("places")}
+            </Link>
+          </DropdownMenuItem>
+        )}
+
+        {showShop && (
+          <DropdownMenuItem asChild>
+            <Link
+              href="/manage/shop"
+              onClick={onNavigate}
+              className={itemClass(isShopActive)}
+            >
+              <IoBagHandleOutline className="text-lg" />
+              {ts("menu.shop")}
             </Link>
           </DropdownMenuItem>
         )}

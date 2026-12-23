@@ -1,5 +1,6 @@
 import PageHeader from "@/components/molecules/PageHeader";
 import ForYouList from "@/discovery/organisms/ForYouList";
+import SponsoredRow from "@/tools/organisms/SponsoredRow";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -22,6 +23,9 @@ export default function page() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <PageHeader title={t("forYou")} showBackButton />
+      {/* Boosted updates near the area last explored, labelled Sponsored
+          (hidden while announcements are off for the visitor). */}
+      <SponsoredRow />
       <ForYouList />
     </div>
   );

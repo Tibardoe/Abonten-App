@@ -297,6 +297,221 @@ export type Database = {
           },
         ]
       }
+      announcement: {
+        Row: {
+          account_id: string
+          body: string
+          country_code: string
+          created_at: string
+          deleted_at: string | null
+          expires_at: string
+          id: string
+          link_id: string | null
+          link_kind: string | null
+          moderated_at: string | null
+          moderated_by: string | null
+          moderation_reason: string | null
+          moderation_state: string
+          photo_public_id: string | null
+          photo_version: string | null
+          place_id: string | null
+          posted_by: string | null
+          pushed: number
+          recipients: number
+          status: string
+        }
+        Insert: {
+          account_id: string
+          body: string
+          country_code: string
+          created_at?: string
+          deleted_at?: string | null
+          expires_at: string
+          id?: string
+          link_id?: string | null
+          link_kind?: string | null
+          moderated_at?: string | null
+          moderated_by?: string | null
+          moderation_reason?: string | null
+          moderation_state?: string
+          photo_public_id?: string | null
+          photo_version?: string | null
+          place_id?: string | null
+          posted_by?: string | null
+          pushed?: number
+          recipients?: number
+          status?: string
+        }
+        Update: {
+          account_id?: string
+          body?: string
+          country_code?: string
+          created_at?: string
+          deleted_at?: string | null
+          expires_at?: string
+          id?: string
+          link_id?: string | null
+          link_kind?: string | null
+          moderated_at?: string | null
+          moderated_by?: string | null
+          moderation_reason?: string | null
+          moderation_state?: string
+          photo_public_id?: string | null
+          photo_version?: string | null
+          place_id?: string | null
+          posted_by?: string | null
+          pushed?: number
+          recipients?: number
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "announcement_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcement_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "announcement_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "place"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcement_posted_by_fkey"
+            columns: ["posted_by"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcement_posted_by_fkey"
+            columns: ["posted_by"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      announcement_boost: {
+        Row: {
+          announcement_id: string
+          center: unknown
+          clicks: number
+          country_code: string
+          created_at: string
+          ends_at: string
+          id: string
+          impressions: number
+          purchase_id: string
+          radius_km: number
+          starts_at: string
+        }
+        Insert: {
+          announcement_id: string
+          center?: unknown
+          clicks?: number
+          country_code: string
+          created_at?: string
+          ends_at: string
+          id?: string
+          impressions?: number
+          purchase_id: string
+          radius_km: number
+          starts_at: string
+        }
+        Update: {
+          announcement_id?: string
+          center?: unknown
+          clicks?: number
+          country_code?: string
+          created_at?: string
+          ends_at?: string
+          id?: string
+          impressions?: number
+          purchase_id?: string
+          radius_km?: number
+          starts_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "announcement_boost_announcement_id_fkey"
+            columns: ["announcement_id"]
+            isOneToOne: false
+            referencedRelation: "announcement"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcement_boost_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: true
+            referencedRelation: "tool_purchase"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      announcement_delivery: {
+        Row: {
+          announcement_id: string
+          created_at: string
+          notification_id: string | null
+          pushed: boolean
+          user_id: string
+        }
+        Insert: {
+          announcement_id: string
+          created_at?: string
+          notification_id?: string | null
+          pushed?: boolean
+          user_id: string
+        }
+        Update: {
+          announcement_id?: string
+          created_at?: string
+          notification_id?: string | null
+          pushed?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "announcement_delivery_announcement_id_fkey"
+            columns: ["announcement_id"]
+            isOneToOne: false
+            referencedRelation: "announcement"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcement_delivery_notification_id_fkey"
+            columns: ["notification_id"]
+            isOneToOne: false
+            referencedRelation: "notification"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcement_delivery_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcement_delivery_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       app_error_event: {
         Row: {
           app_version: string | null
@@ -4569,6 +4784,119 @@ export type Database = {
           },
         ]
       }
+      event_waitlist: {
+        Row: {
+          created_at: string
+          event_id: string
+          notified_at: string | null
+          notified_release: number | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          event_id: string
+          notified_at?: string | null
+          notified_release?: number | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          event_id?: string
+          notified_at?: string | null
+          notified_release?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_waitlist_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "event"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_waitlist_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_waitlist_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      event_waitlist_release: {
+        Row: {
+          done: boolean
+          early_people: number
+          early_until: string
+          event_id: string
+          id: number
+          released_at: string
+          told_early: number
+          told_rest: number | null
+        }
+        Insert: {
+          done?: boolean
+          early_people: number
+          early_until: string
+          event_id: string
+          id?: never
+          released_at?: string
+          told_early?: number
+          told_rest?: number | null
+        }
+        Update: {
+          done?: boolean
+          early_people?: number
+          early_until?: string
+          event_id?: string
+          id?: never
+          released_at?: string
+          told_early?: number
+          told_rest?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_waitlist_release_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "event"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_waitlist_state: {
+        Row: {
+          checked_at: string
+          event_id: string
+          sold_out: boolean
+        }
+        Insert: {
+          checked_at?: string
+          event_id: string
+          sold_out: boolean
+        }
+        Update: {
+          checked_at?: string
+          event_id?: string
+          sold_out?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_waitlist_state_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: true
+            referencedRelation: "event"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       exchange_rate: {
         Row: {
           base: string
@@ -8180,6 +8508,66 @@ export type Database = {
           },
         ]
       }
+      page_faq: {
+        Row: {
+          answer: string
+          created_at: string
+          id: string
+          owner_id: string
+          owner_kind: string
+          position: number
+          question: string
+        }
+        Insert: {
+          answer: string
+          created_at?: string
+          id?: string
+          owner_id: string
+          owner_kind: string
+          position?: number
+          question: string
+        }
+        Update: {
+          answer?: string
+          created_at?: string
+          id?: string
+          owner_id?: string
+          owner_kind?: string
+          position?: number
+          question?: string
+        }
+        Relationships: []
+      }
+      page_link: {
+        Row: {
+          created_at: string
+          id: string
+          label: string
+          owner_id: string
+          owner_kind: string
+          position: number
+          url: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          label: string
+          owner_id: string
+          owner_kind: string
+          position?: number
+          url: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          label?: string
+          owner_id?: string
+          owner_kind?: string
+          position?: number
+          url?: string
+        }
+        Relationships: []
+      }
       payment_attempt: {
         Row: {
           amount: number
@@ -8204,6 +8592,7 @@ export type Database = {
           status: string
           subscription_checkout_id: string | null
           ticket_plan_id: string | null
+          tool_purchase_id: string | null
           transaction_id: string | null
           updated_at: string
           user_id: string
@@ -8232,6 +8621,7 @@ export type Database = {
           status?: string
           subscription_checkout_id?: string | null
           ticket_plan_id?: string | null
+          tool_purchase_id?: string | null
           transaction_id?: string | null
           updated_at?: string
           user_id: string
@@ -8260,6 +8650,7 @@ export type Database = {
           status?: string
           subscription_checkout_id?: string | null
           ticket_plan_id?: string | null
+          tool_purchase_id?: string | null
           transaction_id?: string | null
           updated_at?: string
           user_id?: string
@@ -8320,6 +8711,13 @@ export type Database = {
             columns: ["ticket_plan_id"]
             isOneToOne: false
             referencedRelation: "ticket_plan"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_attempt_tool_purchase_id_fkey"
+            columns: ["tool_purchase_id"]
+            isOneToOne: false
+            referencedRelation: "tool_purchase"
             referencedColumns: ["id"]
           },
           {
@@ -13427,6 +13825,51 @@ export type Database = {
           },
         ]
       }
+      shop_feature: {
+        Row: {
+          created_at: string
+          ends_at: string
+          id: string
+          impressions: number
+          purchase_id: string
+          shop_id: string
+          starts_at: string
+        }
+        Insert: {
+          created_at?: string
+          ends_at: string
+          id?: string
+          impressions?: number
+          purchase_id: string
+          shop_id: string
+          starts_at: string
+        }
+        Update: {
+          created_at?: string
+          ends_at?: string
+          id?: string
+          impressions?: number
+          purchase_id?: string
+          shop_id?: string
+          starts_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shop_feature_purchase_id_fkey"
+            columns: ["purchase_id"]
+            isOneToOne: true
+            referencedRelation: "tool_purchase"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shop_feature_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shop"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       shop_order: {
         Row: {
           accept_by: string | null
@@ -15989,6 +16432,277 @@ export type Database = {
           },
         ]
       }
+      tool_price_tier: {
+        Row: {
+          country_code: string
+          currency: string
+          days: number
+          id: number
+          is_active: boolean
+          kind: string
+          price_minor: number
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          country_code: string
+          currency: string
+          days: number
+          id: number
+          is_active?: boolean
+          kind: string
+          price_minor: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          country_code?: string
+          currency?: string
+          days?: number
+          id?: number
+          is_active?: boolean
+          kind?: string
+          price_minor?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_price_tier_currency_fkey"
+            columns: ["currency"]
+            isOneToOne: false
+            referencedRelation: "currency"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "tool_price_tier_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_price_tier_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      tool_program_setting: {
+        Row: {
+          audience: string
+          beta_user_ids: string[]
+          config: Json
+          enabled: boolean
+          tool: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          audience?: string
+          beta_user_ids?: string[]
+          config?: Json
+          enabled?: boolean
+          tool: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          audience?: string
+          beta_user_ids?: string[]
+          config?: Json
+          enabled?: boolean
+          tool?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_program_setting_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_program_setting_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
+      tool_purchase: {
+        Row: {
+          account_id: string
+          amount: number
+          announcement_id: string | null
+          buyer_id: string
+          country_code: string
+          created_at: string
+          currency: string
+          days: number
+          ends_at: string | null
+          expires_at: string
+          id: string
+          kind: string
+          paid_at: string | null
+          platform: string | null
+          refund_attempts: number
+          refund_claimed_at: string | null
+          refund_failure: string | null
+          refund_reason: string | null
+          refund_status: string
+          refunded_at: string | null
+          refunded_by: string | null
+          shop_id: string | null
+          starts_at: string | null
+          status: string
+          tier_id: number
+          transaction_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          account_id: string
+          amount: number
+          announcement_id?: string | null
+          buyer_id: string
+          country_code: string
+          created_at?: string
+          currency: string
+          days: number
+          ends_at?: string | null
+          expires_at: string
+          id?: string
+          kind: string
+          paid_at?: string | null
+          platform?: string | null
+          refund_attempts?: number
+          refund_claimed_at?: string | null
+          refund_failure?: string | null
+          refund_reason?: string | null
+          refund_status?: string
+          refunded_at?: string | null
+          refunded_by?: string | null
+          shop_id?: string | null
+          starts_at?: string | null
+          status?: string
+          tier_id: number
+          transaction_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string
+          amount?: number
+          announcement_id?: string | null
+          buyer_id?: string
+          country_code?: string
+          created_at?: string
+          currency?: string
+          days?: number
+          ends_at?: string | null
+          expires_at?: string
+          id?: string
+          kind?: string
+          paid_at?: string | null
+          platform?: string | null
+          refund_attempts?: number
+          refund_claimed_at?: string | null
+          refund_failure?: string | null
+          refund_reason?: string | null
+          refund_status?: string
+          refunded_at?: string | null
+          refunded_by?: string | null
+          shop_id?: string | null
+          starts_at?: string | null
+          status?: string
+          tier_id?: number
+          transaction_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_purchase_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_purchase_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "tool_purchase_announcement_id_fkey"
+            columns: ["announcement_id"]
+            isOneToOne: false
+            referencedRelation: "announcement"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_purchase_buyer_id_fkey"
+            columns: ["buyer_id"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_purchase_buyer_id_fkey"
+            columns: ["buyer_id"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "tool_purchase_currency_fkey"
+            columns: ["currency"]
+            isOneToOne: false
+            referencedRelation: "currency"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "tool_purchase_refunded_by_fkey"
+            columns: ["refunded_by"]
+            isOneToOne: false
+            referencedRelation: "user_info"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_purchase_refunded_by_fkey"
+            columns: ["refunded_by"]
+            isOneToOne: false
+            referencedRelation: "user_profile_details"
+            referencedColumns: ["user_id"]
+          },
+          {
+            foreignKeyName: "tool_purchase_shop_id_fkey"
+            columns: ["shop_id"]
+            isOneToOne: false
+            referencedRelation: "shop"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_purchase_tier_id_fkey"
+            columns: ["tier_id"]
+            isOneToOne: false
+            referencedRelation: "tool_price_tier"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tool_purchase_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "transaction"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       transaction: {
         Row: {
           amount: number
@@ -17552,6 +18266,7 @@ export type Database = {
       }
       _deleted_account_cleanup: { Args: { p_account: string }; Returns: Json }
       _event_settles_at: { Args: { p_event_id: string }; Returns: string }
+      _event_sold_out: { Args: { p_event: string }; Returns: boolean }
       _fieldops_notify: {
         Args: {
           p_body: string
@@ -17988,6 +18703,42 @@ export type Database = {
         }
         Returns: Json
       }
+      announcement_boosts_near: {
+        Args: {
+          p_country: string
+          p_lat?: number
+          p_limit?: number
+          p_lng?: number
+        }
+        Returns: {
+          account_id: string
+          announcement_id: string
+          body: string
+          boost_id: string
+          created_at: string
+          ends_at: string
+          link_id: string
+          link_kind: string
+          photo_public_id: string
+          photo_version: string
+          place_id: string
+        }[]
+      }
+      announcement_publish: {
+        Args: {
+          p_account: string
+          p_actor: string
+          p_body: string
+          p_link_id: string
+          p_link_kind: string
+          p_page_link: string
+          p_photo_public_id: string
+          p_photo_version: string
+          p_place: string
+          p_publisher_name: string
+        }
+        Returns: Json
+      }
       anonymize_deleted_account: { Args: { p_user_id: string }; Returns: Json }
       apply_moderation_action: {
         Args: {
@@ -18036,6 +18787,11 @@ export type Database = {
         }
         Returns: undefined
       }
+      business_tools_count: {
+        Args: { p_ids: string[]; p_kind: string }
+        Returns: undefined
+      }
+      business_tools_tick: { Args: never; Returns: Json }
       calendar_zone: { Args: { p_zone: string }; Returns: string }
       cancel_event_and_release_tickets: {
         Args: { p_account?: string; p_event_id: string }
@@ -18672,6 +19428,23 @@ export type Database = {
       event_shared_capacity_left: {
         Args: { p_event_id: string }
         Returns: number
+      }
+      event_waitlist_dispatch: { Args: never; Returns: Json }
+      event_waitlist_join: {
+        Args: { p_event: string; p_user: string }
+        Returns: Json
+      }
+      event_waitlist_overview: {
+        Args: { p_events: string[] }
+        Returns: {
+          event_id: string
+          sold_out: boolean
+          waiting: number
+        }[]
+      }
+      event_waitlist_status: {
+        Args: { p_event: string; p_user: string }
+        Returns: Json
       }
       expire_stale_content_campaign_checkouts: {
         Args: never
@@ -20479,6 +21252,17 @@ export type Database = {
         }
         Returns: undefined
       }
+      page_extras_set: {
+        Args: {
+          p_faqs: Json
+          p_links: Json
+          p_max_faqs: number
+          p_max_links: number
+          p_owner_id: string
+          p_owner_kind: string
+        }
+        Returns: Json
+      }
       payout_alert_recipients: {
         Args: never
         Returns: {
@@ -21109,6 +21893,26 @@ export type Database = {
         }
         Returns: undefined
       }
+      shop_featured_list: {
+        Args: {
+          p_country: string
+          p_lat?: number
+          p_limit?: number
+          p_lng?: number
+        }
+        Returns: {
+          distance_km: number
+          ends_at: string
+          image_public_id: string
+          image_version: string
+          name: string
+          place_id: string
+          place_name: string
+          product_photos: Json
+          shop_id: string
+          slug: string
+        }[]
+      }
       shop_order_admin_refund: {
         Args: {
           p_action: string
@@ -21558,6 +22362,38 @@ export type Database = {
         Returns: {
           added: boolean
         }[]
+      }
+      tool_purchase_create: {
+        Args: {
+          p_account: string
+          p_buyer: string
+          p_kind: string
+          p_platform: string
+          p_subject: string
+          p_tier: number
+        }
+        Returns: Json
+      }
+      tool_purchase_expire_due: { Args: never; Returns: number }
+      tool_purchase_record_payment: {
+        Args: {
+          p_amount_minor: number
+          p_attempt_id: string
+          p_gateway_response: Json
+          p_payer_email: string
+          p_provider_fee_minor: number
+          p_provider_transaction_id: string
+          p_settlement_currency: string
+        }
+        Returns: Json
+      }
+      tool_purchase_refund_outcome: {
+        Args: { p_detail?: string; p_outcome: string; p_transaction_id: string }
+        Returns: Json
+      }
+      tool_purchase_refund_plan: {
+        Args: { p_actor: string; p_purchase: string; p_reason: string }
+        Returns: Json
       }
       user_block_set: {
         Args: { p_block?: boolean; p_blocked_id: string }

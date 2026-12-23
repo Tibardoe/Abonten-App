@@ -295,7 +295,8 @@ export type UploadSignatureKind =
   | "event_photo"
   | "event_review_photo"
   | "place_review_photo"
-  | "shop_photo";
+  | "shop_photo"
+  | "announcement_photo";
 
 export type CloudinarySignatureData = {
   timestamp: number;
@@ -2273,7 +2274,8 @@ export type SubmitReportBody = {
     | "story"
     | "content_comment"
     | "shop"
-    | "shop_product";
+    | "shop_product"
+    | "announcement";
   targetId: string;
   category:
     | "spam"
@@ -2977,6 +2979,23 @@ export type ShopPaymentStart = {
   currency: string;
   totalMinor: number;
   payment: PaymentInit;
+};
+
+/** A boost or a featured shop paid for: the attempt and the provider's payment. */
+export type ToolPaymentStart = {
+  purchaseId: string;
+  attemptId: string;
+  currency: string;
+  totalMinor: number;
+  payment: PaymentInit;
+};
+
+/** Where the reader is, for Sponsored cards and featured shops. */
+export type ToolNearQuery = {
+  countryCode?: string | null;
+  lat?: number | null;
+  lng?: number | null;
+  limit?: number | null;
 };
 
 export type ShopBrowseQuery = {

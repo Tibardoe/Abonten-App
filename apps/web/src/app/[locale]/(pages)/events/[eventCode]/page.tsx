@@ -26,7 +26,10 @@ import { languageAlternates } from "@/i18n/alternates";
 import { MessageSubjectButton } from "@/messaging/components/MessageSubjectButton";
 import { loadReviewPreview } from "@/reviews/loadReviews";
 import ReviewsPreview from "@/reviews/organisms/ReviewsPreview";
+import EventExtrasSection from "@/shop/buyer/organisms/EventExtrasSection";
 import EventSpotlightRow from "@/spotlight/organisms/EventSpotlightRow";
+import EventWaitlistCard from "@/tools/organisms/EventWaitlistCard";
+import PageExtrasSection from "@/tools/organisms/PageExtrasSection";
 import { rowOrFailure } from "@/utils/rowOrFailure";
 import { bookingDestination } from "@abonten/core/bookDirectly";
 import { eventCategoryLabel } from "@abonten/core/categoryLabels";
@@ -689,6 +692,10 @@ export default async function page({
                 initialCount={attendanceCount}
               />
 
+              {/* Sold out: wait for tickets to come back (hidden while
+                  the waiting list is off for the visitor) */}
+              <EventWaitlistCard eventId={event.id} soldOut={soldOut} />
+
               <GroupPricesNote tiers={event.event_group_discount} />
 
               <div className="flex flex-col gap-2 sm:flex-row lg:flex-col xl:flex-row">
@@ -748,6 +755,21 @@ export default async function page({
             eventId={event.id}
             title={t("eventVideos.title")}
             className="lg:col-span-2 bg-card text-card-foreground rounded-xl p-4 md:p-6 shadow-sm"
+          />
+
+          {/* Extras: the organizer's products for this event (hidden while
+              the Shop is off for the visitor or there are none) */}
+          <EventExtrasSection
+            eventId={event.id}
+            className="lg:col-span-2 bg-card text-card-foreground rounded-xl p-4 md:p-6 shadow-sm"
+          />
+
+          {/* The organizer's common questions about this event (hidden
+              while the tool is off for the visitor or there are none) */}
+          <PageExtrasSection
+            ownerKind="event"
+            ownerId={event.id}
+            className="lg:col-span-2"
           />
 
           {/* Last time: the previous edition the organizer named */}

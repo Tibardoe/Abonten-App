@@ -1,5 +1,6 @@
 import { EVENT_PHOTO_FOLDER } from "@abonten/core/eventPhotos";
 import { SHOP_PHOTO_FOLDER } from "@abonten/core/shop/rules";
+import { ANNOUNCEMENT_PHOTO_FOLDER } from "@abonten/core/tools/rules";
 import {
   ALLOWED_IMAGE_UPLOAD_FORMATS,
   ALLOWED_VIDEO_UPLOAD_FORMATS,
@@ -54,7 +55,8 @@ export type UploadSignatureKind =
   | "event_photo"
   | "event_review_photo"
   | "place_review_photo"
-  | "shop_photo";
+  | "shop_photo"
+  | "announcement_photo";
 
 /** Root of every Spotlight / Story upload (+ "/<environment>/<user id>"). */
 export const CONTENT_MEDIA_FOLDER_PREFIX = "content_media";
@@ -99,6 +101,10 @@ const FOLDER_PREFIX: Record<UploadSignatureKind, string> = {
   // Shop and product photos (docs/architecture/shop.md): in the shop's
   // account folder, shop_photos/<account id>/, which the services check.
   shop_photo: SHOP_PHOTO_FOLDER,
+  // An announcement's photo (docs/architecture/business-tools.md): in the
+  // posting account's folder, announcement_photos/<account id>/, which the
+  // services check.
+  announcement_photo: ANNOUNCEMENT_PHOTO_FOLDER,
 };
 
 // Per-kind allowed format list baked into the signature. Everything but
@@ -121,6 +127,7 @@ const UPLOAD_CONSTRAINTS: Record<
   event_review_photo: { allowedFormats: ALLOWED_IMAGE_UPLOAD_FORMATS },
   place_review_photo: { allowedFormats: ALLOWED_IMAGE_UPLOAD_FORMATS },
   shop_photo: { allowedFormats: ALLOWED_IMAGE_UPLOAD_FORMATS },
+  announcement_photo: { allowedFormats: ALLOWED_IMAGE_UPLOAD_FORMATS },
 };
 
 export type CloudinarySignatureData = {

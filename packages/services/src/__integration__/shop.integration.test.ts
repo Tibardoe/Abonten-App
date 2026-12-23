@@ -1,5 +1,6 @@
 import type { AdminContext } from "@abonten/types/adminTypes";
 import type { Database } from "@abonten/types/database.types";
+import type { ServiceRoleClient } from "@abonten/types/supabaseClientType";
 import type { SupabaseClient } from "@supabase/supabase-js";
 // Requires a local Supabase stack (npm run test:db:up at the repo root).
 //
@@ -30,15 +31,16 @@ import {
   it,
   vi,
 } from "vitest";
+import { getTransactionDetailCore } from "../admin/finance/financeAdminCore";
 import {
   adminShopOrderActionCore,
   listShopReviewQueueCore,
   reviewShopProductCore,
 } from "../admin/shop/shopAdminCore";
+import { issueRefundCore } from "../organizer/issueRefundCore";
 import { finalizePayment } from "../payments/finalizePayment";
 import type { PaymentFulfillmentDeps } from "../payments/fulfillmentDeps";
 import {
-  browseShopProductsCore,
   cancelBuyerOrderCore,
   getBuyerOrderCore,
   getShopPageCore,
@@ -88,7 +90,7 @@ const unused: PaymentFulfillmentDeps = {
 };
 
 describe("Shop", () => {
-  let service: SupabaseClient<Database>;
+  let service: ServiceRoleClient;
   let seller: TestUser;
   let buyer: TestUser;
   let staff: TestUser;
@@ -96,6 +98,7 @@ describe("Shop", () => {
   let methodId: string;
   let placeId: string;
   let shopId: string;
+  let shopSlug: string;
   let staffCtx: AdminContext;
   const actor = () => ({
     personId: seller.id,
@@ -198,7 +201,7 @@ describe("Shop", () => {
   }
 
   beforeAll(async () => {
-    service = getServiceClient();
+    service = getServiceClient() as unknown as ServiceRoleClient;
     [seller, buyer, staff] = await Promise.all([
       createTestUser(service),
       createTestUser(service),
@@ -356,6 +359,7 @@ describe("Shop", () => {
     expect(opened.status, opened.message).toBe(200);
     if (opened.status !== 200 || !opened.data) return;
     shopId = opened.data.id;
+    shopSlug = opened.data.slug;
     expect(opened.data.currency).toBe("GHS");
     // The pickup address defaults to the place's own.
     expect(opened.data.pickupAddress).toBe("Osu, Accra");
@@ -381,9 +385,9 @@ describe("Shop", () => {
     if (first.status !== 200 || !first.data) return;
     expect(first.data.reviewState).toBe("waiting");
 
-    const before = await browseShopProductsCore(service, buyer.id, { shopId });
+    const before = await getShopPageCore(service, buyer.id, { slug: shopSlug });
     expect(
-      before.status === 200 && before.data?.items.map((p) => p.id),
+      before.status === 200 && before.data.products.items.map((p) => p.id),
     ).toEqual([]);
 
     const queue = await listShopReviewQueueCore(service, staffCtx);
@@ -410,10 +414,13 @@ describe("Shop", () => {
     });
     expect(next.status === 200 && next.data?.reviewState).toBe("approved");
 
-    const listed = await browseShopProductsCore(service, buyer.id, { shopId });
+    const listed = await getShopPageCore(service, buyer.id, { slug: shopSlug });
     expect(listed.status).toBe(200);
-    expect(listed.data?.items.map((p) => p.id).sort()).toEqual(
-      [first.data.id, next.data?.id].sort(),
+    expect(
+      listed.status === 200 &&
+        listed.data.products.items.map((p) => p.id).sort(),
+    ).toEqual(
+      [first.data.id, next.status === 200 ? next.data.id : null].sort(),
     );
     const { data: audit } = await service
       .from("admin_audit_log")
@@ -431,7 +438,7 @@ describe("Shop", () => {
     });
     expect(quote.status, quote.message).toBe(200);
     // 2 × 100.00 + 20.00 delivery = 220.00; 5% on top = 11.00.
-    expect(quote.data).toMatchObject({
+    expect(quote.status === 200 && quote.data).toMatchObject({
       currency: "GHS",
       subtotalMinor: 20_000,
       deliveryFeeMinor: 2_000,
@@ -519,9 +526,29 @@ describe("Shop", () => {
     expect(sent).toContain("seller:shop_order_new");
     expect(sent).toContain("buyer:shop_purchase_paid");
 
+    // The ticket refund never touches a Shop payment (it would return
+    // nothing and record a refund): Admin's transaction page points to the
+    // order, which refunds everything.
+    const viaTickets = await issueRefundCore(
+      service,
+      paid.transaction_id as string,
+    );
+    expect(viaTickets.status).toBe(409);
+    expect(paystack.refundTransaction).not.toHaveBeenCalled();
+    const detail = await getTransactionDetailCore(
+      service,
+      { ...staffCtx, permissions: ["transactions.view"] },
+      paid.transaction_id as string,
+    );
+    expect(detail.status === 200 && detail.data?.ownRefund).toEqual({
+      kind: "shop_order",
+      id: paid.id,
+      code: started.code,
+    });
+
     // The buyer sees the pickup code once it is paid.
     const mine = await getBuyerOrderCore(service, buyer.id, started.code);
-    expect(mine.data?.pickupCode).toBe(paid.pickup_code);
+    expect(mine.status === 200 && mine.data.pickupCode).toBe(paid.pickup_code);
 
     expect(
       (
@@ -574,13 +601,9 @@ describe("Shop", () => {
     expect(await settled()).toBe(true);
 
     const history = await getSellerOrderCore(service, actor(), started.code);
-    expect(history.data?.history.map((h) => h.kind)).toEqual([
-      "created",
-      "paid",
-      "accepted",
-      "ready",
-      "completed",
-    ]);
+    expect(
+      history.status === 200 && history.data.history.map((h) => h.kind),
+    ).toEqual(["created", "paid", "accepted", "ready", "completed"]);
   });
 
   it("holds the money while a reported problem is open, and staff refund it in full", async () => {

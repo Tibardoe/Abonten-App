@@ -13,8 +13,10 @@ import { requireAdmin } from "@/lib/adminGuard";
 import { loadReportGroups, loadReports } from "@/lib/data";
 import {
   REPORT_CATEGORY_LABEL,
+  REPORT_TARGET_LABEL,
   type ReportPriority,
   type ReportStatus,
+  type ReportTargetType,
 } from "@abonten/types/adminTypes";
 import { AlertTriangle } from "lucide-react";
 import Link from "next/link";
@@ -40,6 +42,13 @@ export default async function ReportsPage({
   const status = (sp.status ?? "open") as ReportStatus | "open" | "all";
   const priority = sp.priority as ReportPriority | undefined;
   const assigned = sp.assigned === "unassigned" ? "unassigned" : undefined;
+  // ?type= narrows the list to one kind of target (Admin › Tools › Updates
+  // links here with type=announcement).
+  const targetType =
+    sp.type && Object.hasOwn(REPORT_TARGET_LABEL, sp.type)
+      ? (sp.type as ReportTargetType)
+      : undefined;
+  const typeQs = targetType ? `&type=${targetType}` : "";
 
   const ctx = view === "grouped" ? await requireAdmin() : null;
   const groups = view === "grouped" ? await loadReportGroups() : null;
@@ -49,6 +58,7 @@ export default async function ReportsPage({
           status,
           priority,
           assignedTo: assigned,
+          targetType,
           cursor: sp.cursor ?? null,
         })
       : null;
@@ -92,7 +102,7 @@ export default async function ReportsPage({
             {STATUS_TABS.map((t) => (
               <Link
                 key={t.key}
-                href={`/reports?view=list&status=${t.key}`}
+                href={`/reports?view=list&status=${t.key}${typeQs}`}
                 className={cn(
                   "rounded px-2.5 py-1 text-xs",
                   status === t.key
@@ -112,6 +122,14 @@ export default async function ReportsPage({
               <span className="rounded bg-muted px-2.5 py-1 text-xs">
                 unassigned
               </span>
+            ) : null}
+            {targetType ? (
+              <Link
+                href={`/reports?view=list&status=${status}`}
+                className="rounded bg-muted px-2.5 py-1 text-xs hover:underline"
+              >
+                only {REPORT_TARGET_LABEL[targetType]} reports · show all
+              </Link>
             ) : null}
           </div>
 
@@ -171,7 +189,7 @@ export default async function ReportsPage({
           {list?.hasNextPage && list.nextCursor ? (
             <div className="mt-3">
               <Link
-                href={`/reports?view=list&status=${status}&cursor=${encodeURIComponent(list.nextCursor)}`}
+                href={`/reports?view=list&status=${status}${typeQs}&cursor=${encodeURIComponent(list.nextCursor)}`}
                 className="text-sm text-primary hover:underline"
               >
                 Next page →

@@ -43,6 +43,8 @@ const KIND_ICON: Record<NotificationEntityKind, IoniconName> = {
   shop_purchase: "bag-handle-outline",
   shop_sale: "storefront-outline",
   shop_product: "pricetag-outline",
+  announcement: "megaphone-outline",
+  tool_purchase: "rocket-outline",
 };
 
 function fallbackIcon(kind?: NotificationEntityKind): IoniconName {

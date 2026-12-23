@@ -330,7 +330,7 @@
   "payoutReleased": "Pagamento libertado",
   "pending": "Pendente",
   "pendingSettlement": "Liquidação pendente",
-  "pendingSettlesAfterEachEvent": "Pendente (liquidado depois de cada evento)",
+  "pendingSettlesAfterEachEvent": "Pendente (liquidado depois de cada evento ou encomenda da loja)",
   "periods": {
     "30d": "30 dias",
     "7d": "7 dias",
@@ -628,5 +628,7 @@
   "yourEventsNextMore": "{title} · {date} · e mais {count, plural, one {#} other {#}}",
   "yourEventsOnNow": "{title} · a decorrer",
   "yourEventsOnNowMore": "{title} · a decorrer · e mais {count, plural, one {#} other {#}}",
-  "yourEventsOpen": "Abrir os seus eventos"
+  "yourEventsOpen": "Abrir os seus eventos",
+  "shopSale": "Venda da loja",
+  "shopRefund": "Reembolso da loja"
 }

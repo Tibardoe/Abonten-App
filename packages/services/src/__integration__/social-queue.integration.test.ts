@@ -158,6 +158,11 @@ describe("social posting queue", () => {
       .eq("id", 1)
       .single();
     original = data as SettingRow;
+    // The queue starts empty. The job ships switched on, so on a local stack
+    // its every-15-minutes run queues what other suites publish (and often
+    // leave behind); a second run of the suite in a day then pushed this
+    // file's rows past the one page Admin › Social reads.
+    await service.from("social_post").delete().eq("status", "pending");
     // Only what this file publishes from here on is new to the job.
     await service
       .from("social_queue_setting")
@@ -292,24 +297,21 @@ describe("social posting queue", () => {
   });
 
   it("holds new listings back once the day's cap is reached", async () => {
-    const { data: setting } = await service
-      .from("social_queue_setting")
-      .select("queue_watermark")
-      .eq("id", 1)
-      .single();
     const before = await runListings();
+    // The cap is what is already queued today, and the next run looks at
+    // the last few minutes only: `waiting` is published after the watermark,
+    // whatever other suites published before it.
     await service
       .from("social_queue_setting")
-      .update({ daily_cap: before.usedToday })
+      .update({
+        daily_cap: before.usedToday,
+        queue_watermark: new Date(Date.now() - 7 * MIN).toISOString(),
+      })
       .eq("id", 1);
     const waiting = await event(organizer.id, {
       startsIn: 6 * DAY,
       publishedAgo: 6 * MIN,
     });
-    // Published after the watermark (the previous runs left it earlier).
-    expect(
-      Date.parse((setting as { queue_watermark: string }).queue_watermark),
-    ).toBeLessThan(Date.now() - 6 * MIN);
 
     const capped = await runListings();
     expect(capped.capped).toBe(true);
@@ -399,6 +401,19 @@ describe("social posting queue", () => {
 
   it("hands out captions, tagged links and images, and records who posted", async () => {
     const svc = service as unknown as ServiceRoleClient;
+    // Only this file's rows: the runs above also queued whatever other
+    // suites published in the same minutes, all in one statement (one
+    // created_at), which could push these rows past the page this reads.
+    const ours = [
+      ...eventIds.map((id) => `"event:${id}"`),
+      ...placeIds.map((id) => `"place:${id}"`),
+      ...roundupKeys.map((key) => `"roundup:${key}"`),
+    ];
+    await service
+      .from("social_post")
+      .delete()
+      .eq("status", "pending")
+      .not("subject_key", "in", `(${ours.join(",")})`);
     const res = await listSocialQueueCore(svc, ctx, { status: "pending" });
     expect(res.status).toBe(200);
     if (res.status !== 200 || !res.data) return;

@@ -19,6 +19,7 @@ import { useToast } from "@/hooks/useToast";
 import CreateMenu from "@/places/molecules/CreateMenu";
 import RewardsNavLink from "@/rewards/atoms/RewardsNavLink";
 import { signOut } from "@/services/authService";
+import ShopOrdersNavLink from "@/shop/buyer/molecules/ShopOrdersNavLink";
 import SpotlightNavLink from "@/spotlight/atoms/SpotlightNavLink";
 import BalanceNavLink from "@/ticketPlans/molecules/BalanceNavLink";
 import WeeklyNavLink from "@/weekly/atoms/WeeklyNavLink";
@@ -175,6 +176,8 @@ export default function SideBar({ onPostSuccess, onNavigate }: SideBarProps) {
             <WeeklyNavLink onNavigate={onNavigate} className={ROW} />
 
             <SpotlightNavLink onNavigate={onNavigate} className={ROW} />
+
+            <ShopOrdersNavLink onNavigate={onNavigate} className={ROW} />
 
             <BalanceNavLink onNavigate={onNavigate} className={ROW} />
 

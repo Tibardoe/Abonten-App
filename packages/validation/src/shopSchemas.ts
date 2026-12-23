@@ -235,6 +235,8 @@ export const shopPlaceSchema = z.object({ placeId: uuid });
 
 export const shopEventSchema = z.object({ eventId: uuid });
 
+export const shopAccountSchema = z.object({ accountId: uuid });
+
 export const shopProductIdSchema = z.object({ productId: uuid });
 
 export const shopBuyerOrderListSchema = z.object({

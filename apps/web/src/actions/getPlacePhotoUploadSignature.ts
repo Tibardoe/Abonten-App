@@ -40,6 +40,8 @@ export default withActionLocale(
 
     if (actor.error) return actor.error;
 
-    return buildCloudinaryUploadSignature(actor.accountId, "place_photo");
+    return buildCloudinaryUploadSignature(user.id, "place_photo", {
+      folderOwnerId: actor.accountId,
+    });
   },
 );

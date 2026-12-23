@@ -1105,6 +1105,92 @@
     "team_deleted_by_staff": {
       "title": "A Abonten fechou {team}",
       "body": "A equipa foi fechada após uma análise, por isso já não faz parte dela. A sua própria conta não é afetada. Se tiver dúvidas, contacte o apoio da Abonten."
+    },
+    "shop_purchase_paid": {
+      "title": "Encomenda {code} feita",
+      "body": "{autoAccepted, select, yes {{shop} recebeu-a e está a prepará-la.} other {{shop} recebeu-a. Se não a aceitar até {deadline}, recebe o seu dinheiro de volta.}}"
+    },
+    "shop_purchase_accepted": {
+      "title": "{shop} aceitou a sua encomenda",
+      "body": "Encomenda {code}. Receberá um aviso da Abonten quando estiver {fulfilment, select, delivery {a caminho} other {pronta para levantar}}."
+    },
+    "shop_purchase_ready": {
+      "title": "A sua encomenda de {shop} está pronta",
+      "body": "Levante a encomenda {code} e mostre o seu código de levantamento ao vendedor."
+    },
+    "shop_purchase_on_the_way": {
+      "title": "A sua encomenda de {shop} está a caminho",
+      "body": "A encomenda {code} está a ser entregue."
+    },
+    "shop_purchase_completed": {
+      "title": "Encomenda {code} concluída",
+      "body": "Obrigado por comprar em {shop}. Se algo não estiver bem, comunique-o em Encomendas até {deadline}."
+    },
+    "shop_purchase_cancelled": {
+      "title": "A encomenda {code} foi cancelada",
+      "body": "{reason, select, not_accepted {{shop} não a aceitou a tempo.} out_of_stock {{shop} ficou sem algo que encomendou.} buyer_changed_mind {Cancelou-a.} problem_refund {A Abonten reembolsou-a após a sua comunicação.} staff {A Abonten cancelou-a.} other {{shop} cancelou-a.}} Vamos devolver-lhe {refund}."
+    },
+    "shop_purchase_refunded": {
+      "title": "Reembolso concluído: encomenda {code}",
+      "body": "Já recebeu de volta {refund}."
+    },
+    "shop_purchase_refund_problem": {
+      "title": "O reembolso da sua encomenda {code} está atrasado",
+      "body": "Ainda não foi possível enviá-lo. A nossa equipa está a resolver a questão com o fornecedor de pagamentos; não precisa de fazer nada."
+    },
+    "shop_order_new": {
+      "title": "Nova encomenda {code}: {sale}",
+      "body": "{items, plural, one {# artigo} other {# artigos}} para {fulfilment, select, delivery {entrega} other {levantamento}}. {autoAccepted, select, yes {Já está aceite: prepare-a.} other {Aceite-a até {deadline}, ou será cancelada e reembolsada.}}"
+    },
+    "shop_order_cancelled_by_buyer": {
+      "title": "A encomenda {code} foi cancelada",
+      "body": "O comprador cancelou-a antes de ser aceite. Os artigos voltaram ao stock."
+    },
+    "shop_order_not_accepted": {
+      "title": "A encomenda {code} foi cancelada",
+      "body": "Não foi aceite a tempo, por isso o comprador recebeu o dinheiro de volta. Os artigos voltaram ao stock."
+    },
+    "shop_order_cancelled_by_staff": {
+      "title": "A Abonten cancelou a encomenda {code}",
+      "body": "O comprador recebe o dinheiro de volta e a venda sai do seu saldo."
+    },
+    "shop_order_problem": {
+      "title": "O comprador comunicou um problema com a encomenda {code}",
+      "body": "A Abonten vai analisá-lo. O dinheiro desta encomenda fica à espera até lá."
+    },
+    "shop_order_problem_resolved": {
+      "title": "A comunicação sobre a encomenda {code} foi encerrada",
+      "body": "A Abonten analisou-a e a venda mantém-se."
+    },
+    "shop_product_approved": {
+      "title": "{product} já está à venda na sua loja",
+      "body": "A sua loja passou a primeira verificação: a partir de agora, os produtos novos aparecem de imediato."
+    },
+    "shop_product_rejected": {
+      "title": "{product} não pode ser publicado"
+    },
+    "payout_shop_funds_ready": {
+      "title": "{hasTeam, select, yes {{team} já pode levantar {amount} de vendas da loja} other {Já pode levantar {amount} de vendas da loja}}",
+      "body": "De {orders, plural, one {# encomenda} other {# encomendas}} em {shop}. {showTotal, select, yes {O saldo disponível é de {available}. } other {}}{hasAccount, select, yes {Peça o levantamento em Finanças quando quiser.} other {Adicione uma conta de recebimento em Finanças e depois peça o levantamento.}}"
+    },
+    "announcement_posted": {
+      "title": "{name} publicou uma novidade"
+    },
+    "waitlist_tickets_back": {
+      "title": "Voltou a haver bilhetes para {title}",
+      "body": "Os bilhetes de que estava à espera estão de novo à venda. Ficam para quem comprar primeiro."
+    },
+    "tool_boost_live": {
+      "title": "A sua novidade está impulsionada",
+      "body": "Quem está por perto vê-a em Explorar até {deadline}."
+    },
+    "tool_feature_live": {
+      "title": "{shop} está em destaque",
+      "body": "Aparece no topo da Loja até {deadline}."
+    },
+    "tool_purchase_refunded": {
+      "title": "Reembolso concluído",
+      "body": "{kind, select, announcement_boost {Já recebeu de volta {amount} do seu impulso.} other {Já recebeu de volta {amount} do destaque da sua loja.}}"
     }
   },
   "openStatus": {
@@ -1268,7 +1354,7 @@
       "spam": "Spam"
     },
     "thanks": "Obrigado — a nossa equipa vai analisar esta denúncia.",
-    "title": "{target, select, event {Denunciar este evento} place {Denunciar este local} event_review {Denunciar esta avaliação} place_review {Denunciar esta avaliação} user_review {Denunciar esta avaliação} user {Denunciar este perfil} organizer {Denunciar este organizador} highlight {Denunciar este destaque} message {Denunciar esta mensagem} conversation {Denunciar esta conversa} spotlight {Denunciar este Spotlight} story {Denunciar esta Story} content_comment {Denunciar este comentário} shop {Denunciar esta loja} shop_product {Denunciar este artigo} other {Denunciar isto}}"
+    "title": "{target, select, event {Denunciar este evento} place {Denunciar este local} event_review {Denunciar esta avaliação} place_review {Denunciar esta avaliação} user_review {Denunciar esta avaliação} user {Denunciar este perfil} organizer {Denunciar este organizador} highlight {Denunciar este destaque} message {Denunciar esta mensagem} conversation {Denunciar esta conversa} spotlight {Denunciar este Spotlight} story {Denunciar esta Story} content_comment {Denunciar este comentário} shop {Denunciar esta loja} shop_product {Denunciar este artigo} announcement {Denunciar esta novidade} other {Denunciar isto}}"
   },
   "reviewSort": {
     "helpful": "Mais úteis",

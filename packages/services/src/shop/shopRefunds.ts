@@ -6,8 +6,8 @@ import { PaymentProviderError } from "../payments/providers/types";
 import { getSupabaseServiceClient } from "../supabase/serviceClient";
 import { noticeShopRefundProblem, noticeShopRefunded } from "./shopNotices";
 
-// A cancelled shop order is refunded in full (docs/architecture/shop.md
-// §3.3): the database plans it with the cancellation (the seller's sale and
+// A cancelled shop order is refunded in full (docs/architecture/shop.md):
+// the database plans it with the cancellation (the seller's sale and
 // the fee reversed, the payment refund_pending, the order's refund_status
 // 'planned'), and here the provider is asked, once.
 //

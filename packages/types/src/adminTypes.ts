@@ -118,7 +118,9 @@ export type AdminPermissionKey =
   | "showcase.edit"
   | "shop.view"
   | "shop.review"
-  | "shop.manage";
+  | "shop.manage"
+  | "tools.view"
+  | "tools.manage";
 
 export type AdminUserStatus = "active" | "disabled";
 
@@ -151,7 +153,8 @@ export type ReportTargetType =
   | "story"
   | "content_comment"
   | "shop"
-  | "shop_product";
+  | "shop_product"
+  | "announcement";
 
 export type ReportCategory =
   | "spam"
@@ -302,6 +305,14 @@ export const REPORTABLE_CATEGORIES: Record<ReportTargetType, ReportCategory[]> =
       "spam",
       "other",
     ],
+    announcement: [
+      "spam",
+      "misleading",
+      "fraud_scam",
+      "inappropriate",
+      "harassment",
+      "other",
+    ],
     highlight: [
       "inappropriate",
       "harassment",
@@ -357,6 +368,7 @@ export const REPORT_TARGET_LABEL: Record<ReportTargetType, string> = {
   content_comment: "comment",
   shop: "shop",
   shop_product: "shop item",
+  announcement: "update",
 };
 
 export type ReportAttachmentInput = {
@@ -500,7 +512,8 @@ export type ReportModeratableTargetType =
   | "message"
   | "conversation"
   | "shop"
-  | "shop_product";
+  | "shop_product"
+  | "announcement";
 
 // ─────────────────────────────────────────────────────────────
 // Users
@@ -1210,9 +1223,12 @@ export type PaymentAttemptListItem = {
     | "place_promotion"
     | "spotlight_promotion"
     | "shop_order"
+    | "tool_purchase"
     | "other";
-  /** The event's title, for tickets. */
+  /** The event's title, for tickets; the order code and shop, for a shop order. */
   orderTitle: string | null;
+  /** Where the console shows what was bought (a shop order, a tool purchase). */
+  orderHref: string | null;
   ticketCount: number | null;
   buyerId: string;
   buyerUsername: string | null;
@@ -1324,6 +1340,13 @@ export type TransactionDetail = {
     status: string | null;
     createdAt: string;
   }[];
+  /** A Shop order or a boost / featured shop is refunded from its own
+   *  page (shop_order_admin_refund, the tool purchase refund), never by the
+   *  ticket refund on this page: where to go instead, or null. */
+  ownRefund:
+    | { kind: "shop_order"; id: string; code: string }
+    | { kind: "tool_purchase"; id: string }
+    | null;
 };
 
 export type RefundListItem = {

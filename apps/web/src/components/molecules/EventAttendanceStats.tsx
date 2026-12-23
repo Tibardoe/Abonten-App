@@ -1,7 +1,10 @@
 "use client";
 
 import { getEventAttendanceCount } from "@/actions/getAttendace";
-import { getEventSoldOutStatus } from "@abonten/core/getEventSoldOutStatus";
+import {
+  getEventSoldOutStatus,
+  getEventSpotsLeft,
+} from "@abonten/core/getEventSoldOutStatus";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 
@@ -96,21 +99,29 @@ export function EventCapacityCard({
 
   if (capacity == null || capacity <= 0) return null;
 
+  // Both limits apply: stock left across the ticket types can run out before
+  // the headcount does, and the hero already says "Sold out" then.
+  const spotsLeft =
+    getEventSpotsLeft({
+      capacity,
+      attendeeCount: attendanceCount,
+      ticketTypes,
+    }) ?? Math.max(capacity - attendanceCount, 0);
+  const taken = capacity - spotsLeft;
+
   return (
     <div>
       <div className="space-y-2">
         <div className="flex justify-between text-sm text-muted-foreground">
           <span>{t("capacity2", { capacity: capacity })}</span>
-          <span>
-            {t("spotsLeft", { max: Math.max(capacity - attendanceCount, 0) })}
-          </span>
+          <span>{t("spotsLeft", { max: spotsLeft })}</span>
         </div>
         <div className="relative pt-1">
           <div className="overflow-hidden h-2 bg-muted rounded-full">
             <div
               className="h-2 bg-primary rounded-full transition-all duration-500"
               style={{
-                width: `${Math.min((attendanceCount / capacity) * 100, 100)}%`,
+                width: `${Math.min((taken / capacity) * 100, 100)}%`,
               }}
             />
           </div>

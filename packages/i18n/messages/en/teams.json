@@ -69,7 +69,7 @@
   "role": "{role, select, owner {Owner} finance {Finance} manager {Manager} content {Content and messages} door {Door staff} front_desk {Front desk} other {Member}}",
   "roleChangedToast": "Role changed.",
   "roleDoesNotCover": "Your role in this team doesn't cover this. Switch to your own account to see yours.",
-  "roleHelp": "{role, select, owner {Everything, including members and the payout account.} finance {Payouts, refunds, featuring and money reports.} manager {Events, the place page, the shop and its orders, promo codes and bookings.} content {Spotlight, Stories, news posts, messages and replies to reviews.} door {Scanning tickets at the door, nothing else.} front_desk {Booking requests, shop orders and the visit QR.} other {}}",
+  "roleHelp": "{role, select, owner {Everything, including members and the payout account.} finance {Payouts, refunds, featuring and money reports.} manager {Events, the place page, the shop and its orders, promo codes and bookings.} content {Spotlight, Stories, updates to followers, messages and replies to reviews.} door {Scanning tickets at the door, nothing else.} front_desk {Booking requests, shop orders and the visit QR.} other {}}",
   "roleLabel": "Role",
   "save": "Save",
   "sendInvite": "Send invitation",
@@ -180,7 +180,7 @@
     "note4": "Team accounts are opening to businesses one by one. Abonten switches them on for your business before you start.",
     "getApp": "Get the Abonten app",
     "readHelp": "Read the help page on team accounts",
-    "roleBody": "{role, select, owner {Everything: members and roles, the team's profile, payout account and payouts, refunds, events, places, the shop, check-in, messages and verification. A team always has at least one Owner.} finance {Earnings, payouts, refunds and money reports, and featuring the team's events.} manager {Events, the place page, ticket types, promo codes, bookings, the attendee list, check-in, the shop and its orders, and news posts.} content {Customer messages, Spotlight videos and Stories, news posts, and replies to reviews.} door {Scanning tickets at the door, nothing else. They never see who is coming.} front_desk {Booking requests, shop orders and the place's visit QR code. Owners can limit them to some of the team's places.} other {}}"
+    "roleBody": "{role, select, owner {Everything: members and roles, the team's profile, payout account and payouts, refunds, events, places, the shop, check-in, messages and verification. A team always has at least one Owner.} finance {Earnings, payouts, refunds and money reports, and featuring the team's events.} manager {Events, the place page, ticket types, promo codes, bookings, the attendee list, check-in, the shop and its orders, and updates to followers.} content {Customer messages, Spotlight videos and Stories, updates to followers, and replies to reviews.} door {Scanning tickets at the door, nothing else. They never see who is coming.} front_desk {Booking requests, shop orders and the place's visit QR code. Owners can limit them to some of the team's places.} other {}}"
   },
   "editProfile": "Edit team profile",
   "profileTitle": "Team profile",

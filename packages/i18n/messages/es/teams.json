@@ -69,7 +69,7 @@
   "role": "{role, select, owner {Propietario} finance {Finanzas} manager {Gestión} content {Contenido y mensajes} door {Control de acceso} front_desk {Recepción} other {Miembro}}",
   "roleChangedToast": "Rol cambiado.",
   "roleDoesNotCover": "Tu rol en este equipo no cubre esto. Cambia a tu propia cuenta para ver la tuya.",
-  "roleHelp": "{role, select, owner {Todo, incluidos los miembros y la cuenta de cobro.} finance {Cobros, reembolsos, destacados e informes de dinero.} manager {Eventos, la página del lugar, códigos promocionales y reservas.} content {Spotlight, Stories, mensajes y respuestas a reseñas.} door {Escanear entradas en la puerta, nada más.} front_desk {Solicitudes de reserva y el QR de visita.} other {}}",
+  "roleHelp": "{role, select, owner {Todo, incluidos los miembros y la cuenta de cobro.} finance {Cobros, reembolsos, destacados e informes de dinero.} manager {Eventos, la página del lugar, la tienda y sus pedidos, códigos promocionales y reservas.} content {Spotlight, Stories, novedades, mensajes y respuestas a reseñas.} door {Escanear entradas en la puerta, nada más.} front_desk {Solicitudes de reserva, pedidos de la tienda y el QR de visita.} other {}}",
   "roleLabel": "Rol",
   "save": "Guardar",
   "sendInvite": "Enviar invitación",
@@ -180,7 +180,7 @@
     "note4": "Las cuentas de equipo se abren a los negocios uno a uno. Abonten las activa para tu negocio antes de que empieces.",
     "getApp": "Descarga la app de Abonten",
     "readHelp": "Leer la página de ayuda sobre cuentas de equipo",
-    "roleBody": "{role, select, owner {Todo: los miembros y sus roles, el perfil del equipo, la cuenta de cobro y los pagos, los reembolsos, los eventos, los lugares, el control de acceso, los mensajes y la verificación. Un equipo siempre tiene al menos un propietario.} finance {Las ganancias, los pagos, los reembolsos y los informes de dinero, y destacar los eventos del equipo.} manager {Los eventos, la página del lugar, los tipos de entrada, los códigos promocionales, las reservas, la lista de asistentes y el control de acceso.} content {Los mensajes de los clientes, los vídeos de Spotlight y las Stories, y las respuestas a las reseñas.} door {Escanear entradas en la puerta, nada más. Nunca ven quién viene.} front_desk {Las solicitudes de reserva y el código QR de visita del lugar. Los propietarios pueden limitarlos a algunos lugares del equipo.} other {}}"
+    "roleBody": "{role, select, owner {Todo: los miembros y sus roles, el perfil del equipo, la cuenta de cobro y los pagos, los reembolsos, los eventos, los lugares, la tienda, el control de acceso, los mensajes y la verificación. Un equipo siempre tiene al menos un propietario.} finance {Las ganancias, los pagos, los reembolsos y los informes de dinero, y destacar los eventos del equipo.} manager {Los eventos, la página del lugar, los tipos de entrada, los códigos promocionales, las reservas, la lista de asistentes, el control de acceso, la tienda y sus pedidos, y las novedades.} content {Los mensajes de los clientes, los vídeos de Spotlight y las Stories, las novedades y las respuestas a las reseñas.} door {Escanear entradas en la puerta, nada más. Nunca ven quién viene.} front_desk {Las solicitudes de reserva, los pedidos de la tienda y el código QR de visita del lugar. Los propietarios pueden limitarlos a algunos lugares del equipo.} other {}}"
   },
   "editProfile": "Editar el perfil del equipo",
   "profileTitle": "Perfil del equipo",

@@ -6,6 +6,8 @@ export type {
   ShopPaymentStart,
   ShopResult,
   ShopSellerActionBody,
+  ToolNearQuery,
+  ToolPaymentStart,
 } from "./types";
 export type {
   AddBankPayoutBody,

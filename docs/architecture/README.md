@@ -4,8 +4,8 @@ purpose: Index of the technical architecture documents for developers and techni
 audience: Engineering
 scope: Monorepo, database, APIs, jobs, integrations
 status: Approved
-version: 1.8
-lastReviewed: 2026-11-23
+version: 1.9
+lastReviewed: 2026-12-23
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: no
@@ -26,6 +26,8 @@ complianceReviewRequired: no
 | [event-reschedule.md](event-reschedule.md) | Moving an event that has tickets to a new date or venue, one date of several, or postponing it: every holder told, keep the ticket or a full refund with the fee |
 | [show-passes.md](show-passes.md) | Passes for several shows of a run: sold on every show, the holder chooses the other shows from the ticket, cancelled together |
 | [event-videos-and-last-time.md](event-videos-and-last-time.md) | Event videos (the Spotlights linked to an event, on its page) and "Last time" (an event names its previous edition; the new page shows how it went, the old page points to the new one) |
+| [shop.md](shop.md) | The Shop: places and organizers sell goods (a catalogue that is also a menu), orders paid on Abonten with the service fee on top, pickup with a code or the seller's own delivery, settlement 48 hours after completion, full refunds, first checks by staff, switches |
+| [business-tools.md](business-tools.md) | The Tools hub and the business tools: announcements to followers, paid boosts and featured shops (one price and purchase table, Abonten's money), waiting lists for sold-out events, page links and questions, switches |
 | [payout-notices.md](payout-notices.md) | Organizers told when ticket money is ready to withdraw, reminded while it waits, and told what became of each payout; finance staff emailed when a payout is asked for |
 | [event-photos.md](event-photos.md) | Event photos: up to eight photos besides the flyer (about this event or from a past edition), shown only on the event page, moderated one by one in Admin › Events |
 | [book-directly.md](book-directly.md) | Book directly with the organizer: a listing that sends people to the organizer's own booking page or WhatsApp with a "from" price, sells nothing on Abonten, and is never shown as free |

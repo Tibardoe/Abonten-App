@@ -279,6 +279,19 @@ export const NOTICES: Record<string, NoticeTemplate> = {
   // Written by the database (migration 20261222100000): shop sales ready
   // to withdraw once an order's 48 hours have passed.
   payout_shop_funds_ready: n("payout_shop_funds_ready"),
+  // Business tools (docs/architecture/business-tools.md). Written by the
+  // database (migration 20261223100000): an update to a follower (the
+  // body is what the organizer or place wrote) and "tickets are back" to
+  // someone on a sold-out event's waiting list…
+  announcement_posted: {
+    title: "notices.announcement_posted.title",
+    literalBody: "text",
+  },
+  waitlist_tickets_back: n("waitlist_tickets_back"),
+  // …and by the services: a boost or a featured shop paid for, refunded.
+  tool_boost_live: n("tool_boost_live"),
+  tool_feature_live: n("tool_feature_live"),
+  tool_purchase_refunded: n("tool_purchase_refunded"),
   // Invited promoters (services, X33/X36): to the promoter
   promoter_added: n("promoter_added"),
   promoter_removed: n("promoter_removed"),

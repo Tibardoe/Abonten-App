@@ -43,7 +43,12 @@ type RefundTransactionRow = {
   amount: number;
   credit_amount: number;
   credit_refunded_amount: number;
+  reason: string | null;
 };
+
+// Payments refunded by their own flow, in full (docs/architecture/shop.md,
+// business-tools.md): never by the ticket refund here.
+const OWN_REFUND_REASONS = new Set(["Shop_Purchase", "Tool_Purchase"]);
 
 /**
  * Gives back the Abonten Credit share of a refund (orders paid partly or
@@ -246,7 +251,7 @@ export async function issueRefundCore(
   let query = supabase
     .from("transaction")
     .select(
-      "id, status, provider, provider_reference, provider_transaction_id, currency, country_code, user_id, amount, credit_amount, credit_refunded_amount",
+      "id, status, provider, provider_reference, provider_transaction_id, currency, country_code, user_id, amount, credit_amount, credit_refunded_amount, reason",
     )
     .eq("id", transactionId);
 
@@ -262,6 +267,10 @@ export async function issueRefundCore(
       `Failed fetching transaction for refund: ${transactionError?.message}`,
     );
     return { status: 404, message: tr("transactionNotFound") };
+  }
+
+  if (transaction.reason && OWN_REFUND_REASONS.has(transaction.reason)) {
+    return { status: 409, message: tr("refundThisFromItsOrder") };
   }
 
   const hasCredit = Number(transaction.credit_amount ?? 0) > 0;

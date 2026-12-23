@@ -57,7 +57,7 @@ import {
   shopPublicFrom,
 } from "./shopShared";
 
-// The buyer's side of the Shop (docs/architecture/shop.md §3.2): browsing
+// The buyer's side of the Shop (docs/architecture/shop.md): browsing
 // (Explore › Shop, a shop's page, a place's Shop tab, an event's Extras),
 // the cart's quote, placing and paying an order, the buyer's Orders. Every
 // list goes through shop_products_list, the one listing rule. Ordering
@@ -248,6 +248,8 @@ export async function browseShopProductsCore(
   if (!program.enabled)
     return { status: 200, data: { items: [], nextCursor: null } };
   const page = await listProducts(svc, {
+    shopId: filter.shopId ?? null,
+    eventId: filter.eventId ?? null,
     category: filter.category ?? null,
     query: filter.query ?? null,
     lat: filter.lat ?? null,
@@ -309,6 +311,45 @@ export async function getPlaceShopCore(
 }
 
 /**
+ * An account's own shop (not a place's), for its profile's Shop link. Null
+ * when it has none, or none with an item to show.
+ */
+export async function getAccountShopCore(
+  svc: ServiceRoleClient,
+  viewerId: string | null,
+  accountId: string,
+): Promise<Envelope<ShopPublic | null>> {
+  const { program, settings } = await resolveShopAccess(svc, viewerId);
+  if (!program.enabled) return { status: 200, data: null };
+  const { data: own, error } = await svc
+    .from("shop")
+    .select("id")
+    .eq("account_id", accountId)
+    .is("place_id", null)
+    .in("status", ["open", "paused"])
+    .maybeSingle();
+  if (error) return fail("account shop read failed", error.message);
+  if (!own) return { status: 200, data: null };
+  const row = await loadVisibleShop(svc, { id: own.id });
+  if (row === "error")
+    return { status: 500, message: tr("somethingWentWrong") };
+  if (!row) return { status: 200, data: null };
+  const products = await listProducts(svc, { shopId: row.id, limit: 1 });
+  if (products === "error")
+    return { status: 500, message: tr("somethingWentWrong") };
+  if (products.items.length === 0) return { status: 200, data: null };
+  return {
+    status: 200,
+    data: await publicView(
+      svc,
+      row,
+      program.sellingEnabled,
+      !!settings?.delivery_enabled,
+    ),
+  };
+}
+
+/**
  * An event's Extras: its organizer's products linked to it (merch, food
  * picked up on the day), with the shop each belongs to.
  */
@@ -364,9 +405,38 @@ export async function getShopProductCore(
     .eq("status", "active")
     .order("position", { ascending: true });
   if (error) return fail("options read failed", error.message);
+  // An Extra picked up at an event names the event, while it is listed
+  // (published, visible, not postponed) — never a hidden or removed one.
+  let event: ShopProductDetail["event"] = null;
+  if (product.eventId) {
+    const { data: ev, error: eventError } = await svc
+      .from("event")
+      .select(
+        "id, event_code, title, starts_at, timezone, status, moderation_state, postponed_at",
+      )
+      .eq("id", product.eventId)
+      .maybeSingle();
+    if (eventError)
+      return fail("product event read failed", eventError.message);
+    if (
+      ev &&
+      ev.status === "published" &&
+      !ev.postponed_at &&
+      !["hidden", "removed"].includes(ev.moderation_state ?? "visible")
+    ) {
+      event = {
+        id: ev.id,
+        code: ev.event_code,
+        title: ev.title,
+        startsAt: ev.starts_at,
+        timezone: ev.timezone,
+      };
+    }
+  }
   return {
     status: 200,
     data: {
+      event,
       product: {
         ...product,
         options: ((opts ?? []) as unknown as OptionRow[]).map((o) =>
@@ -766,12 +836,17 @@ export async function listBuyerOrdersCore(
   userId: string,
   input: { cursor?: string | null } = {},
 ): Promise<Envelope<ShopOrderPage<ShopBuyerOrder>>> {
+  const now = new Date().toISOString();
   let query = svc
     .from("shop_order")
     .select(ORDER_COLUMNS)
     .eq("buyer_id", userId)
-    // An order never paid is not kept in the list once it closed.
-    .or("transaction_id.not.is.null,status.eq.pending_payment")
+    // An order never paid is not kept in the list once it closed, and one
+    // waiting for payment only until its time runs out. Filtered here, not
+    // after the read, so the page and its cursor agree.
+    .or(
+      `and(transaction_id.not.is.null,status.neq.pending_payment),and(status.eq.pending_payment,expires_at.gt.${now})`,
+    )
     .order("created_at", { ascending: false })
     .order("id", { ascending: false })
     .limit(ORDER_PAGE + 1);
@@ -790,19 +865,14 @@ export async function listBuyerOrdersCore(
   }
   const { data, error } = await query;
   if (error) return fail("orders read failed", error.message);
-  const rows = ((data ?? []) as unknown as OrderRow[]).filter(
-    (r) =>
-      r.status !== "pending_payment" ||
-      new Date(r.expires_at).getTime() > Date.now(),
-  );
-  const all = (data ?? []) as unknown as OrderRow[];
+  const rows = (data ?? []) as unknown as OrderRow[];
   const page = rows.slice(0, ORDER_PAGE);
-  const lastRaw = all.length > ORDER_PAGE ? all[ORDER_PAGE - 1] : null;
+  const last = rows.length > ORDER_PAGE ? page[page.length - 1] : null;
   return {
     status: 200,
     data: {
       items: page.map(buyerOrderFrom),
-      nextCursor: lastRaw ? `${lastRaw.created_at}|${lastRaw.id}` : null,
+      nextCursor: last ? `${last.created_at}|${last.id}` : null,
     },
   };
 }

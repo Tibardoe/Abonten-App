@@ -11,6 +11,7 @@ import {
 import { getSupabaseServiceClient } from "@abonten/services/supabase/serviceClient";
 import type { Database } from "@abonten/types/database.types";
 import type { ServiceRoleClient } from "@abonten/types/supabaseClientType";
+import type { TeamRoleCode } from "@abonten/types/teamType";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { NextResponse } from "next/server";
 import type { ZodType, ZodTypeDef } from "zod";
@@ -37,8 +38,12 @@ export type ShopRouteContext<T> = {
     personId: string;
     accountId: string;
     placeIds: string[] | null;
+    /** The member's role in the team acting; null for the person. */
+    role: TeamRoleCode | null;
   } | null;
 };
+
+type Capability = TeamCapability | readonly TeamCapability[];
 
 type Envelope = { status: number; message?: string; data?: unknown };
 
@@ -70,8 +75,11 @@ export function shopRoute<P extends Record<string, string>>() {
     options: {
       /** Signed-out callers allowed (browsing). Default false. */
       allowAnonymous?: boolean;
-      /** Seller routes: the capability the acting account needs. */
-      capability?: TeamCapability | readonly TeamCapability[];
+      /**
+       * Seller routes: the capability the acting account needs (or, when it
+       * depends on the input, a function of the checked input).
+       */
+      capability?: Capability | ((data: T) => Capability);
     } = {},
   ) =>
     async (
@@ -110,12 +118,17 @@ export function shopRoute<P extends Record<string, string>>() {
         }
         let actor: ShopRouteContext<T>["actor"] = null;
         if (options.capability && userId) {
-          const acting = await mobileActingFor(req, userId, options.capability);
+          const capability =
+            typeof options.capability === "function"
+              ? options.capability(parsed.data)
+              : options.capability;
+          const acting = await mobileActingFor(req, userId, capability);
           if (acting.error) return apiJson(acting.error);
           actor = {
             personId: userId,
             accountId: acting.accountId,
             placeIds: acting.placeIds,
+            role: acting.role,
           };
         }
         const platform: ClientPlatform =

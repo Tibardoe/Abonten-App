@@ -16,7 +16,10 @@ import UserAccountTabsNavigation from "../molecules/UserAccountTabsNavigation";
 import { getOrganizerVerified } from "@/actions/verification/getOrganizerVerified";
 import SubscribeBell from "@/discovery/molecules/SubscribeBell";
 import IdentityCheckedBadge from "@/identity/molecules/IdentityCheckedBadge";
+import AccountShopLink from "@/shop/buyer/molecules/AccountShopLink";
 import FollowButton from "@/spotlight/molecules/FollowButton";
+import PageExtrasSection from "@/tools/organisms/PageExtrasSection";
+import UpdatesSection from "@/tools/organisms/UpdatesSection";
 import VerifiedBadgePopover from "@/verification/molecules/VerifiedBadgePopover";
 import { getLocale, getTranslations } from "next-intl/server";
 type LayoutUserProp = {
@@ -204,9 +207,11 @@ export default async function ProfileDetails({
                 >
                   <MdOutlineSettings className="text-xl text-muted-foreground" />
                 </Link>
+                <AccountShopLink accountId={userId} />
               </>
             ) : deleted ? null : (
               <>
+                <AccountShopLink accountId={userId} />
                 <FollowButton
                   kind="organizer"
                   targetId={userId}
@@ -237,8 +242,22 @@ export default async function ProfileDetails({
               </>
             )}
           </div>
+
+          {/* The account's links and common questions (hidden while the
+              tool is off for the visitor or there are none). */}
+          {deleted ? null : (
+            <PageExtrasSection
+              ownerKind="account"
+              ownerId={userId}
+              variant="profile"
+            />
+          )}
         </div>
       </div>
+
+      {/* Its latest update to followers (hidden while announcements are
+          off for the visitor or there are none). */}
+      {deleted ? null : <UpdatesSection accountId={userId} variant="profile" />}
 
       <ProfileHighlightsSection
         username={username}

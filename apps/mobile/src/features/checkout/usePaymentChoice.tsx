@@ -25,7 +25,15 @@ export type PaymentTarget =
   | { kind: "ticket"; checkoutSessionIds: string[] }
   | { kind: "event" | "place" | "spotlight"; checkoutId: string }
   /** A part of a Pay small small plan. */
-  | { kind: "plan"; planId: string };
+  | { kind: "plan"; planId: string }
+  /** A shop order: the shop's market decides how it can be paid. */
+  | { kind: "shop"; shopId: string }
+  /** A boost or a featured shop: the subject's market decides. */
+  | {
+      kind: "tool";
+      toolKind: "announcement_boost" | "shop_feature";
+      subjectId: string;
+    };
 
 export type PaymentChoice =
   | { paymentMethodId: string; method: null }
@@ -51,7 +59,11 @@ export function usePaymentChoice(target: PaymentTarget | null) {
       ? [...target.checkoutSessionIds].sort().join(",")
       : target?.kind === "plan"
         ? target.planId
-        : (target?.checkoutId ?? "");
+        : target?.kind === "shop"
+          ? target.shopId
+          : target?.kind === "tool"
+            ? `${target.toolKind}:${target.subjectId}`
+            : (target?.checkoutId ?? "");
   const options = useQuery({
     queryKey: ["payment-options", target?.kind ?? null, key],
     queryFn: () =>

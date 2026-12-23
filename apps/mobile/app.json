@@ -86,6 +86,16 @@
               "scheme": "https",
               "host": "abontenhub.com",
               "pathPrefix": "/stories"
+            },
+            {
+              "scheme": "https",
+              "host": "abontenhub.com",
+              "pathPrefix": "/shop"
+            },
+            {
+              "scheme": "https",
+              "host": "abontenhub.com",
+              "pathPrefix": "/orders"
             }
           ],
           "category": ["BROWSABLE", "DEFAULT"]

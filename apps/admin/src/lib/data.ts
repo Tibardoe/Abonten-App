@@ -146,6 +146,16 @@ import {
   listAdminStaffCore,
 } from "@abonten/services/admin/settings/adminSettingsCore";
 import {
+  type ShopAdminOrderView,
+  getAdminShopCore,
+  getAdminShopOrderCore,
+  getShopOverviewCore,
+  getShopSettingsCore,
+  listAdminShopOrdersCore,
+  listAdminShopsCore,
+  listShopReviewQueueCore,
+} from "@abonten/services/admin/shop/shopAdminCore";
+import {
   getShowcaseAdminViewCore,
   getShowcaseSettingsCore,
 } from "@abonten/services/admin/showcase/showcaseAdminCore";
@@ -172,6 +182,13 @@ import {
   getTicketTransferSettingsCore,
   listTicketTransfersAdminCore,
 } from "@abonten/services/admin/ticketTransfers/ticketTransfersAdminCore";
+import {
+  getToolSettingsAdminCore,
+  getToolsAdminOverviewCore,
+  listAnnouncementsAdminCore,
+  listToolPurchasesAdminCore,
+  listToolTiersAdminCore,
+} from "@abonten/services/admin/tools/toolsAdminCore";
 import {
   type ListUsersFilters,
   getUserDetailCore,
@@ -1117,4 +1134,215 @@ export async function loadTeam(teamId: string) {
   const ctx = await requireAdmin();
   const team = await getTeamAdminCore(getServiceClient(), ctx, teamId);
   return { ctx, team };
+}
+
+// ── Admin › Shop ────────────────────────────────────────────
+
+const SHOP_ORDER_VIEWS = new Set<ShopAdminOrderView>([
+  "all",
+  "open",
+  "problems",
+  "refunds",
+]);
+const SHOP_STATUSES = new Set(["open", "paused", "closed"]);
+const isUuid = (v: string | undefined) =>
+  v && /^[0-9a-f-]{36}$/i.test(v) ? v : undefined;
+
+/** Admin › Shop: the counts and the last 30 days' sales per currency. */
+export async function loadShopOverview() {
+  const ctx = await requireAdmin();
+  const overview = await getShopOverviewCore(getServiceClient(), ctx);
+  return { ctx, overview };
+}
+
+/** Admin › Shop › Settings: the programme switches and limits. */
+export async function loadShopSettings() {
+  const ctx = await requireAdmin();
+  const settings = await getShopSettingsCore(getServiceClient(), ctx);
+  return { ctx, settings };
+}
+
+/** Admin › Shop › First checks: products waiting, oldest first. */
+export async function loadShopReviewQueue() {
+  const ctx = await requireAdmin();
+  const queue = await listShopReviewQueueCore(getServiceClient(), ctx);
+  return { ctx, queue };
+}
+
+/** Admin › Shop › Shops: newest first, or a search / status. */
+export async function loadShops(
+  searchParams: Record<string, string | string[] | undefined>,
+) {
+  const ctx = await requireAdmin();
+  const q = typeof searchParams.q === "string" ? searchParams.q : "";
+  const status =
+    typeof searchParams.status === "string" &&
+    SHOP_STATUSES.has(searchParams.status)
+      ? (searchParams.status as "open" | "paused" | "closed")
+      : null;
+  const list = await listAdminShopsCore(getServiceClient(), ctx, {
+    search: q.slice(0, 80) || null,
+    status,
+  });
+  return { ctx, list, q, status };
+}
+
+/** Admin › Shop › one shop: settings, products and its latest orders. */
+export async function loadShop(shopId: string) {
+  const ctx = await requireAdmin();
+  const svc = getServiceClient();
+  const id = isUuid(shopId);
+  if (!id) {
+    return {
+      ctx,
+      shop: { status: 404, message: "That shop is gone." } as Awaited<
+        ReturnType<typeof getAdminShopCore>
+      >,
+      orders: null,
+    };
+  }
+  const [shop, orders] = await Promise.all([
+    getAdminShopCore(svc, ctx, id),
+    listAdminShopOrdersCore(svc, ctx, { shopId: id, limit: 20 }),
+  ]);
+  return { ctx, shop, orders };
+}
+
+/** Admin › Shop › Orders: a view, a code search, pages of 50. */
+export async function loadShopOrders(
+  searchParams: Record<string, string | string[] | undefined>,
+) {
+  const ctx = await requireAdmin();
+  const one = (k: string) => {
+    const v = searchParams[k];
+    return typeof v === "string" && v ? v : undefined;
+  };
+  const viewParam = one("view") as ShopAdminOrderView | undefined;
+  const view = viewParam && SHOP_ORDER_VIEWS.has(viewParam) ? viewParam : "all";
+  const q = (one("q") ?? "").slice(0, 40);
+  const before = one("before");
+  const list = await listAdminShopOrdersCore(getServiceClient(), ctx, {
+    view,
+    search: q || null,
+    shopId: isUuid(one("shop")) ?? null,
+    before: before && !Number.isNaN(Date.parse(before)) ? before : null,
+    limit: 50,
+  });
+  return { ctx, list, view, q };
+}
+
+/** Admin › Shop › one order: lines, money, record and staff actions. */
+export async function loadShopOrder(orderId: string) {
+  const ctx = await requireAdmin();
+  const id = isUuid(orderId);
+  const order = id
+    ? await getAdminShopOrderCore(getServiceClient(), ctx, id)
+    : ({ status: 404, message: "That order is gone." } as Awaited<
+        ReturnType<typeof getAdminShopOrderCore>
+      >);
+  return { ctx, order };
+}
+
+// ── Admin › Tools ───────────────────────────────────────────
+
+export type ToolAnnouncementView = "all" | "boosted" | "moderated";
+export type ToolPurchaseListView = "all" | "paid" | "running" | "refunds";
+
+const TOOL_ANNOUNCEMENT_VIEWS = new Set<ToolAnnouncementView>([
+  "all",
+  "boosted",
+  "moderated",
+]);
+const TOOL_PURCHASE_VIEWS = new Set<ToolPurchaseListView>([
+  "all",
+  "paid",
+  "running",
+  "refunds",
+]);
+const TOOL_PURCHASE_KINDS = new Set(["announcement_boost", "shop_feature"]);
+const isoOrNull = (v: string | undefined) =>
+  v && !Number.isNaN(Date.parse(v)) ? v : null;
+const oneParam =
+  (searchParams: Record<string, string | string[] | undefined>) =>
+  (k: string) => {
+    const v = searchParams[k];
+    return typeof v === "string" && v ? v : undefined;
+  };
+
+/** Admin › Tools: the counts and the last 30 days' purchases per currency. */
+export async function loadToolsOverview() {
+  const ctx = await requireAdmin();
+  const overview = await getToolsAdminOverviewCore(getServiceClient(), ctx);
+  return { ctx, overview };
+}
+
+/** Admin › Tools › Settings: the four programmes and their kill switches. */
+export async function loadToolSettings() {
+  const ctx = await requireAdmin();
+  const settings = await getToolSettingsAdminCore(getServiceClient(), ctx);
+  return { ctx, settings };
+}
+
+/** Admin › Tools › Prices: every tier, per market, kind and length. */
+export async function loadToolTiers() {
+  const ctx = await requireAdmin();
+  const tiers = await listToolTiersAdminCore(getServiceClient(), ctx);
+  return { ctx, tiers };
+}
+
+/** Admin › Tools › Updates: a view, newest first, pages of 50. */
+export async function loadToolAnnouncements(
+  searchParams: Record<string, string | string[] | undefined>,
+) {
+  const ctx = await requireAdmin();
+  const one = oneParam(searchParams);
+  const viewParam = one("view") as ToolAnnouncementView | undefined;
+  const view =
+    viewParam && TOOL_ANNOUNCEMENT_VIEWS.has(viewParam) ? viewParam : "all";
+  const list = await listAnnouncementsAdminCore(getServiceClient(), ctx, {
+    view,
+    before: isoOrNull(one("before")),
+    limit: 50,
+  });
+  return { ctx, list, view };
+}
+
+/**
+ * Admin › Tools › Purchases: a view, newest first, pages of 50; or one
+ * purchase with ?id= (the link Finance › Payment attempts gives).
+ */
+export async function loadToolPurchases(
+  searchParams: Record<string, string | string[] | undefined>,
+) {
+  const ctx = await requireAdmin();
+  const one = oneParam(searchParams);
+  const rawId = one("id");
+  const id = isUuid(rawId) ?? null;
+  const viewParam = one("view") as ToolPurchaseListView | undefined;
+  const view =
+    viewParam && TOOL_PURCHASE_VIEWS.has(viewParam) ? viewParam : "all";
+  const kindParam = one("kind");
+  const kind =
+    kindParam && TOOL_PURCHASE_KINDS.has(kindParam)
+      ? (kindParam as "announcement_boost" | "shop_feature")
+      : null;
+  if (rawId && !id) {
+    return {
+      ctx,
+      id: rawId,
+      view,
+      kind,
+      list: { status: 404, message: "That purchase is gone." } as Awaited<
+        ReturnType<typeof listToolPurchasesAdminCore>
+      >,
+    };
+  }
+  const list = await listToolPurchasesAdminCore(
+    getServiceClient(),
+    ctx,
+    id
+      ? { id, limit: 1 }
+      : { view, kind, before: isoOrNull(one("before")), limit: 50 },
+  );
+  return { ctx, id, view, kind, list };
 }

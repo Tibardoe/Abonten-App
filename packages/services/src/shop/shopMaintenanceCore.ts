@@ -1,5 +1,9 @@
 import { logger } from "@abonten/core/logger";
 import { getSupabaseServiceClient } from "../supabase/serviceClient";
+import {
+  handOverStuckToolRefunds,
+  requestPlannedToolRefunds,
+} from "../tools/toolRefunds";
 import { noticeShopOrderCancelled } from "./shopNotices";
 import {
   handOverStuckShopRefunds,
@@ -12,7 +16,9 @@ import {
 //   2. paid orders the seller did not accept in time are cancelled and
 //      refunded in full (BT9);
 //   3. planned refunds are asked of the provider, once each;
-//   4. refunds claimed but never confirmed go to staff.
+//   4. refunds claimed but never confirmed go to staff;
+//   5. the same two steps for refunds of boosts and featured shops
+//      (docs/architecture/business-tools.md), which share this job.
 // Each step is safe to repeat: the database decides what is due.
 
 const AUTO_CANCEL_BATCH = 100;
@@ -86,6 +92,12 @@ export async function runShopMaintenanceCore(): Promise<ShopMaintenanceResult> {
   result.refundsHandedToStaff = refunds.handedToStaff;
   result.refundsRetryLater = refunds.retryLater;
   result.stuckHandedOver = await handOverStuckShopRefunds();
+
+  const toolRefunds = await requestPlannedToolRefunds();
+  result.refundsRequested += toolRefunds.requested;
+  result.refundsHandedToStaff += toolRefunds.handedToStaff;
+  result.refundsRetryLater += toolRefunds.retryLater;
+  result.stuckHandedOver += await handOverStuckToolRefunds();
 
   return result;
 }

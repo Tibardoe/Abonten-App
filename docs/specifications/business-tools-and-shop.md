@@ -4,8 +4,8 @@ purpose: Design the Tools hub where organizers and places set up and pay for wha
 audience: Founder, engineering, operations, legal counsel
 scope: The Tools hub (web and app), the Shop (catalogue, menu, orders, pickup and seller delivery, payments, settlement, refunds, staff checks), announcements to followers and their paid boost, the sold-out waiting list, page extras (links and questions), featuring a shop, seller insights, the team capabilities they need, decisions BT1–BT16 and legal items Q1–Q9
 status: Draft
-version: 1.0
-lastReviewed: 2026-12-22
+version: 1.1
+lastReviewed: 2026-12-23
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: yes
@@ -17,6 +17,8 @@ complianceReviewRequired: yes
 The founder (2026-12-22): "why don't we have a tools feature, where users can go there and customize things how they want it, but with some of the features in tools maybe they will pay for it. Like an event wants to reach a wider audience, or a place wants to reach a wider audience, or a place wants to do a listing like a marketplace where people can actually come and buy stuff… explore and expand on that and implement all."
 
 **Approved for building on 2026-12-22**: the founder chose the recommended answer to the four questions that shape it (BT1–BT4). Everything new ships **switched off** (audience staff) behind its own programme setting and kill switch; opening the Shop to everyone waits on legal items Q1–Q9.
+
+**Built 2026-12-22/23.** How it was built, and where it differs from this design: [../architecture/shop.md](../architecture/shop.md) and [../architecture/business-tools.md](../architecture/business-tools.md). The main difference: boosts and featured shops share one price table and one purchase table (`tool_price_tier`, `tool_purchase`) instead of one set each, and a team's purchase is paid by the member with their own card or wallet.
 
 ## 1. What exists today (verified against code, 2026-12-22)
 
@@ -79,7 +81,7 @@ Organizers and places already have many tools, but each sits on its own screen a
 
 - An organizer or place posts a short update (up to 500 characters, an optional photo, an optional link to one of their own events, places or products). Followers get it in Notifications and as a push (quiet hours, at most one announcement push per follower per day across all accounts), and it shows on the profile or place page under **Updates** for 30 days.
 - **Free**: up to 2 announcements a week per account (BT10).
-- **Boost** (paid, BT4): show the announcement as a card labelled **Sponsored** in Explore and For you to people near the account's area for 3 or 7 days (tiers in `announcement_boost_tier`). No push to non-followers, ever. Paid like other promotions; not sold in the iPhone app.
+- **Boost** (paid, BT4): show the announcement as a card labelled **Sponsored** in Explore and For you to people near the account's area for 3 or 7 days (tiers in `tool_price_tier`). No push to non-followers, ever. Paid like other promotions; not sold in the iPhone app.
 
 ### 4.2 Waiting list for sold-out events
 
@@ -110,10 +112,13 @@ All new tables are **service-role only** (no client grants); every write goes th
 | `shop_order`, `shop_order_item`, `shop_order_event` | orders, their lines (name and price copied), and every change with who made it |
 | `organizer_ledger_entry.shop_order_id` + entry types `shop_sale`, `shop_refund` | seller money |
 | `payment_attempt.shop_order_id` | payment |
-| `announcement`, `announcement_delivery`, `announcement_boost_tier/checkout/boost` | updates to followers and their paid boost |
-| `event_waitlist` | people waiting for a sold-out event |
+| `announcement`, `announcement_delivery` | updates to followers, and who was told and pushed |
+| `event_waitlist`, `event_waitlist_state`, `event_waitlist_release` | people waiting for a sold-out event, whether each event was sold out when last looked at, and each time tickets came back |
 | `page_link`, `page_faq` | links and questions (owner: event, place or account) |
-| `shop_promotion_tier/checkout/promotion` | featuring a shop |
+| `tool_program_setting` | the switches and numbers of announcements, waiting lists, page extras and the paid tools (one row each) |
+| `tool_price_tier`, `tool_purchase` | prices per market and length, and each purchase of a paid tool (a boost or a featured shop) |
+| `announcement_boost`, `shop_feature` | when and where a boosted announcement or a featured shop shows |
+| `payment_attempt.tool_purchase_id` + transaction reason `Tool_Purchase` | paying for a paid tool (Abonten's money: no seller ledger row) |
 
 ## 6. Team capabilities
 

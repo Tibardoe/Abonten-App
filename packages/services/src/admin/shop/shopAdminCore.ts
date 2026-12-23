@@ -4,10 +4,14 @@ import type {
   ShopAdminOrderDetail,
   ShopAdminOrderRow,
   ShopAdminOverview,
+  ShopAdminProductRow,
   ShopAdminReviewItem,
   ShopAdminSettings,
+  ShopAdminShopDetail,
   ShopAdminShopRow,
   ShopCategory,
+  ShopProductStatus,
+  ShopReviewState,
   ShopStatus,
 } from "@abonten/types/shopType";
 import type { ServiceRoleClient } from "@abonten/types/supabaseClientType";
@@ -500,6 +504,166 @@ export async function listAdminShopsCore(
   };
 }
 
+/** One shop with its settings and every product (archived last). */
+export async function getAdminShopCore(
+  svc: ServiceRoleClient,
+  ctx: AdminContext,
+  shopId: string,
+): Promise<AdminEnvelope<ShopAdminShopDetail>> {
+  try {
+    assertPermission(ctx, "shop.view");
+  } catch (e) {
+    return denied(e);
+  }
+  const { data, error } = await svc
+    .from("shop")
+    .select(
+      "id, name, slug, about, image_public_id, image_version, status, paused_reason, moderation_state, moderation_reason, trusted_at, account_id, place_id, country_code, currency, timezone, pickup_enabled, pickup_address, pickup_instructions, delivery_enabled, delivery_fee, delivery_areas, delivery_note, ready_minutes, auto_accept, contact_phone, created_at, closed_at, place:place_id(name)",
+    )
+    .eq("id", shopId)
+    .maybeSingle();
+  if (error) return failed("shop read failed", error.message);
+  type Row = {
+    id: string;
+    name: string;
+    slug: string;
+    about: string | null;
+    image_public_id: string | null;
+    image_version: string | null;
+    status: string;
+    paused_reason: string | null;
+    moderation_state: string;
+    moderation_reason: string | null;
+    trusted_at: string | null;
+    account_id: string;
+    place_id: string | null;
+    country_code: string;
+    currency: string;
+    timezone: string;
+    pickup_enabled: boolean;
+    pickup_address: string | null;
+    pickup_instructions: string | null;
+    delivery_enabled: boolean;
+    delivery_fee: number | string;
+    delivery_areas: string | null;
+    delivery_note: string | null;
+    ready_minutes: number | null;
+    auto_accept: boolean;
+    contact_phone: string | null;
+    created_at: string;
+    closed_at: string | null;
+    place: { name: string } | null;
+  };
+  const r = data as unknown as Row | null;
+  if (!r) return { status: 404, message: "That shop is gone." };
+  const currency = r.currency.trim();
+  const [productsRes, profilesRes] = await Promise.all([
+    svc
+      .from("shop_product")
+      .select(
+        "id, name, description, category, price, currency, photos, sell_online, status, review_state, review_reason, moderation_state, stock, sold_count, event_id, position, created_at",
+      )
+      .eq("shop_id", r.id)
+      .order("position", { ascending: true })
+      .order("created_at", { ascending: true })
+      .limit(2000),
+    profilesFor(svc, [r.account_id]).then(
+      (m) => ({ profiles: m, error: null as string | null }),
+      (e) => ({ profiles: new Map<string, Profile>(), error: String(e) }),
+    ),
+  ]);
+  if (productsRes.error)
+    return failed("products read failed", productsRes.error.message);
+  if (profilesRes.error)
+    return failed("profiles read failed", profilesRes.error);
+  type ProductRow = {
+    id: string;
+    name: string;
+    description: string | null;
+    category: string;
+    price: number | string;
+    currency: string;
+    photos: unknown;
+    sell_online: boolean;
+    status: string;
+    review_state: string;
+    review_reason: string | null;
+    moderation_state: string;
+    stock: number | null;
+    sold_count: number;
+    event_id: string | null;
+    created_at: string;
+  };
+  const productRows = (productsRes.data ?? []) as unknown as ProductRow[];
+  const products: ShopAdminProductRow[] = productRows
+    .map((p) => {
+      const c = p.currency.trim();
+      return {
+        id: p.id,
+        name: p.name,
+        description: p.description,
+        category: p.category as ShopCategory,
+        priceMinor: minor(p.price, c),
+        currency: c,
+        photos: photosFrom(p.photos),
+        sellOnline: p.sell_online,
+        status: p.status as ShopProductStatus,
+        reviewState: p.review_state as ShopReviewState,
+        reviewReason: p.review_reason,
+        moderationState: p.moderation_state,
+        stock: p.stock,
+        soldCount: p.sold_count,
+        eventId: p.event_id,
+        createdAt: p.created_at,
+      };
+    })
+    .sort(
+      (a, b) =>
+        Number(a.status === "archived") - Number(b.status === "archived"),
+    );
+  const profile = profilesRes.profiles.get(r.account_id);
+  return {
+    status: 200,
+    data: {
+      id: r.id,
+      name: r.name,
+      slug: r.slug,
+      status: r.status as ShopStatus,
+      pausedReason: r.paused_reason,
+      moderationState: r.moderation_state,
+      trusted: !!r.trusted_at,
+      accountId: r.account_id,
+      sellerName: profile?.name ?? null,
+      sellerUsername: profile?.username ?? null,
+      isTeam: profile?.isTeam ?? false,
+      placeId: r.place_id,
+      placeName: r.place?.name ?? null,
+      countryCode: r.country_code.trim(),
+      currency,
+      productCount: products.filter((p) => p.status !== "archived").length,
+      createdAt: r.created_at,
+      about: r.about,
+      image: r.image_public_id
+        ? { publicId: r.image_public_id, version: r.image_version }
+        : null,
+      timezone: r.timezone,
+      pickupEnabled: r.pickup_enabled,
+      pickupAddress: r.pickup_address,
+      pickupInstructions: r.pickup_instructions,
+      deliveryEnabled: r.delivery_enabled,
+      deliveryFeeMinor: minor(r.delivery_fee, currency),
+      deliveryAreas: r.delivery_areas,
+      deliveryNote: r.delivery_note,
+      readyMinutes: r.ready_minutes,
+      autoAccept: r.auto_accept,
+      contactPhone: r.contact_phone,
+      moderationReason: r.moderation_reason,
+      closedAt: r.closed_at,
+      products,
+    },
+  };
+}
+
 /** Staff pause a shop (the seller cannot reopen it) or lift their pause. */
 export async function adminShopActionCore(
   svc: ServiceRoleClient,
@@ -590,6 +754,9 @@ export async function listAdminShopOrdersCore(
     view?: ShopAdminOrderView;
     search?: string | null;
     shopId?: string | null;
+    /** Older than this (the last row's createdAt): the next page. */
+    before?: string | null;
+    limit?: number;
   } = {},
 ): Promise<AdminEnvelope<ShopAdminOrderRow[]>> {
   try {
@@ -597,12 +764,16 @@ export async function listAdminShopOrdersCore(
   } catch (e) {
     return denied(e);
   }
+  const limit = Math.min(Math.max(Math.trunc(input.limit ?? 200), 1), 200);
   let query = svc
     .from("shop_order")
     .select(ADMIN_ORDER_COLUMNS)
     .not("transaction_id", "is", null)
     .order("created_at", { ascending: false })
-    .limit(200);
+    .limit(limit);
+  if (input.before && !Number.isNaN(Date.parse(input.before))) {
+    query = query.lt("created_at", input.before);
+  }
   switch (input.view ?? "all") {
     case "open":
       query = query.in("status", [
@@ -618,7 +789,12 @@ export async function listAdminShopOrdersCore(
         .is("problem_resolved_at", null);
       break;
     case "refunds":
-      query = query.in("refund_status", ["failed", "requesting", "planned"]);
+      query = query.in("refund_status", [
+        "failed",
+        "requesting",
+        "requested",
+        "planned",
+      ]);
       break;
     default:
       break;

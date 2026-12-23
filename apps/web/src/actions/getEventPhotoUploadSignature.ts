@@ -24,6 +24,8 @@ export default withActionLocale(
     // Managing as a team: the chosen team, if the person's role covers this.
     const actor = await actingFor(user.id, "events.manage");
     if (actor.error) return actor.error;
-    return buildCloudinaryUploadSignature(actor.accountId, "event_photo");
+    return buildCloudinaryUploadSignature(user.id, "event_photo", {
+      folderOwnerId: actor.accountId,
+    });
   },
 );

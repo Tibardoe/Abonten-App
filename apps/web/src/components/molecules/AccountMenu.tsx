@@ -13,6 +13,7 @@ import { useFieldOpsMe } from "@/hooks/useFieldOpsMe";
 import { useRewardsProgram } from "@/hooks/useRewardsProgram";
 import { useSafetyProgram } from "@/hooks/useSafetyProgram";
 import { useTicketPlanNav } from "@/hooks/useTicketPlanNav";
+import { ShopOrdersMenuItem } from "@/shop/buyer/molecules/ShopOrdersNavLink";
 import { HELP_PATH } from "@abonten/core/brand/socialLinks";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -106,6 +107,8 @@ export default function AccountMenu({
             {t("transactions")}
           </Link>
         </DropdownMenuItem>
+
+        <ShopOrdersMenuItem />
 
         {(plans.enabled || plans.openPlans > 0) && (
           <DropdownMenuItem asChild className="gap-2">

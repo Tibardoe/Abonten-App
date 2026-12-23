@@ -53,13 +53,18 @@ export function getPaymentMethodDisplay(
   }
 
   const details = method.details as CardPaymentMethodDetails;
-  const expiry = `${String(details.expiryMonth).padStart(2, "0")}/${String(
-    details.expiryYear,
-  ).slice(-2)}`;
+  // A card row without its expiry (test fixtures, a provider that sent none)
+  // shows no "exp" part rather than "exp undefined/ed".
+  const expiry =
+    details.expiryMonth && details.expiryYear
+      ? ` · ${texts.exp} ${String(details.expiryMonth).padStart(2, "0")}/${String(
+          details.expiryYear,
+        ).slice(-2)}`
+      : "";
 
   return {
     title: details.label?.trim() || details.brand,
-    subtitle: `${details.brand} •••• ${details.last4} · ${texts.exp} ${expiry}`,
+    subtitle: `${details.brand} •••• ${details.last4}${expiry}`,
   };
 }
 

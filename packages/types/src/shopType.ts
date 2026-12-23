@@ -207,6 +207,8 @@ export type ShopOrderView = {
   fulfilment: ShopFulfilment;
   eventId: string | null;
   eventTitle: string | null;
+  /** The shop's IANA zone: show the order's times in it. */
+  timezone: string;
   currency: string;
   subtotalMinor: number;
   deliveryFeeMinor: number;
@@ -326,6 +328,10 @@ export type ShopProductSaveInput = {
 };
 
 export type ShopBrowseFilter = {
+  /** One shop's products only. */
+  shopId?: string | null;
+  /** One event's Extras only. */
+  eventId?: string | null;
   category?: ShopCategory | null;
   query?: string | null;
   lat?: number | null;
@@ -357,17 +363,36 @@ export type ShopInsights = {
 export type ShopSellerHome = {
   program: ShopProgram;
   shops: ShopManage[];
-  /** The account's places that have no open shop yet. */
-  places: { id: string; name: string; slug: string | null }[];
+  /**
+   * The account's places that have no open shop yet, with the currency a
+   * shop there would sell in (its market's).
+   */
+  places: { id: string; name: string; slug: string | null; currency: string }[];
   /** No shop of the account's own (not tied to a place) yet. */
   canOpenOwnShop: boolean;
+  /** The currency the account's own shop would sell in. */
+  ownShopCurrency: string;
 };
 
 /** A shop's page: the shop and its first products. */
 export type ShopPage = { shop: ShopPublic; products: ShopProductPage };
 
 /** One product with its options and its shop. */
-export type ShopProductDetail = { product: ShopProductView; shop: ShopPublic };
+/** The event an Extra is picked up at, for the item's page. */
+export type ShopProductEvent = {
+  id: string;
+  code: string;
+  title: string;
+  startsAt: string | null;
+  timezone: string;
+};
+
+export type ShopProductDetail = {
+  product: ShopProductView;
+  shop: ShopPublic;
+  /** Set when the item is picked up at an event that is still listed. */
+  event: ShopProductEvent | null;
+};
 
 /** A step in an order's record, for the seller's and staff's timelines. */
 export type ShopOrderHistoryEntry = {
@@ -460,4 +485,44 @@ export type ShopAdminOrderRow = ShopOrderView & {
 
 export type ShopAdminOrderDetail = ShopAdminOrderRow & {
   history: (ShopOrderHistoryEntry & { detail: Record<string, unknown> })[];
+};
+
+/** One product in Admin › Shop › a shop (every state, archived last). */
+export type ShopAdminProductRow = {
+  id: string;
+  name: string;
+  description: string | null;
+  category: ShopCategory;
+  priceMinor: number;
+  currency: string;
+  photos: ShopPhoto[];
+  sellOnline: boolean;
+  status: ShopProductStatus;
+  reviewState: ShopReviewState;
+  reviewReason: string | null;
+  moderationState: string;
+  stock: number | null;
+  soldCount: number;
+  eventId: string | null;
+  createdAt: string;
+};
+
+/** Admin › Shop › one shop: its settings and every product. */
+export type ShopAdminShopDetail = ShopAdminShopRow & {
+  about: string | null;
+  image: ShopPhoto | null;
+  timezone: string;
+  pickupEnabled: boolean;
+  pickupAddress: string | null;
+  pickupInstructions: string | null;
+  deliveryEnabled: boolean;
+  deliveryFeeMinor: number;
+  deliveryAreas: string | null;
+  deliveryNote: string | null;
+  readyMinutes: number | null;
+  autoAccept: boolean;
+  contactPhone: string | null;
+  moderationReason: string | null;
+  closedAt: string | null;
+  products: ShopAdminProductRow[];
 };

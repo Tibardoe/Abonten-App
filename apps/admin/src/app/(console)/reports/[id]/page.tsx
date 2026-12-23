@@ -19,6 +19,15 @@ export default async function ReportDetailPage({
     return <EmptyState>{res.message ?? "Report not found."}</EmptyState>;
   }
   const r = res.data;
+  // A reported shop or shop item opens its shop's page in Admin › Shop
+  // (products with their check and moderation state, orders, pausing).
+  const snapshotShopId = r.targetSnapshot?.shop_id;
+  const shopHref =
+    r.targetType === "shop"
+      ? `/shop/shops/${r.targetId}`
+      : r.targetType === "shop_product" && typeof snapshotShopId === "string"
+        ? `/shop/shops/${snapshotShopId}`
+        : null;
 
   return (
     <div>
@@ -60,6 +69,13 @@ export default async function ReportDetailPage({
 
           <Card className="p-4">
             <h3 className="mb-2 text-sm font-semibold">Target snapshot</h3>
+            {shopHref ? (
+              <p className="mb-2 text-sm">
+                <Link href={shopHref} className="text-primary hover:underline">
+                  Open the shop in Admin › Shop
+                </Link>
+              </p>
+            ) : null}
             {r.targetSnapshot ? (
               <pre className="max-h-64 overflow-auto rounded bg-muted/50 p-2 text-xs">
                 {JSON.stringify(r.targetSnapshot, null, 2)}

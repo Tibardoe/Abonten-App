@@ -23,6 +23,8 @@ export const getShopPhotoUploadSignature = withActionLocale(
         message: seller.error.message,
       };
     }
-    return buildCloudinaryUploadSignature(seller.actor.accountId, "shop_photo");
+    return buildCloudinaryUploadSignature(seller.actor.personId, "shop_photo", {
+      folderOwnerId: seller.actor.accountId,
+    });
   },
 );

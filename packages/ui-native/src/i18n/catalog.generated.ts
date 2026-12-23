@@ -30,11 +30,17 @@ import akRewards from "@abonten/i18n/messages/ak/rewards.json";
 import akSafety from "@abonten/i18n/messages/ak/safety.json";
 import akSearch from "@abonten/i18n/messages/ak/search.json";
 import akSettings from "@abonten/i18n/messages/ak/settings.json";
+import akShop from "@abonten/i18n/messages/ak/shop.json";
+import akShopApp from "@abonten/i18n/messages/ak/shopApp.json";
+import akShopAppSeller from "@abonten/i18n/messages/ak/shopAppSeller.json";
+import akShopSeller from "@abonten/i18n/messages/ak/shopSeller.json";
 import akShowcase from "@abonten/i18n/messages/ak/showcase.json";
 import akSpotlight from "@abonten/i18n/messages/ak/spotlight.json";
 import akTeams from "@abonten/i18n/messages/ak/teams.json";
 import akTicketPlans from "@abonten/i18n/messages/ak/ticketPlans.json";
 import akTickets from "@abonten/i18n/messages/ak/tickets.json";
+import akTools from "@abonten/i18n/messages/ak/tools.json";
+import akToolsApp from "@abonten/i18n/messages/ak/toolsApp.json";
 import akTransactions from "@abonten/i18n/messages/ak/transactions.json";
 import akValidation from "@abonten/i18n/messages/ak/validation.json";
 import akVerification from "@abonten/i18n/messages/ak/verification.json";
@@ -68,11 +74,17 @@ import deRewards from "@abonten/i18n/messages/de/rewards.json";
 import deSafety from "@abonten/i18n/messages/de/safety.json";
 import deSearch from "@abonten/i18n/messages/de/search.json";
 import deSettings from "@abonten/i18n/messages/de/settings.json";
+import deShop from "@abonten/i18n/messages/de/shop.json";
+import deShopApp from "@abonten/i18n/messages/de/shopApp.json";
+import deShopAppSeller from "@abonten/i18n/messages/de/shopAppSeller.json";
+import deShopSeller from "@abonten/i18n/messages/de/shopSeller.json";
 import deShowcase from "@abonten/i18n/messages/de/showcase.json";
 import deSpotlight from "@abonten/i18n/messages/de/spotlight.json";
 import deTeams from "@abonten/i18n/messages/de/teams.json";
 import deTicketPlans from "@abonten/i18n/messages/de/ticketPlans.json";
 import deTickets from "@abonten/i18n/messages/de/tickets.json";
+import deTools from "@abonten/i18n/messages/de/tools.json";
+import deToolsApp from "@abonten/i18n/messages/de/toolsApp.json";
 import deTransactions from "@abonten/i18n/messages/de/transactions.json";
 import deValidation from "@abonten/i18n/messages/de/validation.json";
 import deVerification from "@abonten/i18n/messages/de/verification.json";
@@ -106,11 +118,17 @@ import enRewards from "@abonten/i18n/messages/en/rewards.json";
 import enSafety from "@abonten/i18n/messages/en/safety.json";
 import enSearch from "@abonten/i18n/messages/en/search.json";
 import enSettings from "@abonten/i18n/messages/en/settings.json";
+import enShop from "@abonten/i18n/messages/en/shop.json";
+import enShopApp from "@abonten/i18n/messages/en/shopApp.json";
+import enShopAppSeller from "@abonten/i18n/messages/en/shopAppSeller.json";
+import enShopSeller from "@abonten/i18n/messages/en/shopSeller.json";
 import enShowcase from "@abonten/i18n/messages/en/showcase.json";
 import enSpotlight from "@abonten/i18n/messages/en/spotlight.json";
 import enTeams from "@abonten/i18n/messages/en/teams.json";
 import enTicketPlans from "@abonten/i18n/messages/en/ticketPlans.json";
 import enTickets from "@abonten/i18n/messages/en/tickets.json";
+import enTools from "@abonten/i18n/messages/en/tools.json";
+import enToolsApp from "@abonten/i18n/messages/en/toolsApp.json";
 import enTransactions from "@abonten/i18n/messages/en/transactions.json";
 import enValidation from "@abonten/i18n/messages/en/validation.json";
 import enVerification from "@abonten/i18n/messages/en/verification.json";
@@ -144,11 +162,17 @@ import esRewards from "@abonten/i18n/messages/es/rewards.json";
 import esSafety from "@abonten/i18n/messages/es/safety.json";
 import esSearch from "@abonten/i18n/messages/es/search.json";
 import esSettings from "@abonten/i18n/messages/es/settings.json";
+import esShop from "@abonten/i18n/messages/es/shop.json";
+import esShopApp from "@abonten/i18n/messages/es/shopApp.json";
+import esShopAppSeller from "@abonten/i18n/messages/es/shopAppSeller.json";
+import esShopSeller from "@abonten/i18n/messages/es/shopSeller.json";
 import esShowcase from "@abonten/i18n/messages/es/showcase.json";
 import esSpotlight from "@abonten/i18n/messages/es/spotlight.json";
 import esTeams from "@abonten/i18n/messages/es/teams.json";
 import esTicketPlans from "@abonten/i18n/messages/es/ticketPlans.json";
 import esTickets from "@abonten/i18n/messages/es/tickets.json";
+import esTools from "@abonten/i18n/messages/es/tools.json";
+import esToolsApp from "@abonten/i18n/messages/es/toolsApp.json";
 import esTransactions from "@abonten/i18n/messages/es/transactions.json";
 import esValidation from "@abonten/i18n/messages/es/validation.json";
 import esVerification from "@abonten/i18n/messages/es/verification.json";
@@ -182,11 +206,17 @@ import frRewards from "@abonten/i18n/messages/fr/rewards.json";
 import frSafety from "@abonten/i18n/messages/fr/safety.json";
 import frSearch from "@abonten/i18n/messages/fr/search.json";
 import frSettings from "@abonten/i18n/messages/fr/settings.json";
+import frShop from "@abonten/i18n/messages/fr/shop.json";
+import frShopApp from "@abonten/i18n/messages/fr/shopApp.json";
+import frShopAppSeller from "@abonten/i18n/messages/fr/shopAppSeller.json";
+import frShopSeller from "@abonten/i18n/messages/fr/shopSeller.json";
 import frShowcase from "@abonten/i18n/messages/fr/showcase.json";
 import frSpotlight from "@abonten/i18n/messages/fr/spotlight.json";
 import frTeams from "@abonten/i18n/messages/fr/teams.json";
 import frTicketPlans from "@abonten/i18n/messages/fr/ticketPlans.json";
 import frTickets from "@abonten/i18n/messages/fr/tickets.json";
+import frTools from "@abonten/i18n/messages/fr/tools.json";
+import frToolsApp from "@abonten/i18n/messages/fr/toolsApp.json";
 import frTransactions from "@abonten/i18n/messages/fr/transactions.json";
 import frValidation from "@abonten/i18n/messages/fr/validation.json";
 import frVerification from "@abonten/i18n/messages/fr/verification.json";
@@ -220,11 +250,17 @@ import ptRewards from "@abonten/i18n/messages/pt/rewards.json";
 import ptSafety from "@abonten/i18n/messages/pt/safety.json";
 import ptSearch from "@abonten/i18n/messages/pt/search.json";
 import ptSettings from "@abonten/i18n/messages/pt/settings.json";
+import ptShop from "@abonten/i18n/messages/pt/shop.json";
+import ptShopApp from "@abonten/i18n/messages/pt/shopApp.json";
+import ptShopAppSeller from "@abonten/i18n/messages/pt/shopAppSeller.json";
+import ptShopSeller from "@abonten/i18n/messages/pt/shopSeller.json";
 import ptShowcase from "@abonten/i18n/messages/pt/showcase.json";
 import ptSpotlight from "@abonten/i18n/messages/pt/spotlight.json";
 import ptTeams from "@abonten/i18n/messages/pt/teams.json";
 import ptTicketPlans from "@abonten/i18n/messages/pt/ticketPlans.json";
 import ptTickets from "@abonten/i18n/messages/pt/tickets.json";
+import ptTools from "@abonten/i18n/messages/pt/tools.json";
+import ptToolsApp from "@abonten/i18n/messages/pt/toolsApp.json";
 import ptTransactions from "@abonten/i18n/messages/pt/transactions.json";
 import ptValidation from "@abonten/i18n/messages/pt/validation.json";
 import ptVerification from "@abonten/i18n/messages/pt/verification.json";
@@ -265,11 +301,17 @@ export const CATALOG: Record<I18nLocale, LocaleMessages> = {
     safety: enSafety,
     search: enSearch,
     settings: enSettings,
+    shop: enShop,
+    shopApp: enShopApp,
+    shopAppSeller: enShopAppSeller,
+    shopSeller: enShopSeller,
     showcase: enShowcase,
     spotlight: enSpotlight,
     teams: enTeams,
     ticketPlans: enTicketPlans,
     tickets: enTickets,
+    tools: enTools,
+    toolsApp: enToolsApp,
     transactions: enTransactions,
     validation: enValidation,
     verification: enVerification,
@@ -305,11 +347,17 @@ export const CATALOG: Record<I18nLocale, LocaleMessages> = {
     safety: akSafety,
     search: akSearch,
     settings: akSettings,
+    shop: akShop,
+    shopApp: akShopApp,
+    shopAppSeller: akShopAppSeller,
+    shopSeller: akShopSeller,
     showcase: akShowcase,
     spotlight: akSpotlight,
     teams: akTeams,
     ticketPlans: akTicketPlans,
     tickets: akTickets,
+    tools: akTools,
+    toolsApp: akToolsApp,
     transactions: akTransactions,
     validation: akValidation,
     verification: akVerification,
@@ -345,11 +393,17 @@ export const CATALOG: Record<I18nLocale, LocaleMessages> = {
     safety: deSafety,
     search: deSearch,
     settings: deSettings,
+    shop: deShop,
+    shopApp: deShopApp,
+    shopAppSeller: deShopAppSeller,
+    shopSeller: deShopSeller,
     showcase: deShowcase,
     spotlight: deSpotlight,
     teams: deTeams,
     ticketPlans: deTicketPlans,
     tickets: deTickets,
+    tools: deTools,
+    toolsApp: deToolsApp,
     transactions: deTransactions,
     validation: deValidation,
     verification: deVerification,
@@ -385,11 +439,17 @@ export const CATALOG: Record<I18nLocale, LocaleMessages> = {
     safety: esSafety,
     search: esSearch,
     settings: esSettings,
+    shop: esShop,
+    shopApp: esShopApp,
+    shopAppSeller: esShopAppSeller,
+    shopSeller: esShopSeller,
     showcase: esShowcase,
     spotlight: esSpotlight,
     teams: esTeams,
     ticketPlans: esTicketPlans,
     tickets: esTickets,
+    tools: esTools,
+    toolsApp: esToolsApp,
     transactions: esTransactions,
     validation: esValidation,
     verification: esVerification,
@@ -425,11 +485,17 @@ export const CATALOG: Record<I18nLocale, LocaleMessages> = {
     safety: frSafety,
     search: frSearch,
     settings: frSettings,
+    shop: frShop,
+    shopApp: frShopApp,
+    shopAppSeller: frShopAppSeller,
+    shopSeller: frShopSeller,
     showcase: frShowcase,
     spotlight: frSpotlight,
     teams: frTeams,
     ticketPlans: frTicketPlans,
     tickets: frTickets,
+    tools: frTools,
+    toolsApp: frToolsApp,
     transactions: frTransactions,
     validation: frValidation,
     verification: frVerification,
@@ -465,11 +531,17 @@ export const CATALOG: Record<I18nLocale, LocaleMessages> = {
     safety: ptSafety,
     search: ptSearch,
     settings: ptSettings,
+    shop: ptShop,
+    shopApp: ptShopApp,
+    shopAppSeller: ptShopAppSeller,
+    shopSeller: ptShopSeller,
     showcase: ptShowcase,
     spotlight: ptSpotlight,
     teams: ptTeams,
     ticketPlans: ptTicketPlans,
     tickets: ptTickets,
+    tools: ptTools,
+    toolsApp: ptToolsApp,
     transactions: ptTransactions,
     validation: ptValidation,
     verification: ptVerification,
