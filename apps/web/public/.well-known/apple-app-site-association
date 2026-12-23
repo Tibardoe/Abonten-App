@@ -12,7 +12,11 @@
           { "/": "/weekly/*", "comment": "Open an Abonten Weekly area or edition in the app" },
           { "/": "/spotlight", "comment": "Open Spotlight in the app" },
           { "/": "/spotlight/*", "comment": "Open a Spotlight in the app" },
-          { "/": "/stories/*", "comment": "Open a Story in the app" }
+          { "/": "/stories/*", "comment": "Open a Story in the app" },
+          { "/": "/shop", "comment": "Open the Shop in the app" },
+          { "/": "/shop/*", "comment": "Open a shop or one of its items in the app" },
+          { "/": "/orders", "comment": "Open your shop orders in the app" },
+          { "/": "/orders/*", "comment": "Open a shop order in the app" }
         ]
       }
     ]

@@ -82,6 +82,10 @@ function StackHost() {
         dangerouslySingular={(_, params) => idParam(params.username)}
       />
       <Stack.Screen
+        name="orders/[code]"
+        dangerouslySingular={(_, params) => idParam(params.code)}
+      />
+      <Stack.Screen
         name="event/new"
         options={{ animation: "slide_from_bottom" }}
       />

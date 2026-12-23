@@ -40,6 +40,11 @@ const KIND_ICON: Record<NotificationEntityKind, IoniconName> = {
   team_money: "wallet-outline",
   payout: "cash-outline",
   listing_views: "stats-chart-outline",
+  shop_purchase: "bag-handle-outline",
+  shop_sale: "storefront-outline",
+  shop_product: "pricetag-outline",
+  announcement: "megaphone-outline",
+  tool_purchase: "rocket-outline",
 };
 
 function fallbackIcon(kind?: NotificationEntityKind): IoniconName {

@@ -34,6 +34,9 @@ const MODERATABLE: ReportTargetType[] = [
   "spotlight",
   "story",
   "content_comment",
+  "shop",
+  "shop_product",
+  "announcement",
 ];
 
 type Res = { status: number; message?: string };

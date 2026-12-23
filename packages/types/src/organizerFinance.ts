@@ -6,7 +6,8 @@ export type OrganizerFinanceOverviewRow = {
 };
 
 export type OrganizerPendingEarningRow = {
-  event_id: string;
+  /** Null for a shop's pending money; event_title is then the shop's name. */
+  event_id: string | null;
   event_title: string;
   currency: string;
   amount: number;
@@ -29,7 +30,11 @@ export type OrganizerLedgerTransactionLine =
   /** Paid to a promoter out of this sale (Rewards Phase 8), negative. */
   | "promoter_commission"
   /** A promoter commission given back (refund, cancellation, review). */
-  | "promoter_commission_reversal";
+  | "promoter_commission_reversal"
+  /** A shop order's money (items and delivery), event_title = the shop. */
+  | "shop_sale"
+  /** A shop order cancelled and refunded, negative. */
+  | "shop_refund";
 
 export type OrganizerLedgerTransactionRow = {
   entry_id: string;

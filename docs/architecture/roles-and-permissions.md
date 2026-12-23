@@ -4,8 +4,8 @@ purpose: The complete role model as enforced — how end-user roles are derived,
 audience: Engineering, security/compliance reviewers
 scope: user_info, admin_* tables, fieldops_team_member, RLS policies in supabase/migrations
 status: Approved
-version: 1.4
-lastReviewed: 2026-11-21
+version: 1.5
+lastReviewed: 2026-12-23
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: no
@@ -80,6 +80,11 @@ Moderating posts and comments uses `moderation.*`. Detail: [spotlight-and-storie
 | `social.manage` | Mark queued posts posted or skipped, put them back, change the queue settings (no step-up) | operations, moderator |
 | `showcase.view` | Admin › Showcase: every market's "On Abonten" entries, whether each shows and why not, tap and follow counts, the settings ([admin/showcase.md](../admin/showcase.md)) | operations, moderator, support_admin, analyst, field_ops_manager |
 | `showcase.edit` | Add, move, edit and remove entries; change the settings (saving the settings needs a fresh sign-in, checked by the console's action) | operations, moderator |
+| `shop.view` | Admin › Shop: shops, products, orders and each order's full trace ([admin/shop.md](../admin/shop.md)) | operations, moderator, finance_admin, support_admin |
+| `shop.review` | Approve or reject a seller's first products; dismiss a buyer's problem report | operations, moderator |
+| `shop.manage` | Pause or reopen a shop; cancel and refund an order; retry or record a refund; the Shop settings (step-up) | operations, finance_admin |
+| `tools.view` | Admin › Tools: settings, prices, announcements and purchases of boosts and featured shops ([admin/tools.md](../admin/tools.md)) | operations, moderator, finance_admin, support_admin |
+| `tools.manage` | Change the tools' settings and prices; refund a boost or a featured shop; retry or record a refund (step-up) | operations, finance_admin |
 
 Detail: [weekly-highlights.md](weekly-highlights.md).
 ## Field roles

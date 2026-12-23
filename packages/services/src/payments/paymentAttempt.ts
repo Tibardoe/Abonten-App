@@ -60,7 +60,9 @@ export async function upsertPaymentAttemptForSession(
     | "place_promotion_checkout_id"
     | "event_promotion_checkout_id"
     | "content_campaign_checkout_id"
-    | "ticket_plan_id",
+    | "ticket_plan_id"
+    | "shop_order_id"
+    | "tool_purchase_id",
   matchValue: string,
   amount: number,
   currency: string,
@@ -198,7 +200,9 @@ type CheckoutMatchColumn =
   | "place_promotion_checkout_id"
   | "event_promotion_checkout_id"
   | "content_campaign_checkout_id"
-  | "ticket_plan_id";
+  | "ticket_plan_id"
+  | "shop_order_id"
+  | "tool_purchase_id";
 
 /**
  * The Phase 12 payment-race guard: is a payment currently in flight for this

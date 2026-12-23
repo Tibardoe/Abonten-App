@@ -95,11 +95,23 @@ export default async function TransactionDetailPage({
               : undefined
           }
         />
-        <Stat
-          label="Refundable now"
-          value={money(t.refundableAmount, t.currency)}
-          hint="ticket revenue only — fee retained"
-        />
+        {t.ownRefund ? (
+          <Stat
+            label="Refundable now"
+            value="—"
+            hint={
+              t.ownRefund.kind === "shop_order"
+                ? "from the Shop order, in full"
+                : "from the purchase, in full"
+            }
+          />
+        ) : (
+          <Stat
+            label="Refundable now"
+            value={money(t.refundableAmount, t.currency)}
+            hint="ticket revenue only — fee retained"
+          />
+        )}
         <Stat label="Attempts" value={t.attempts.length} />
         <Stat label="Tickets issued" value={t.ticketsIssued} />
       </div>
@@ -142,33 +154,62 @@ export default async function TransactionDetailPage({
               </>
             ) : null}
           </dl>
-          <RefundPanel
-            transactionId={t.id}
-            refundableLabel={money(t.refundableAmount, t.currency)}
-            creditBackLabel={
-              refundSplit
-                ? money(
-                    minorToMajor(refundSplit.creditBackMinor, t.currency),
-                    t.currency,
-                  )
-                : null
-            }
-            cashBackLabel={
-              refundSplit && refundSplit.cashBackMinor > 0
-                ? money(
-                    minorToMajor(refundSplit.cashBackMinor, t.currency),
-                    t.currency,
-                  )
-                : null
-            }
-            creditAlreadyReturnedLabel={
-              t.creditRefundedAmount > 0
-                ? money(t.creditRefundedAmount, t.currency)
-                : null
-            }
-            canRefund={canRefund}
-            stepUpFresh={stepUpFresh}
-          />
+          {t.ownRefund ? (
+            <p className="mt-4 rounded-md border border-border bg-muted/40 p-3 text-sm">
+              {t.ownRefund.kind === "shop_order" ? (
+                <>
+                  A Shop payment is refunded in full (items, delivery and the
+                  service fee) from its order:{" "}
+                  <Link
+                    href={`/shop/orders/${t.ownRefund.id}`}
+                    className="text-primary hover:underline"
+                  >
+                    {t.ownRefund.code}
+                  </Link>
+                  .
+                </>
+              ) : (
+                <>
+                  A boost or featured shop is refunded in full from its{" "}
+                  <Link
+                    href={`/tools/purchases?id=${t.ownRefund.id}`}
+                    className="text-primary hover:underline"
+                  >
+                    purchase
+                  </Link>
+                  .
+                </>
+              )}
+            </p>
+          ) : (
+            <RefundPanel
+              transactionId={t.id}
+              refundableLabel={money(t.refundableAmount, t.currency)}
+              creditBackLabel={
+                refundSplit
+                  ? money(
+                      minorToMajor(refundSplit.creditBackMinor, t.currency),
+                      t.currency,
+                    )
+                  : null
+              }
+              cashBackLabel={
+                refundSplit && refundSplit.cashBackMinor > 0
+                  ? money(
+                      minorToMajor(refundSplit.cashBackMinor, t.currency),
+                      t.currency,
+                    )
+                  : null
+              }
+              creditAlreadyReturnedLabel={
+                t.creditRefundedAmount > 0
+                  ? money(t.creditRefundedAmount, t.currency)
+                  : null
+              }
+              canRefund={canRefund}
+              stepUpFresh={stepUpFresh}
+            />
+          )}
 
           {t.gatewayResponse ? (
             <details className="mt-3">

@@ -38,7 +38,7 @@
   "finances": "Finances",
   "financesSection": "Section Finances",
   "forEventsThatEndedIn": "+{formatCredit} pour les événements terminés en {monthOf}",
-  "fundsBecomeAvailable48HoursAfter": "Les fonds sont disponibles 48 heures après la fin de chaque événement, une fois les conditions de règlement remplies.",
+  "fundsBecomeAvailable48HoursAfter": "Les fonds sont disponibles 48 heures après la fin de chaque événement ou après chaque commande en boutique terminée, une fois les conditions de règlement remplies.",
   "line": {
     "payout": "Versement à l'organisateur",
     "payoutRelease": "Versement restitué",
@@ -47,7 +47,9 @@
     "promoterCommissionReversal": "Commission de promoteur restituée",
     "refund": "Remboursement",
     "refundRelease": "Remboursement annulé",
-    "ticketSale": "Vente de billet"
+    "ticketSale": "Vente de billet",
+    "shopSale": "Vente en boutique",
+    "shopRefund": "Remboursement boutique"
   },
   "loadMore": "Charger plus",
   "loading": "Chargement…",
@@ -101,7 +103,8 @@
     "pendingUntilTheEventSettles": "En attente jusqu'au règlement de l'événement",
     "processed": "Traité",
     "processing": "En cours de traitement",
-    "successful": "Réussi"
+    "successful": "Réussi",
+    "pendingUntilTheOrderSettles": "En attente jusqu'au règlement de la commande"
   },
   "submitting": "Envoi…",
   "theFirstTimeOneOfYour": "La première fois que l'un de vos événements vend des billets à {uniqueBuyers} personnes différentes, vous recevez {formatCredit}.",
@@ -127,5 +130,6 @@
   "couldnTLoadYourPayouts": "Impossible de charger vos versements.",
   "sending": "Envoi…",
   "aNewCodeIsOnItsWay": "Un nouveau code est en route.",
-  "weLlTextACodeToThis": "Nous enverrons un code par SMS à ce numéro pour vérifier qu'il est correct. Le numéro vérifié de votre compte n'en a pas besoin."
+  "weLlTextACodeToThis": "Nous enverrons un code par SMS à ce numéro pour vérifier qu'il est correct. Le numéro vérifié de votre compte n'en a pas besoin.",
+  "viewShop": "Voir la boutique"
 }

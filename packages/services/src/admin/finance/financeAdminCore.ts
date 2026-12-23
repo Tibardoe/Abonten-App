@@ -380,6 +380,26 @@ export async function getTransactionDetailCore(
     }));
   }
 
+  // Shop and tool payments have their own refunds (all of what was paid,
+  // through the order or purchase); point there.
+  let ownRefund: TransactionDetail["ownRefund"] = null;
+  if (t.reason === "Shop_Purchase") {
+    const { data: order } = await supabase
+      .from("shop_order")
+      .select("id, code")
+      .eq("transaction_id", txId)
+      .maybeSingle();
+    if (order)
+      ownRefund = { kind: "shop_order", id: order.id, code: order.code };
+  } else if (t.reason === "Tool_Purchase") {
+    const { data: purchase } = await supabase
+      .from("tool_purchase")
+      .select("id")
+      .eq("transaction_id", txId)
+      .maybeSingle();
+    if (purchase) ownRefund = { kind: "tool_purchase", id: purchase.id };
+  }
+
   return {
     status: 200,
     data: {
@@ -472,6 +492,7 @@ export async function getTransactionDetailCore(
         failedAt: r.failed_at ?? null,
       })),
       checkouts,
+      ownRefund,
     },
   };
 }

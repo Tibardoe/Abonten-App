@@ -47,6 +47,8 @@ type Params = {
   successBack?: string;
   /** Ticket orders: the held checkout, for "Pay another way". */
   checkoutSessionId?: string;
+  /** The line under "Payment successful", worded by the caller (Shop). */
+  successNote?: string;
 };
 
 export default function PaymentVerificationScreen() {
@@ -202,7 +204,9 @@ export default function PaymentVerificationScreen() {
         {p.contextTitle ? (
           <View className="items-center gap-1">
             <AppText variant="caption">
-              {p.kind === "ticket" || p.kind === "ticket_plan"
+              {p.kind === "ticket" ||
+              p.kind === "ticket_plan" ||
+              p.kind === "shop_order"
                 ? t("order")
                 : t("promotion")}
             </AppText>
@@ -275,13 +279,15 @@ export default function PaymentVerificationScreen() {
               {t("paymentSuccessful")}
             </AppText>
             <AppText variant="muted" className="text-center">
-              {p.kind === "ticket"
-                ? t("yourTicketIsConfirmedAndReady")
-                : p.kind === "ticket_plan"
-                  ? t("yourPaymentWasAddedToYourPlan")
-                  : p.kind === "spotlight_promotion"
-                    ? t("yourPromotionIsWaitingForReview")
-                    : t("yourListingIsNowFeatured")}
+              {p.successNote
+                ? p.successNote
+                : p.kind === "ticket"
+                  ? t("yourTicketIsConfirmedAndReady")
+                  : p.kind === "ticket_plan"
+                    ? t("yourPaymentWasAddedToYourPlan")
+                    : p.kind === "spotlight_promotion"
+                      ? t("yourPromotionIsWaitingForReview")
+                      : t("yourListingIsNowFeatured")}
             </AppText>
             <Button
               title={p.successCtaLabel ?? t("viewMyTickets")}

@@ -23,7 +23,11 @@ export type PaymentKind =
   | "place_promotion"
   | "spotlight_promotion"
   /** One part of a Pay small small plan. */
-  | "ticket_plan";
+  | "ticket_plan"
+  /** A Shop order (docs/architecture/shop.md). */
+  | "shop_order"
+  /** A boost or a featured shop (docs/architecture/business-tools.md). */
+  | "tool_purchase";
 
 export type PaymentVerifyState =
   | { status: "verifying"; note?: string }
@@ -67,20 +71,25 @@ const PENDING_NOTE: Record<PaymentKind, string> = {
   place_promotion: "yourPaymentIsStillBeingConfirmed",
   spotlight_promotion: "yourPaymentIsStillBeingConfirmed",
   ticket_plan: "yourPaymentIsStillBeingConfirmed",
+  shop_order: "yourPaymentIsStillBeingConfirmed",
+  tool_purchase: "yourPaymentIsStillBeingConfirmed",
 };
 
-const FULFILMENT_NOTE: Record<PaymentKind, string> = {
+// A shop order's own words come from the Shop's catalog (see below).
+const FULFILMENT_NOTE: Record<Exclude<PaymentKind, "shop_order">, string> = {
   ticket: "yourPaymentWentThroughButWe",
   event_promotion: "yourPaymentWentThroughButThe",
   place_promotion: "yourPaymentWentThroughButThe",
   spotlight_promotion: "yourPaymentWentThroughButThe2",
   ticket_plan: "yourPaymentWentThroughButWe",
+  tool_purchase: "yourPaymentWentThroughButThe",
 };
 
 type VerifyResponse = Awaited<ReturnType<typeof api.payments.verify>>;
 
 export function usePaymentVerification(params: PaymentVerificationParams) {
   const t = useTranslations("checkout");
+  const tShop = useTranslations("shopApp");
 
   const { attemptId, kind, mode, authorizationUrl, deepLink, chargeStatus } =
     params;
@@ -162,6 +171,14 @@ export function usePaymentVerification(params: PaymentVerificationParams) {
     if (kind === "ticket_plan") {
       void qc.invalidateQueries({ queryKey: ["mobile", "ticket-plans"] });
     }
+    // A shop order: the order and the buyer's Orders read it next.
+    if (kind === "shop_order") {
+      void qc.invalidateQueries({ queryKey: ["mobile", "shop"] });
+    }
+    // A boost or a featured shop: the Tools screens read it next.
+    if (kind === "tool_purchase") {
+      void qc.invalidateQueries({ queryKey: ["mobile", "tools"] });
+    }
     // The held checkout is gone from Tickets / Home now.
     void qc.invalidateQueries({ queryKey: ["mobile", "checkout", "pending"] });
   }, [qc, clearTimer, kind, setPhase]);
@@ -181,7 +198,11 @@ export function usePaymentVerification(params: PaymentVerificationParams) {
         clearTimer();
         setPhase({
           status: "fulfillmentFailed",
-          message: res.message ?? t(FULFILMENT_NOTE[kind]),
+          message:
+            res.message ??
+            (kind === "shop_order"
+              ? tShop("paymentWentThroughOrderNotUpdated")
+              : t(FULFILMENT_NOTE[kind])),
         });
         return "terminal";
       }
@@ -203,7 +224,7 @@ export function usePaymentVerification(params: PaymentVerificationParams) {
       }
       return "continue";
     },
-    [kind, onSucceeded, clearTimer, setPhase, t],
+    [kind, onSucceeded, clearTimer, setPhase, t, tShop],
   );
 
   // The slow checks while the "still confirming" screen is open.

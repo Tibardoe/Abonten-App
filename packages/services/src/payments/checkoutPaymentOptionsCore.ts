@@ -37,7 +37,18 @@ export type CheckoutPaymentTarget =
   | { kind: "ticket"; checkoutSessionIds: string[] }
   | { kind: PromotionKind; checkoutId: string }
   /** A part of a Pay small small plan: the plan's event market decides. */
-  | { kind: "plan"; planId: string };
+  | { kind: "plan"; planId: string }
+  /** A shop order (placed or still to pay): the shop's market decides. */
+  | { kind: "shop"; shopId: string }
+  /**
+   * A business tool (an announcement boost, a featured shop): the market of
+   * what is boosted or featured decides.
+   */
+  | {
+      kind: "tool";
+      toolKind: "announcement_boost" | "shop_feature";
+      subjectId: string;
+    };
 
 export type {
   CheckoutPaymentOptions,
@@ -119,6 +130,65 @@ async function orderMarket(
       countryCode: plan.country_code,
       currency: plan.currency,
     };
+  }
+  if (target.kind === "shop") {
+    // Shops have no client access: read with the service role. Any buyer
+    // may ask (a shop is public); only its market and currency are read.
+    const { data: shop, error } = await getSupabaseServiceClient()
+      .from("shop")
+      .select("country_code, currency")
+      .eq("id", target.shopId)
+      .maybeSingle();
+    if (error) {
+      logger.error(`checkoutPaymentOptions: shop (${error.message})`);
+      return { ok: false, status: 500, message: tr("somethingWentWrong") };
+    }
+    if (!shop) {
+      return { ok: false, status: 404, message: tr("shopNotFound") };
+    }
+    return {
+      ok: true,
+      countryCode: shop.country_code.trim(),
+      currency: shop.currency.trim(),
+    };
+  }
+  if (target.kind === "tool") {
+    // Business-tool tables have no client access: read with the service
+    // role. Only the subject's market is read; the purchase checks the
+    // caller's right to it.
+    const svc = getSupabaseServiceClient();
+    const { data: subject, error } =
+      target.toolKind === "announcement_boost"
+        ? await svc
+            .from("announcement")
+            .select("country_code")
+            .eq("id", target.subjectId)
+            .maybeSingle()
+        : await svc
+            .from("shop")
+            .select("country_code")
+            .eq("id", target.subjectId)
+            .maybeSingle();
+    if (error) {
+      logger.error(`checkoutPaymentOptions: tool (${error.message})`);
+      return { ok: false, status: 500, message: tr("somethingWentWrong") };
+    }
+    if (!subject) {
+      return { ok: false, status: 404, message: tr("checkoutNotFound") };
+    }
+    const countryCode = String(subject.country_code).trim();
+    const { data: market, error: marketError } = await svc
+      .from("market")
+      .select("default_currency")
+      .eq("country_code", countryCode)
+      .maybeSingle();
+    if (marketError || !market) {
+      if (marketError) {
+        logger.error(`checkoutPaymentOptions: market (${marketError.message})`);
+      }
+      return { ok: false, status: 500, message: tr("somethingWentWrong") };
+    }
+    return { ok: true, countryCode, currency: market.default_currency.trim() };
   }
   try {
     const order = await loadPromotionOrder(

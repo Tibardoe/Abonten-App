@@ -1,0 +1,421 @@
+{
+  "navEntry": "Tools",
+  "retry": "Try again",
+  "notNow": "Not now",
+  "checkConnection": "Check your connection and try again.",
+  "paid": "Paid",
+  "hub": {
+    "title": "Tools",
+    "heading": "Grow with Abonten",
+    "intro": "Everything that helps you reach more people and sell more, in one place. Some tools are free; paid ones show their price before you buy.",
+    "subject": "your tools",
+    "couldNotLoad": "Couldn't load your tools",
+    "followers": "Followers",
+    "upcomingEvents": "Upcoming events",
+    "places": "Places",
+    "shops": "Shops",
+    "noneTitle": "No tools for your role here",
+    "noneBody": "Ask an Owner of the team if you need to use one of its tools."
+  },
+  "group": {
+    "reach": {
+      "title": "Reach more people",
+      "body": "Get your events, places and updates in front of more people."
+    },
+    "sell": {
+      "title": "Sell more",
+      "body": "Ways to sell more tickets and fill every show."
+    },
+    "shop": {
+      "title": "Shop",
+      "body": "Sell goods or show your menu, and look after your orders."
+    },
+    "page": {
+      "title": "Your page",
+      "body": "What people see when they open your profile, places and events."
+    },
+    "insights": {
+      "title": "Know how it's going",
+      "body": "Views, sales and what your followers do."
+    },
+    "money": {
+      "title": "Money",
+      "body": "Your earnings and withdrawals."
+    },
+    "team": {
+      "title": "Team and trust",
+      "body": "Who helps you, and how people know it's really you."
+    }
+  },
+  "state": {
+    "on": "On",
+    "setup": "Set up",
+    "off": "Off for your account",
+    "soon": "Coming soon"
+  },
+  "count": {
+    "announcements": "{count, plural, =0 {No updates this week} one {# update this week} other {# updates this week}}",
+    "waitlist": "{count, plural, =0 {Nobody waiting} one {# person waiting} other {# people waiting}}",
+    "shop_orders": "{count, plural, =0 {No open orders} one {# open order} other {# open orders}}"
+  },
+  "card": {
+    "feature_event": {
+      "title": "Feature an event",
+      "body": "Put an event at the top of Explore for a few days."
+    },
+    "feature_place": {
+      "title": "Feature a place",
+      "body": "Put a place at the top of Explore for a few days."
+    },
+    "promote_spotlight": {
+      "title": "Promote a Spotlight",
+      "body": "Show one of your videos to more people."
+    },
+    "announcements": {
+      "title": "Updates to followers",
+      "body": "Tell your followers what's new. They get a notice, and it shows on your page."
+    },
+    "announcement_boost": {
+      "title": "Boost an update",
+      "body": "Show an update as Sponsored to people near you, not only your followers."
+    },
+    "share_kit": {
+      "title": "Share kit",
+      "body": "Posters, links and captions ready to share for each event and place."
+    },
+    "promoter_commission": {
+      "title": "Promoter commission",
+      "body": "Pay people a share of the tickets they sell for you."
+    },
+    "promo_codes": {
+      "title": "Promo codes",
+      "body": "Give a discount with a code you choose."
+    },
+    "group_prices": {
+      "title": "Group prices",
+      "body": "A lower price per ticket when people buy several."
+    },
+    "comps": {
+      "title": "Free tickets",
+      "body": "Give tickets to guests, artists and partners."
+    },
+    "ticket_plans": {
+      "title": "Pay small small",
+      "body": "Let buyers pay for tickets in parts before the event."
+    },
+    "waitlist": {
+      "title": "Waiting list",
+      "body": "When an event sells out, people can wait and are told when tickets come back."
+    },
+    "shop": {
+      "title": "Your shop",
+      "body": "Sell goods for pickup or your own delivery."
+    },
+    "shop_orders": {
+      "title": "Shop orders",
+      "body": "Accept, prepare and hand over orders."
+    },
+    "shop_feature": {
+      "title": "Feature your shop",
+      "body": "Put your shop in the Featured row of the Shop."
+    },
+    "menu": {
+      "title": "Menu",
+      "body": "Show your items and prices, with or without online orders."
+    },
+    "page_links": {
+      "title": "Links on your page",
+      "body": "Your website, socials or WhatsApp on your profile and places."
+    },
+    "page_faqs": {
+      "title": "Questions people ask",
+      "body": "Answer common questions on your profile, places and events."
+    },
+    "opening_hours": {
+      "title": "Opening hours",
+      "body": "Your hours and special dates, shown on your place's page."
+    },
+    "event_insights": {
+      "title": "Event insights",
+      "body": "Views, sales and check-ins for each event."
+    },
+    "place_insights": {
+      "title": "Place insights",
+      "body": "Views, directions and calls for each place."
+    },
+    "shop_insights": {
+      "title": "Shop insights",
+      "body": "Orders, sales and your best items."
+    },
+    "finances": {
+      "title": "Finances",
+      "body": "What you've earned and what's ready to withdraw."
+    },
+    "payouts": {
+      "title": "Withdrawals",
+      "body": "Send your money to your bank or mobile money."
+    },
+    "team": {
+      "title": "Team",
+      "body": "Invite people to help you run events and places."
+    },
+    "verification": {
+      "title": "Business verification",
+      "body": "Get the Verified badge by sending your business documents."
+    },
+    "identity": {
+      "title": "ID check",
+      "body": "Show people that a government ID and a live selfie were checked."
+    }
+  },
+  "announcements": {
+    "title": "Updates to followers",
+    "intro": "Post a short update. Your followers are told in Notifications and by a push, and it shows on your page under Updates.",
+    "subject": "your updates",
+    "unavailableTitle": "Updates aren't available",
+    "posted": "Your updates",
+    "noneTitle": "No updates yet",
+    "noneBody": "{days, plural, one {Updates show on your page for # day.} other {Updates show on your page for # days.}}",
+    "boostHint": "{km, plural, one {Boost an update to show it as Sponsored to people within # km of you, not only your followers.} other {Boost an update to show it as Sponsored to people within # km of you, not only your followers.}}",
+    "boostNotInThisApp": "Boosting an update isn't available in the iPhone app."
+  },
+  "composer": {
+    "title": "New update",
+    "followers": "{count, plural, =0 {You have no followers yet. Your update shows on your page, and nobody is told.} one {# follower will be told.} other {# followers will be told.}}",
+    "allowance": "{left, plural, =0 {No free updates left this week} one {# free update left this week} other {# free updates left this week}} ({total, plural, one {# a week} other {# a week}})",
+    "nextFree": "Your next free update is available on {date}.",
+    "postAs": "Post as",
+    "asYourProfile": "Your profile",
+    "placeholder": "What's new? A new date, a special night, something on the menu…",
+    "bodyLabel": "Your update",
+    "counter": "{count, number} / {max, number}",
+    "addPhoto": "Add a photo",
+    "removePhoto": "Remove photo",
+    "removePhotoTitle": "Remove this photo?",
+    "photoWhat": "photo",
+    "photoFailed": "The photo couldn't be uploaded",
+    "addLink": "Link to an event, place or item",
+    "addLinkHint": "Optional: people can open it from your update",
+    "changeLink": "Tap to change or remove the link",
+    "post": "Post update",
+    "posting": "Posting…",
+    "posted": "Update posted",
+    "postedBody": "{count, plural, one {# follower is being told.} other {# followers are being told.}}",
+    "postedNoFollowers": "It shows on your page under Updates.",
+    "couldNotPost": "Couldn't post your update"
+  },
+  "linkPicker": {
+    "title": "Link your update",
+    "body": "Choose one of your own events, places or items.",
+    "events": "Events",
+    "places": "Places",
+    "items": "Items",
+    "loading": "Loading…",
+    "more": "Show more",
+    "noEvents": "You have no events to link yet.",
+    "noPlaces": "You have no published places to link yet.",
+    "noShop": "You have no shop yet.",
+    "noItems": "This shop has no items to link yet.",
+    "remove": "No link"
+  },
+  "item": {
+    "deletedBadge": "Deleted",
+    "hiddenBadge": "Hidden by Abonten",
+    "boostedBadge": "Boosted",
+    "told": "{count, plural, =0 {Nobody told} one {# follower told} other {# followers told}}",
+    "pushed": "{count, plural, one {# push sent} other {# pushes sent}}",
+    "opened": "{count, plural, one {# opened} other {# opened}}",
+    "onPageUntil": "On your page until {date}",
+    "boostUntil": "Sponsored until {date}",
+    "boostEnded": "The boost ended on {date}",
+    "boostStarting": "The boost starts once its payment is confirmed",
+    "impressions": "{count, plural, one {Seen # time} other {Seen # times}}",
+    "clicks": "{count, plural, one {# tap} other {# taps}}",
+    "boost": "Boost",
+    "delete": "Delete",
+    "deleteTitle": "Delete this update?",
+    "deleteBody": "It goes from your page. People who were already told keep their notice. A deleted update still counts towards this week's free updates.",
+    "deleted": "Update deleted",
+    "couldNotDelete": "Couldn't delete the update"
+  },
+  "buy": {
+    "titleBoost": "Boost an update",
+    "titleFeature": "Feature your shop",
+    "boostFor": "Boost",
+    "featureFor": "Feature",
+    "boostBody": "Your update shows as a Sponsored card in Explore and For you to people near you. Nobody gets a push because of a boost.",
+    "featureBody": "Your shop shows in the Featured row at the top of the Shop to people near it.",
+    "subject": "the prices",
+    "couldNotLoad": "This can't be bought right now",
+    "missingTitle": "Nothing to buy here",
+    "missingBody": "Open this from one of your updates or shops.",
+    "notInThisApp": "Boosts and featured shops can't be bought in the iPhone app.",
+    "activeUntil": "One is already running or waiting until {date}. A new one starts when it ends.",
+    "howLong": "How long",
+    "days": "{days, plural, one {# day} other {# days}}",
+    "daysFor": "{days, plural, one {# day for {price}} other {# days for {price}}}",
+    "noTiers": "No prices are set for your country yet.",
+    "waitingForPayment": "This one is waiting for its payment.",
+    "payWith": "Pay with",
+    "pay": "Pay {amount}",
+    "payNow": "Pay now",
+    "starting": "Starting the payment…",
+    "couldNotStart": "Couldn't start the payment",
+    "noLongerPayableTitle": "Nothing left to pay",
+    "noLongerPayableBody": "This purchase was paid, or it expired. Your purchases show where it is.",
+    "seePurchases": "See your purchases",
+    "successBoost": "{days, plural, one {Your update is boosted. It shows as Sponsored near you for # day.} other {Your update is boosted. It shows as Sponsored near you for # days.}}",
+    "successFeature": "{days, plural, one {Your shop is featured for # day.} other {Your shop is featured for # days.}}",
+    "successDone": "Done"
+  },
+  "purchases": {
+    "title": "Boosts and featured shops",
+    "subject": "your purchases",
+    "couldNotLoad": "Couldn't load your purchases",
+    "listTitle": "What you bought",
+    "noneTitle": "Nothing bought yet",
+    "noneBody": "Boosts for your updates and featured shops show here.",
+    "notInThisApp": "Boosts and featured shops can't be bought in the iPhone app. Those you already have show here.",
+    "featureTitle": "Feature your shop",
+    "featureBody": "Show your shop in the Featured row of the Shop to people near it.",
+    "featureShop": "Feature {shop}",
+    "featureCta": "Choose how long",
+    "kind": {
+      "announcement_boost": "Boosted update",
+      "shop_feature": "Featured shop"
+    },
+    "status": {
+      "pending_payment": "Waiting for payment",
+      "paid": "Paid",
+      "expired": "Not paid",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded"
+    },
+    "running": "Running now",
+    "queued": "Starts soon",
+    "ended": "Ended",
+    "daysFor": "{days, plural, one {# day for {price}} other {# days for {price}}}",
+    "window": "From {start} to {end}",
+    "bought": "Ordered on {date}",
+    "payNow": "Pay now",
+    "payBy": "Pay by {when}.",
+    "lapsed": "This wasn't paid in time. You can buy it again.",
+    "refundOnItsWay": "A refund is on its way.",
+    "refundDone": "Refunded to the way you paid.",
+    "refundDelayed": "The refund is delayed. Abonten is looking into it."
+  },
+  "page": {
+    "title": "Your page",
+    "intro": "Add links and answer the questions people ask. They show on your profile, your places and your events.",
+    "offForYou": "Links and questions aren't open for your account yet, so people won't see them for now.",
+    "subject": "this page's links and questions",
+    "couldNotLoad": "Couldn't load this page",
+    "editing": "Editing",
+    "change": "Change",
+    "choosePage": "Choose a page",
+    "pickTitle": "Choose a page to edit",
+    "pickBody": "Pick your profile, one of your places or one of your events.",
+    "profileGroup": "Profile",
+    "placesGroup": "Places",
+    "eventsGroup": "Events",
+    "yourProfile": "Your profile",
+    "thisPage": "This page",
+    "noPlaces": "You have no places yet.",
+    "noEvents": "You have no events yet.",
+    "linksTitle": "Links",
+    "linksBody": "{max, plural, one {Up to # link: your website, socials or a WhatsApp number.} other {Up to # links: your website, socials or a WhatsApp number.}}",
+    "linkNumber": "Link {number, number}",
+    "linkLabel": "Label",
+    "linkLabelPlaceholder": "Our website",
+    "linkUrl": "Link",
+    "linkUrlHint": "A link starting with https://, or a WhatsApp number",
+    "linkUrlPlaceholder": "https://… or +233 24 000 0000",
+    "addLink": "Add a link",
+    "linksFull": "{max, plural, one {You've added # link, the most a page can have.} other {You've added # links, the most a page can have.}}",
+    "removeLink": "Remove this link",
+    "linkEmpty": "Fill in this link or remove it.",
+    "linkNeedsLabel": "Give this link a label.",
+    "linkLabelTooLong": "{max, plural, one {Keep the label to # character.} other {Keep the label to # characters.}}",
+    "linkInvalid": "Use a link that starts with https://, or a WhatsApp number.",
+    "faqsTitle": "Questions people ask",
+    "faqsBody": "{max, plural, one {Up to # question with its answer.} other {Up to # questions with their answers.}}",
+    "questionNumber": "Question {number, number}",
+    "question": "Question",
+    "questionPlaceholder": "Is there parking?",
+    "answer": "Answer",
+    "answerPlaceholder": "Yes, there's free parking behind the building.",
+    "addQuestion": "Add a question",
+    "faqsFull": "{max, plural, one {You've added # question, the most a page can have.} other {You've added # questions, the most a page can have.}}",
+    "removeQuestion": "Remove this question",
+    "questionTooShort": "{min, plural, one {Write a question of at least # character.} other {Write a question of at least # characters.}}",
+    "answerNeeded": "Write an answer.",
+    "removeTitle": "Remove it?",
+    "remove": "Remove",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "fixMarked": "Fix the marked fields, then save.",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved. It shows on the page now.",
+    "couldNotSave": "Couldn't save"
+  },
+  "pageExtras": {
+    "links": "Links",
+    "questions": "Questions people ask",
+    "whatsapp": "WhatsApp"
+  },
+  "updates": {
+    "title": "Updates",
+    "showAll": "{count, plural, other {Show all # updates}}",
+    "showFewer": "Show fewer",
+    "openLink": "Open {title}",
+    "sponsored": "Sponsored",
+    "sponsoredTitle": "Sponsored",
+    "sponsoredBody": "Updates from organizers and places near you",
+    "sponsoredBy": "Sponsored update from {name}"
+  },
+  "waitlist": {
+    "title": "Join the waiting list",
+    "body": "{minutes, plural, one {If tickets come back, we tell you. The first people on the list get a # minute head start.} other {If tickets come back, we tell you. The first people on the list get a # minute head start.}}",
+    "onTheList": "You're on the waiting list",
+    "position": "You're number {position, number} on the list. We tell you if tickets come back.",
+    "waiting": "{count, plural, one {# person waiting} other {# people waiting}}",
+    "join": "Join the waiting list",
+    "signInToJoin": "Sign in to join the waiting list",
+    "leave": "Leave the waiting list",
+    "joined": "You're on the waiting list",
+    "joinedBody": "We tell you in Notifications and by a push if tickets come back.",
+    "left": "You left the waiting list",
+    "couldNotJoin": "Couldn't join the waiting list",
+    "couldNotLeave": "Couldn't leave the waiting list"
+  },
+  "waitlists": {
+    "title": "Waiting lists",
+    "intro": "{people, plural, one {When an event sells out, people can join its waiting list. When tickets come back, they're told in the order they joined: the first person gets {minutes, plural, one {a # minute} other {a # minute}} head start.} other {When an event sells out, people can join its waiting list. When tickets come back, they're told in the order they joined: the first # people get {minutes, plural, one {a # minute} other {a # minute}} head start.}}",
+    "subject": "your waiting lists",
+    "unavailableTitle": "Waiting lists aren't available",
+    "noneTitle": "No upcoming events",
+    "noneBody": "Your upcoming events show here with how many people are waiting.",
+    "soldOut": "Sold out",
+    "onSale": "On sale",
+    "waiting": "{count, plural, =0 {Nobody waiting} one {# person waiting} other {# people waiting}}",
+    "eventTitle": "Waiting list",
+    "peopleWaiting": "{count, plural, one {person waiting} other {people waiting}}",
+    "soldOutBody": "When tickets come back (a refund, a cancellation, or more tickets you add), everyone waiting is told.",
+    "onSaleBody": "Tickets are on sale, so nobody new can join. People already waiting were told when tickets came back.",
+    "howItWorks": "{people, plural, one {Each time tickets come back, the first person waiting is told at once and everyone else {minutes, plural, one {# minute} other {# minutes}} later.} other {Each time tickets come back, the first # people waiting are told at once and everyone else {minutes, plural, one {# minute} other {# minutes}} later.}}",
+    "releases": "When tickets came back",
+    "noReleases": "Tickets haven't come back yet.",
+    "toldEarly": "{count, plural, =0 {Nobody told first} one {# person told first} other {# people told first}}",
+    "toldRest": "{count, plural, =0 {Nobody else to tell} one {# more told after the head start} other {# more told after the head start}}",
+    "restPending": "Everyone else is told when the head start ends.",
+    "manageEvent": "Open the event"
+  },
+  "featured": {
+    "title": "Featured",
+    "body": "Shops near you",
+    "label": "Featured",
+    "distance": "{distance} away",
+    "open": "Open {shop}"
+  }
+}

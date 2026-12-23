@@ -33,6 +33,8 @@ export default withActionLocale(
 
     if (actor.error) return actor.error;
 
-    return buildCloudinaryUploadSignature(actor.accountId, "event_flyer");
+    return buildCloudinaryUploadSignature(user.id, "event_flyer", {
+      folderOwnerId: actor.accountId,
+    });
   },
 );

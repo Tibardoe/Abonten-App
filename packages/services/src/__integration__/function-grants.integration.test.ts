@@ -450,6 +450,203 @@ const SERVICE_ROLE_ONLY: Call[] = [
     args: { p_entry_id: ABSENT_ID, p_kind: "tap" },
     why: "2026-11-26: taps and follows are counted only after the service's own checks",
   },
+  {
+    name: "shop_order_create",
+    args: {
+      p_buyer: ABSENT_ID,
+      p_shop: ABSENT_ID,
+      p_items: [],
+      p_fulfilment: "pickup",
+      p_event: null,
+      p_delivery: null,
+      p_buyer_note: null,
+      p_fee_rate: 0.05,
+    },
+    why: "2026-12-22: places a shop order and holds its stock at the fee rate the service read; would let anyone order as someone else",
+  },
+  {
+    name: "shop_order_record_payment",
+    args: {
+      p_attempt_id: ABSENT_ID,
+      p_amount_minor: 1,
+      p_provider_fee_minor: 0,
+      p_provider_transaction_id: "x",
+      p_payer_email: null,
+      p_settlement_currency: null,
+      p_gateway_response: null,
+    },
+    why: "2026-12-22: records a shop payment finalizePayment verified with the provider",
+  },
+  {
+    name: "shop_order_transition",
+    args: {
+      p_order: ABSENT_ID,
+      p_action: "accept",
+      p_actor: ABSENT_ID,
+      p_actor_account: null,
+    },
+    why: "2026-12-22: the order's state machine; the services check who may act first",
+  },
+  {
+    name: "shop_order_refund_outcome",
+    args: { p_transaction_id: ABSENT_ID, p_outcome: "processed" },
+    why: "2026-12-22: the provider's refund webhook for a shop order",
+  },
+  {
+    name: "shop_order_admin_refund",
+    args: {
+      p_order: ABSENT_ID,
+      p_action: "retry",
+      p_actor: ABSENT_ID,
+      p_note: "x",
+    },
+    why: "2026-12-22: Admin › Shop: retry a refund or record it as done (shop.manage, audit)",
+  },
+  {
+    name: "shop_product_review",
+    args: { p_product: ABSENT_ID, p_decision: "approved", p_actor: ABSENT_ID },
+    why: "2026-12-22: staff check a new seller's first products (shop.review)",
+  },
+  {
+    name: "shop_products_list",
+    why: "2026-12-22: every product list reads through the service, which checks the programme first",
+  },
+  {
+    name: "shop_order_expire_due",
+    why: "2026-12-22: the shop job releases unpaid orders' stock",
+  },
+  {
+    name: "shop_work_due",
+    why: "2026-12-22: pg_cron shop-dispatch only",
+  },
+  {
+    name: "run_shop_dispatch",
+    why: "2026-12-22: pg_cron shop-dispatch only",
+  },
+  {
+    name: "shop_payout_notices_run",
+    why: "2026-12-22: the payout-notices job tells sellers their shop money is ready",
+  },
+  {
+    name: "shop_order_settled",
+    args: { p_order: ABSENT_ID },
+    why: "2026-12-22: used inside the finance functions only",
+  },
+  {
+    name: "page_extras_set",
+    args: {
+      p_owner_kind: "nobody",
+      p_owner_id: ABSENT_ID,
+      p_links: null,
+      p_faqs: null,
+      p_max_links: 6,
+      p_max_faqs: 10,
+    },
+    why: "2026-12-23: writes a page's links and questions after the service checked who acts for it",
+  },
+  {
+    name: "announcement_publish",
+    args: {
+      p_account: ABSENT_ID,
+      p_place: null,
+      p_actor: ABSENT_ID,
+      p_body: "x",
+      p_photo_public_id: null,
+      p_photo_version: null,
+      p_link_kind: null,
+      p_link_id: null,
+      p_publisher_name: "x",
+      p_page_link: "/x",
+    },
+    why: "2026-12-23: posts an update and tells every follower; would let anyone post as anyone",
+  },
+  {
+    name: "tool_purchase_create",
+    args: {
+      p_kind: "nothing",
+      p_buyer: ABSENT_ID,
+      p_account: ABSENT_ID,
+      p_subject: ABSENT_ID,
+      p_tier: 1,
+      p_platform: "web",
+    },
+    why: "2026-12-23: prices a boost or a featured shop from the tier row",
+  },
+  {
+    name: "tool_purchase_record_payment",
+    args: {
+      p_attempt_id: ABSENT_ID,
+      p_amount_minor: 1,
+      p_provider_fee_minor: 0,
+      p_provider_transaction_id: "x",
+      p_payer_email: null,
+      p_settlement_currency: null,
+      p_gateway_response: null,
+    },
+    why: "2026-12-23: records a tool payment finalizePayment verified with the provider",
+  },
+  {
+    name: "tool_purchase_expire_due",
+    why: "2026-12-23: the business-tools job closes unpaid purchases",
+  },
+  {
+    name: "tool_purchase_refund_plan",
+    args: { p_purchase: ABSENT_ID, p_actor: ABSENT_ID, p_reason: "x" },
+    why: "2026-12-23: Admin › Tools plans a refund (tools.manage, step-up, audit)",
+  },
+  {
+    name: "tool_purchase_refund_outcome",
+    args: { p_transaction_id: ABSENT_ID, p_outcome: "processed" },
+    why: "2026-12-23: the provider's refund webhook for a tool purchase",
+  },
+  {
+    name: "announcement_boosts_near",
+    args: { p_country: "ZZ" },
+    why: "2026-12-23: Sponsored cards are read through the service, which checks the programme and blocks",
+  },
+  {
+    name: "shop_featured_list",
+    args: { p_country: "ZZ" },
+    why: "2026-12-23: featured shops are read through the service, which checks the programme",
+  },
+  {
+    name: "business_tools_count",
+    args: { p_kind: "nothing", p_ids: [] },
+    why: "2026-12-23: views and taps are counted only after the service's own checks",
+  },
+  {
+    name: "_event_sold_out",
+    args: { p_event: ABSENT_ID },
+    why: "2026-12-23: used inside the waiting-list functions only",
+  },
+  {
+    name: "event_waitlist_join",
+    args: { p_event: ABSENT_ID, p_user: ABSENT_ID },
+    why: "2026-12-23: joins a waiting list for the person the service proved",
+  },
+  {
+    name: "event_waitlist_status",
+    args: { p_event: ABSENT_ID, p_user: null },
+    why: "2026-12-23: a person's place on a list; would tell anyone who waits",
+  },
+  {
+    name: "event_waitlist_overview",
+    args: { p_events: [] },
+    why: "2026-12-23: the organizer's counts, after the service checked the events are theirs",
+  },
+  {
+    name: "event_waitlist_dispatch",
+    why: "2026-12-23: the business-tools job tells the people waiting",
+  },
+  {
+    name: "business_tools_tick",
+    why: "2026-12-23: pg_cron business-tools-tick only",
+  },
+  {
+    name: "admin_organizer_balance",
+    args: { p_organizer_id: ABSENT_ID },
+    why: "2026-12-22: the console's per-organizer balance (finance.view)",
+  },
 ];
 
 describe("database grants match how each function is actually reached", () => {

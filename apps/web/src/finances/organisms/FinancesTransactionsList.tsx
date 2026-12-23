@@ -11,7 +11,7 @@ import type { PaginatedResult } from "@abonten/types/pagination";
 import { useLocale, useTranslations } from "next-intl";
 import FinanceLineIcon, {
   LINE_LABEL_KEYS,
-  getFinanceStatusMeta,
+  financeLineStatusKey,
 } from "../atoms/FinanceLineIcon";
 
 function TransactionsListSkeleton() {
@@ -60,7 +60,7 @@ export default function FinancesTransactionsList({
           undefined,
           locale,
         );
-        const statusLabel = t(getFinanceStatusMeta(item.status).labelKey);
+        const statusLabel = t(financeLineStatusKey(item.status, item.line));
 
         return (
           <li

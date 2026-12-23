@@ -223,6 +223,19 @@ const LEDGER_ENTRY: Record<string, StatusMeta> = {
     tone: "info",
     icon: "undo",
   },
+  shop_sale: {
+    label: "Shop sale",
+    tone: "success",
+    icon: "check",
+    description:
+      "The items and delivery of one paid shop order. Payable 48 hours after the order is completed, unless a problem or dispute is open.",
+  },
+  shop_refund: {
+    label: "Shop refund",
+    tone: "warning",
+    icon: "undo",
+    description: "A cancelled shop order's money, taken back off the seller.",
+  },
 };
 
 const FEE_ENTRY: Record<string, StatusMeta> = {
@@ -631,6 +644,9 @@ const REPORT_TARGET_LABELS: Record<string, string> = {
   highlight: "Highlight",
   conversation: "Message thread",
   message: "Message",
+  shop: "Shop",
+  shop_product: "Shop item",
+  announcement: "Update to followers",
 };
 
 export function reportTargetLabel(targetType: string): string {

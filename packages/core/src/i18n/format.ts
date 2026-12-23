@@ -204,6 +204,24 @@ export function formatDateTime(
   return new Intl.DateTimeFormat(intlLocale(locale), options).format(date);
 }
 
+/**
+ * A moment on another place's clock (a shop's, an event's): the same words
+ * as formatDateTime, read in `timeZone`. A zone the engine does not know
+ * falls back to the reader's own clock.
+ */
+export function formatDateTimeIn(
+  value: string | number | Date | null | undefined,
+  locale: string | null | undefined,
+  timeZone: string | null | undefined,
+): string {
+  if (!timeZone) return formatDateTime(value, locale);
+  try {
+    return formatDateTime(value, locale, { ...DATE_TIME, timeZone });
+  } catch {
+    return formatDateTime(value, locale);
+  }
+}
+
 /** A calendar day on the reader's own calendar ("3 Oct 2026"), or "". */
 export function formatDate(
   value: string | number | Date | null | undefined,

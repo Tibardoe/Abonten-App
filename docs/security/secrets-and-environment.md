@@ -4,8 +4,8 @@ purpose: The complete list of environment variables by app (names only), where e
 audience: Engineering, founder
 scope: apps/web, apps/admin, apps/mobile, packages/services, CI, Supabase-side secrets
 status: Approved
-version: 1.15
-lastReviewed: 2026-10-25
+version: 1.16
+lastReviewed: 2026-12-23
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: no
@@ -69,6 +69,8 @@ complianceReviewRequired: no
 | `TICKET_TRANSFERS_KILL_SWITCH` | flag | Sending tickets emergency stop: no new offer and no accepting; open offers can still be declined or taken back, and the expiry job keeps running. Set on admin too for Admin › Ticket transfers to show it | Sending tickets follows `ticket_transfer_program_setting` |
 | `RESCHEDULE_TEXTS_KILL_SWITCH` | flag | Stops the text messages sent when an event moves or is postponed: nothing is queued and queued texts are skipped; the notice, push and email still go out | Texts go to holders with a verified phone in a Hubtel market |
 | `TEAMS_KILL_SWITCH` | flag | Team accounts emergency stop: no new team, no invitation and no accepting; members can still leave and Owners can still remove members. Set on admin too for Admin › Teams to show it | Team accounts follow `team_program_setting` |
+| `SHOP_KILL_SWITCH` | flag | Shop emergency stop: no new order and no new payment for one; paid orders, refunds and the `shop-dispatch` job go on. Set on admin too for Admin › Shop to show it | The Shop follows `shop_program_setting` |
+| `ANNOUNCEMENTS_KILL_SWITCH`, `WAITLIST_KILL_SWITCH`, `PAGE_EXTRAS_KILL_SWITCH`, `PAID_TOOLS_KILL_SWITCH` | flag | Business tools emergency stops, one per tool: no new announcement or boost; nobody new joins a waiting list (those waiting are still told); page links and questions hidden; no boost or featured shop sold (paid windows run to their end). Set on admin too for Admin › Tools to show them | Each tool follows its `tool_program_setting` row |
 | `EXPO_ACCESS_TOKEN` | secret | Expo push API auth (optional) | pushes may be rate-limited |
 | `NEXT_PUBLIC_APP_VERSION`, `NEXT_PUBLIC_VERCEL_ENV`, `VERCEL*`, `NODE_ENV`, `CI` | platform | Tagging | — |
 | `TWILIO_*` (history) | — | The unused `twilio` SDK was removed 2026-09-19; since 2026-09-24 Twilio Verify is called over plain HTTPS with the three variables above (no SDK dependency) | — |

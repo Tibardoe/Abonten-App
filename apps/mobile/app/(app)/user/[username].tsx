@@ -35,6 +35,11 @@ import {
   usePublicProfile,
 } from "@/features/profile/usePublicProfile";
 import { useSetUserBlock } from "@/features/reviews/useReviews";
+import {
+  PageFaqSection,
+  PageLinksSection,
+} from "@/features/tools/PageExtrasSections";
+import { UpdatesSection } from "@/features/tools/UpdatesSection";
 import { isNotFoundError } from "@/lib/queryErrors";
 import { useQueryView } from "@/lib/useQueryView";
 import {
@@ -418,6 +423,25 @@ export default function UserProfileScreen() {
   const header = (
     <View>
       <ProfileHeader profile={profile} isOwn={isOwn} />
+
+      {/* The profile's links, updates to followers and common questions
+          (Tools › Your page, Updates): each hides itself when empty. */}
+      <View className="px-4">
+        <PageLinksSection
+          ownerKind="account"
+          ownerId={profile.user_id}
+          className="pt-4"
+        />
+        <UpdatesSection
+          owner={{ accountId: profile.user_id }}
+          className="pt-4"
+        />
+        <PageFaqSection
+          ownerKind="account"
+          ownerId={profile.user_id}
+          className="pt-4"
+        />
+      </View>
 
       <View className="pt-3">
         <ProfileTabBar

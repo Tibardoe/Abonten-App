@@ -4,8 +4,8 @@ purpose: List every point in Abonten's documentation and product that requires q
 audience: Founder, legal counsel, compliance reviewer
 scope: Public legal documents, privacy programme, payments, consumer terms, app-store obligations
 status: Approved
-version: 1.9
-lastReviewed: 2026-11-23
+version: 1.10
+lastReviewed: 2026-12-23
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: yes
@@ -188,6 +188,22 @@ Built 2026-11-26, switched off: [architecture/showcase.md](architecture/showcase
 | P1 | Showing businesses' and organizers' names, logos and photos on the "On Abonten" wall (the landing page, Explore, the app, the "See all" page) | `showcase_entry` (staff-picked per market); the tiles reuse each account's own public profile picture or place cover and name | Do the Terms' licence for profile and listing content (with F1) cover Abonten showing a business's name and logo in its own promotional section of the site, or is the business's consent needed first (and in what form: a tick when they list, an email)? Does a business have to be able to ask to be taken off, and how quickly? Is a trademark (a business's logo) a problem when shown as a link to its own Abonten page? | Open |
 | P2 | The wording "On Abonten" and that nothing implies an endorsement or an agreement | The section title and subtitle (`showcase` messages in five languages); never "partners" or "trusted by" | Is "On Abonten" with the subtitle "Hosts and places you'll find on Abonten. Tap one to see what's on." clear enough that Abonten does not endorse them or have a deal with them, under consumer-protection and advertising rules? Does the Verified mark on a tile need its explanation there too (it opens on a tap, as elsewhere)? If paid "Featured" places are ever sold (decision SC1), what label do they need? | Open |
 
+## Q — The Shop and business tools
+
+Built 2026-12-22/23, switched off: [architecture/shop.md](architecture/shop.md), [architecture/business-tools.md](architecture/business-tools.md), design [specifications/business-tools-and-shop.md](specifications/business-tools-and-shop.md). Opening the Shop to everyone waits on every row here (decision BT14).
+
+| # | Item | Where | Question for counsel | Status |
+|---|---|---|---|---|
+| Q1 | Marketplace terms for sellers and Abonten's role | The Shop; Terms of Service (no seller section yet) | What must sellers accept before they sell (their responsibility for the goods, delivery, honest descriptions, prohibited goods, payouts 48 hours after completion, refunds taken back from their balance)? Is Abonten an intermediary (a payment and listing platform) and how is that said? | Open |
+| Q2 | Terms for buyers | Checkout, the order page, Terms of Service | What must buyers be told before paying (who sells, Abonten's role, the service fee on top, cancellation until the seller accepts, how to report a problem)? | Open |
+| Q3 | Consumer rights on goods | Order states, refunds (`shop_order_transition`) | Under Ghanaian consumer law, what returns and faulty-goods rights must be offered, by whom, and does a refund only through the seller's cancellation or staff meet them? | Open |
+| Q4 | Prohibited goods and food sellers | First checks ([admin/shop.md](admin/shop.md)), `SHOP_CATEGORIES` | Is the prohibited list complete for Ghana? Do sellers of cooked food or drinks need a licence (FDA, the district assembly) that Abonten must ask for? | Open |
+| Q5 | Giving the buyer's name, phone and address to the seller | Delivery orders (`shop_order.delivery_*`) | Is the order itself enough ground to share these with the seller under the Data Protection Act, 2012 (Act 843), and what must the privacy policy and the seller terms say about the seller's use of them? | Open |
+| Q6 | Tax on the service fee for goods | `platform_fee_entry` for `Shop_Purchase` | Is VAT or another levy due on Abonten's service fee on a goods order, and must the receipt show it? | Open |
+| Q7 | The "Sponsored" label | Boosted announcements in Explore and For you | Is "Sponsored" a clear enough advertising label in each language, and must the card say who paid? | Open |
+| Q8 | Announcements as marketing messages | Notices and pushes to followers (`announcement_publish`) | Is following an account consent to receive its announcements as notices and pushes, or is a separate opt-in needed? Is one push a day the right limit? | Open |
+| Q9 | Who is liable for delivery | Seller delivery (BT2) | When the seller delivers, how is liability for loss, damage or late delivery placed on the seller, and what must the buyer be told? | Open |
+
 ## Specifications waiting on this register
 
 | Specification | Blocking legal items |
@@ -198,6 +214,7 @@ Built 2026-11-26, switched off: [architecture/showcase.md](architecture/showcase
 | [specifications/retention-jobs.md](specifications/retention-jobs.md) | B3, B9, E3 |
 | [specifications/appeals-workflow.md](specifications/appeals-workflow.md) | E4 (wording) |
 | [specifications/support-and-security-contacts.md](specifications/support-and-security-contacts.md) | — (A1 and A3 Decided; remaining steps are decisions O1 and S2) |
+| [specifications/business-tools-and-shop.md](specifications/business-tools-and-shop.md) | Q1–Q9 (opening the Shop to everyone) |
 
 Verified corporate identity: [legal/company-registration.md](legal/company-registration.md).
 

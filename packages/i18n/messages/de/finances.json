@@ -38,7 +38,7 @@
   "finances": "Finanzen",
   "financesSection": "Bereich Finanzen",
   "forEventsThatEndedIn": "+{formatCredit} für Events, die im {monthOf} endeten",
-  "fundsBecomeAvailable48HoursAfter": "Gelder werden 48 Stunden nach Ende jedes Events verfügbar, sobald die Abrechnungsbedingungen erfüllt sind.",
+  "fundsBecomeAvailable48HoursAfter": "Gelder werden 48 Stunden nach Ende jedes Events oder nach Abschluss jeder Shop-Bestellung verfügbar, sobald die Abrechnungsbedingungen erfüllt sind.",
   "line": {
     "payout": "Auszahlung an den Veranstalter",
     "payoutRelease": "Auszahlung zurückgebucht",
@@ -47,7 +47,9 @@
     "promoterCommissionReversal": "Promoter-Provision zurückgebucht",
     "refund": "Erstattung",
     "refundRelease": "Erstattung rückgängig gemacht",
-    "ticketSale": "Ticketverkauf"
+    "ticketSale": "Ticketverkauf",
+    "shopSale": "Shop-Verkauf",
+    "shopRefund": "Shop-Erstattung"
   },
   "loadMore": "Mehr laden",
   "loading": "Wird geladen…",
@@ -101,7 +103,8 @@
     "pendingUntilTheEventSettles": "Ausstehend, bis das Event abgerechnet ist",
     "processed": "Verarbeitet",
     "processing": "In Bearbeitung",
-    "successful": "Erfolgreich"
+    "successful": "Erfolgreich",
+    "pendingUntilTheOrderSettles": "Ausstehend, bis die Bestellung abgerechnet ist"
   },
   "submitting": "Wird gesendet…",
   "theFirstTimeOneOfYour": "Wenn eines deiner Events zum ersten Mal an {uniqueBuyers} verschiedene Personen verkauft, erhältst du {formatCredit}.",
@@ -127,5 +130,6 @@
   "couldnTLoadYourPayouts": "Deine Auszahlungen konnten nicht geladen werden.",
   "sending": "Wird gesendet…",
   "aNewCodeIsOnItsWay": "Ein neuer Code ist unterwegs.",
-  "weLlTextACodeToThis": "Wir schicken einen Code per SMS an diese Nummer, um zu prüfen, ob sie stimmt. Für die bestätigte Telefonnummer deines Kontos ist keiner nötig."
+  "weLlTextACodeToThis": "Wir schicken einen Code per SMS an diese Nummer, um zu prüfen, ob sie stimmt. Für die bestätigte Telefonnummer deines Kontos ist keiner nötig.",
+  "viewShop": "Shop ansehen"
 }

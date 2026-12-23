@@ -4,8 +4,8 @@ purpose: The authoritative list of every business or policy question the code do
 audience: Founder, operations lead, finance, engineering
 scope: Product, operations, finance, support, security-operations and field-programme policy
 status: Approved
-version: 1.14
-lastReviewed: 2026-10-25
+version: 1.15
+lastReviewed: 2026-12-23
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: no
@@ -285,6 +285,29 @@ Built 2026-11-26 with the founder's picks ("go with your picks and build the sho
 | SC2 | When to open the wall to everyone | `showcase_program_setting` (`enabled` false, audience `staff`); the minimum per row (4) hides a thin row by itself | When about ten well-known hosts and places qualify in the market (each "Showing" in Admin › Showcase), and after legal P1 and P2 | Open — the founder's call; switching on for staff is an ordinary check |
 | SC3 | How many entries a row needs before it shows | `min_per_row` 4 (1–20), `max_per_row` 24 | 4: a wall of two or three names looks worse than none | **Decided (2026-11-26, the founder's pick).** |
 | SC4 | Telling hosts how many people tapped or followed them from the wall | Counted per entry per day (`showcase_daily_count`), shown in Admin › Showcase only | A line in the Monday views note (`listing_views_weekly_notices()`) | Open — not built |
+
+## Tools and the Shop
+
+Built 2026-12-22/23 after the founder's request for a Tools area and a marketplace: [architecture/shop.md](architecture/shop.md), [architecture/business-tools.md](architecture/business-tools.md), handbooks [admin/shop.md](admin/shop.md) and [admin/tools.md](admin/tools.md), design [specifications/business-tools-and-shop.md](specifications/business-tools-and-shop.md). Everything ships switched off (audience `staff`).
+
+| # | Decision | Current implementation | Default taken | Status |
+|---|---|---|---|---|
+| BT1 | Who pays Abonten's fee on a shop order | The buyer pays the service fee on top at the ticket rate (`platform_fee_config`); the seller's `shop_sale` is 100% of the price and delivery fee | — | **Decided (2026-12-22, the founder).** |
+| BT2 | How goods reach the buyer | Pickup with a six-digit code and QR, at the place, an address or one of the seller's events; or the seller's own delivery (flat fee, their areas). Abonten is never the courier | — | **Decided (2026-12-22, the founder).** |
+| BT3 | Who may sell, and checks | Places and organizers (people and teams); a shop's products wait for staff until the first is approved (`shop.trusted_at`); buyers can report | — | **Decided (2026-12-22, the founder).** |
+| BT4 | How paid tools are charged | Pay per use (`tool_purchase`: a boost or a featured shop for a number of days); no monthly plan | — | **Decided (2026-12-22, the founder).** |
+| BT5 | How long an unpaid order holds its stock | `shop_program_setting.hold_minutes` | 30 minutes, as a ticket checkout | Default in place; Admin › Shop › Settings |
+| BT6 | Allowed and prohibited goods | Categories in `SHOP_CATEGORIES`; prohibited goods refused at the first check and through reports | The list in [admin/shop.md](admin/shop.md) | Default in place; final list with legal Q4 |
+| BT7 | Products per shop, photos per product, lines per order | `max_products_per_shop`, `max_photos_per_product`, `max_lines_per_order` | 200, 6, 20 | Default in place |
+| BT8 | When a sale becomes payable | `settle_hours` after completion, through `shop_order_settled()` | 48 hours, the ticket rule's wait | Default in place |
+| BT9 | Paid orders the seller never accepts | `accept_within_hours`; the job cancels and refunds them in full | 24 hours | Default in place |
+| BT10 | Free announcements | `tool_program_setting` announcements `freePerWeek`, `pushesPerFollowerPerDay` | 2 a week per account; at most one announcement push per follower a day | Default in place |
+| BT11 | Waiting-list head start | `headStartPeople`, `headStartMinutes` | the first 50 told at once, everyone else 15 minutes later | Default in place |
+| BT12 | Prices of boosts and featured shops | `tool_price_tier` per market | Boost 3 days GH₵30, 7 days GH₵60; featured shop 7 days GH₵50, 30 days GH₵150 | Default in place; Admin › Tools › Prices |
+| BT13 | A pickup nobody collects | The seller may cancel (full refund) `uncollected_cancel_days` after Ready | 7 days | Default in place |
+| BT14 | When to open the Shop and the tools to everyone | All rows `enabled` false, audience `staff` | After legal Q1–Q9; tools without a legal item (waiting lists, page extras) may open earlier | Open — the founder's call |
+| BT15 | Selling outside Ghana | Follows each market's live state, currency and payment methods | No extra work | Default in place |
+| BT16 | Tips, gift cards, stored value | Not built | Not built (legal M5, M6) | **Decided: not built.** |
 
 ## Product
 

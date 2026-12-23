@@ -99,6 +99,10 @@ describe("organizer social links", () => {
       permissions: ["social.view"],
       reauthenticatedAt: null,
     };
+    // The queue starts empty: on a local stack the switched-on job queues
+    // what other suites publish, which pushed this file's rows past the one
+    // page Admin › Social reads.
+    await service.from("social_post").delete().eq("status", "pending");
   });
 
   afterAll(async () => {

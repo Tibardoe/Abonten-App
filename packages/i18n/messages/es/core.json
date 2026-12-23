@@ -1105,6 +1105,92 @@
     "team_deleted_by_staff": {
       "title": "Abonten cerró {team}",
       "body": "El equipo se cerró tras una revisión, así que ya no formas parte de él. Tu propia cuenta no se ve afectada. Si tienes preguntas, contacta con el soporte de Abonten."
+    },
+    "shop_purchase_paid": {
+      "title": "Pedido {code} realizado",
+      "body": "{autoAccepted, select, yes {{shop} lo ha recibido y lo está preparando.} other {{shop} lo ha recibido. Si no lo acepta antes de {deadline}, te devolvemos el dinero.}}"
+    },
+    "shop_purchase_accepted": {
+      "title": "{shop} aceptó tu pedido",
+      "body": "Pedido {code}. Abonten te avisará cuando esté {fulfilment, select, delivery {en camino} other {listo para recoger}}."
+    },
+    "shop_purchase_ready": {
+      "title": "Tu pedido de {shop} está listo",
+      "body": "Recoge el pedido {code} y muestra tu código de recogida al vendedor."
+    },
+    "shop_purchase_on_the_way": {
+      "title": "Tu pedido de {shop} está en camino",
+      "body": "El pedido {code} se está entregando."
+    },
+    "shop_purchase_completed": {
+      "title": "Pedido {code} completado",
+      "body": "Gracias por comprar en {shop}. Si algo no está bien, avísanos en Pedidos antes de {deadline}."
+    },
+    "shop_purchase_cancelled": {
+      "title": "Se canceló el pedido {code}",
+      "body": "{reason, select, not_accepted {{shop} no lo aceptó a tiempo.} out_of_stock {A {shop} se le agotó algo que pediste.} buyer_changed_mind {Lo cancelaste tú.} problem_refund {Abonten lo reembolsó tras tu aviso.} staff {Abonten lo canceló.} other {{shop} lo canceló.}} Te estamos devolviendo {refund}."
+    },
+    "shop_purchase_refunded": {
+      "title": "Reembolso completado: pedido {code}",
+      "body": "Ya tienes de vuelta {refund}."
+    },
+    "shop_purchase_refund_problem": {
+      "title": "El reembolso de tu pedido {code} se ha retrasado",
+      "body": "Todavía no se pudo enviar. Nuestro equipo lo está resolviendo con el proveedor de pagos; no tienes que hacer nada."
+    },
+    "shop_order_new": {
+      "title": "Nuevo pedido {code}: {sale}",
+      "body": "{items, plural, one {# artículo} other {# artículos}} para {fulfilment, select, delivery {entrega a domicilio} other {recogida}}. {autoAccepted, select, yes {Ya está aceptado: prepáralo.} other {Acéptalo antes de {deadline} o se cancelará y se reembolsará.}}"
+    },
+    "shop_order_cancelled_by_buyer": {
+      "title": "Se canceló el pedido {code}",
+      "body": "El comprador lo canceló antes de que lo aceptaras. Sus artículos vuelven a estar disponibles."
+    },
+    "shop_order_not_accepted": {
+      "title": "Se canceló el pedido {code}",
+      "body": "No se aceptó a tiempo, así que se le devolvió el dinero al comprador. Sus artículos vuelven a estar disponibles."
+    },
+    "shop_order_cancelled_by_staff": {
+      "title": "Abonten canceló el pedido {code}",
+      "body": "Al comprador se le devuelve el dinero y la venta se descuenta de tu saldo."
+    },
+    "shop_order_problem": {
+      "title": "El comprador informó de un problema con el pedido {code}",
+      "body": "Abonten lo revisará. El dinero de este pedido queda en espera hasta entonces."
+    },
+    "shop_order_problem_resolved": {
+      "title": "Se cerró el aviso sobre el pedido {code}",
+      "body": "Abonten lo revisó y la venta se mantiene."
+    },
+    "shop_product_approved": {
+      "title": "{product} ya está a la venta en tu tienda",
+      "body": "Tu tienda pasó su primera revisión: a partir de ahora, los productos nuevos aparecen al momento."
+    },
+    "shop_product_rejected": {
+      "title": "{product} no se puede publicar"
+    },
+    "payout_shop_funds_ready": {
+      "title": "{hasTeam, select, yes {{team} ya puede retirar {amount} de ventas de la tienda} other {Ya puedes retirar {amount} de ventas de la tienda}}",
+      "body": "De {orders, plural, one {# pedido} other {# pedidos}} en {shop}. {showTotal, select, yes {El saldo disponible es de {available}. } other {}}{hasAccount, select, yes {Pide el retiro en Finanzas cuando quieras.} other {Añade en Finanzas una cuenta de cobro y después pide el retiro.}}"
+    },
+    "announcement_posted": {
+      "title": "{name} ha publicado una novedad"
+    },
+    "waitlist_tickets_back": {
+      "title": "Vuelve a haber entradas para {title}",
+      "body": "Las entradas que esperabas vuelven a estar a la venta. Son para quien compre primero."
+    },
+    "tool_boost_live": {
+      "title": "Tu novedad está impulsada",
+      "body": "La gente cercana la ve en Explorar hasta el {deadline}."
+    },
+    "tool_feature_live": {
+      "title": "{shop} está destacada",
+      "body": "Aparece arriba en Tienda hasta el {deadline}."
+    },
+    "tool_purchase_refunded": {
+      "title": "Reembolso completado",
+      "body": "{kind, select, announcement_boost {Ya tienes de vuelta {amount} de tu impulso.} other {Ya tienes de vuelta {amount} del destacado de tu tienda.}}"
     }
   },
   "openStatus": {
@@ -1268,7 +1354,7 @@
       "spam": "Spam"
     },
     "thanks": "Gracias — nuestro equipo revisará esta denuncia.",
-    "title": "{target, select, event {Denunciar este evento} place {Denunciar este lugar} event_review {Denunciar esta reseña} place_review {Denunciar esta reseña} user_review {Denunciar esta reseña} user {Denunciar este perfil} organizer {Denunciar a este organizador} highlight {Denunciar este destacado} message {Denunciar este mensaje} conversation {Denunciar esta conversación} spotlight {Denunciar este Spotlight} story {Denunciar esta Story} content_comment {Denunciar este comentario} other {Denunciar esto}}"
+    "title": "{target, select, event {Denunciar este evento} place {Denunciar este lugar} event_review {Denunciar esta reseña} place_review {Denunciar esta reseña} user_review {Denunciar esta reseña} user {Denunciar este perfil} organizer {Denunciar a este organizador} highlight {Denunciar este destacado} message {Denunciar este mensaje} conversation {Denunciar esta conversación} spotlight {Denunciar este Spotlight} story {Denunciar esta Story} content_comment {Denunciar este comentario} shop {Denunciar esta tienda} shop_product {Denunciar este artículo} announcement {Denunciar esta novedad} other {Denunciar esto}}"
   },
   "reviewSort": {
     "helpful": "Más útiles",

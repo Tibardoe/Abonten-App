@@ -52,7 +52,17 @@ import { useRouter } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useState } from "react";
 
-type PayChoice = { paymentMethodId: string | null; method: string | null };
+export type PayChoice = {
+  paymentMethodId: string | null;
+  method: string | null;
+};
+
+/** What starting a shop order's payment answers (placeShopOrder / payShopOrder). */
+export type ShopPaymentStartResult = {
+  status: number;
+  message?: string;
+  data?: { attemptId: string; payment: CheckoutInit };
+};
 
 type PaymentMethodSelectorProps = (
   | {
@@ -88,6 +98,38 @@ type PaymentMethodSelectorProps = (
       amount: number;
       amountMinor: number;
       currency: string;
+    }
+  | {
+      // A shop order (docs/architecture/shop.md): the first press places
+      // it, a later one pays the order already placed. The parent decides
+      // which (it knows whether the order exists yet), so pressing Pay
+      // again never places a second order. Cash only; the server prices it.
+      kind: "shop-order";
+      shopId: string;
+      amount: number;
+      currency: string;
+      start: (choice: PayChoice) => Promise<ShopPaymentStartResult>;
+      /** The order's own page, to come back to while a payment waits. */
+      orderHref?: string | null;
+      /** Shown once paid; the shop's own words, so this shared component
+       *  never loads the shop catalog on every other checkout. */
+      succeededMessage: string;
+    }
+  | {
+      // A paid business tool (docs/architecture/business-tools.md): an
+      // announcement's boost or a featured shop. Like a shop order, the
+      // parent starts the purchase on the first press and pays the one it
+      // started on a later press. Cash only; the server prices the tier.
+      kind: "tool";
+      toolKind: "announcement_boost" | "shop_feature";
+      subjectId: string;
+      amount: number;
+      currency: string;
+      start: (choice: PayChoice) => Promise<ShopPaymentStartResult>;
+      /** Where the account's purchases are, to come back to later. */
+      orderHref?: string | null;
+      /** Shown once paid, in the tool's own words. */
+      succeededMessage: string;
     }
 ) & {
   // Purely informational — lets a wrapping component (e.g. a collapsible
@@ -294,14 +336,26 @@ export default function PaymentMethodSelector(
   const planTarget =
     props.kind === "ticket-plan"
       ? { kind: "plan" as const, planId: props.planId }
-      : null;
+      : props.kind === "shop-order"
+        ? { kind: "shop" as const, shopId: props.shopId }
+        : props.kind === "tool"
+          ? {
+              kind: "tool" as const,
+              toolKind: props.toolKind,
+              subjectId: props.subjectId,
+            }
+          : null;
   const optionsQueryTarget = planTarget ?? optionsTarget;
   const { data: optionsResponse } = useQuery({
     queryKey: [
       "checkout-payment-options",
       optionsQueryTarget?.kind,
       planTarget
-        ? planTarget.planId
+        ? "planId" in planTarget
+          ? planTarget.planId
+          : "shopId" in planTarget
+            ? planTarget.shopId
+            : `${planTarget.toolKind}:${planTarget.subjectId}`
         : optionsTarget && "checkoutId" in optionsTarget
           ? optionsTarget.checkoutId
           : sortedSessionIds,
@@ -495,12 +549,32 @@ export default function PaymentMethodSelector(
     onError: () => toast.error(t("failedToStartPaymentPleaseTry")),
   });
 
+  // A shop order or a paid tool: the parent places it (or pays the one it
+  // placed) and answers with the attempt and the provider's payment, like
+  // a plan part.
+  const shopPayMutation = useMutation({
+    mutationFn: (choice: PayChoice) =>
+      props.kind === "shop-order" || props.kind === "tool"
+        ? props.start(choice)
+        : Promise.resolve<ShopPaymentStartResult>({ status: 400 }),
+    onSuccess: (response) => {
+      if (response.status !== 200 || !response.data) {
+        toast.error(response.message ?? t("failedToStartPaymentPleaseTry"));
+        return;
+      }
+      handlePaymentInit(response.data.attemptId, response.data.payment);
+    },
+    onError: () => toast.error(t("failedToStartPaymentPleaseTry")),
+  });
+
   const payMutation =
     props.kind === "ticket"
       ? ticketPayMutation
       : props.kind === "ticket-plan"
         ? planPayMutation
-        : promotionPayMutation;
+        : props.kind === "shop-order" || props.kind === "tool"
+          ? shopPayMutation
+          : promotionPayMutation;
 
   // Invalidates the cache families a successful purchase can affect, scoped
   // to what this payment actually was — kept in one place so both the
@@ -535,6 +609,11 @@ export default function PaymentMethodSelector(
       });
       queryClient.invalidateQueries({ queryKey: ["balance-overview"] });
       invalidateTicketStatusQueries(queryClient);
+    } else if (props.kind === "shop-order") {
+      queryClient.invalidateQueries({ queryKey: ["shop", "orders"] });
+      queryClient.invalidateQueries({ queryKey: ["shop", "order"] });
+    } else if (props.kind === "tool") {
+      queryClient.invalidateQueries({ queryKey: ["tools"] });
     }
     if (promotionTarget) {
       queryClient.invalidateQueries({ queryKey: ["promotion-credit-quote"] });
@@ -663,7 +742,18 @@ export default function PaymentMethodSelector(
     if (ok) cancelOrderMutation.mutate(props.checkoutSessionIds);
   };
   const leaveOptions =
-    props.kind === "ticket" ? (
+    (props.kind === "shop-order" || props.kind === "tool") &&
+    props.orderHref ? (
+      <div className="space-y-2 border-t border-border pt-3">
+        <p className="text-xs">{t("checkLaterNote")}</p>
+        <Link
+          href={props.orderHref}
+          className="text-xs font-medium text-primary underline"
+        >
+          {t("checkLater")}
+        </Link>
+      </div>
+    ) : props.kind === "ticket" ? (
       <div className="space-y-2 border-t border-border pt-3">
         <p className="text-xs">{t("checkLaterNote")}</p>
         <div className="flex flex-wrap items-center justify-center gap-4">
@@ -837,7 +927,8 @@ export default function PaymentMethodSelector(
         purpose={
           props.kind === "ticket" || props.kind === "ticket-plan"
             ? "tickets"
-            : "promotion"
+            : // A shop order's receipt goes there too.
+              "promotion"
         }
       />
     );
@@ -886,7 +977,9 @@ export default function PaymentMethodSelector(
           <p className="font-semibold">
             {props.kind === "ticket-plan"
               ? t("paymentReceivedForYourPlan")
-              : getFulfillmentMessage(tc, props.kind)}
+              : props.kind === "shop-order" || props.kind === "tool"
+                ? props.succeededMessage
+                : getFulfillmentMessage(tc, props.kind)}
           </p>
         </div>
       </>

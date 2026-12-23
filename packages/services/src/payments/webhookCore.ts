@@ -20,8 +20,10 @@ import type { Database, Json } from "@abonten/types/database.types";
 import type { ServiceRoleClient } from "@abonten/types/supabaseClientType";
 import { getMarket } from "../markets/marketConfig";
 import { createNotificationCore } from "../notifications/createNotification";
+import { recordShopRefundOutcome } from "../shop/shopRefunds";
 import { getSupabaseServiceClient } from "../supabase/serviceClient";
 import { handlePlanPartRefundOutcome } from "../ticketPlans/ticketPlanRefunds";
+import { recordToolRefundOutcome } from "../tools/toolRefunds";
 import { type FinalizeResult, finalizePayment } from "./finalizePayment";
 import type { PaymentFulfillmentDeps } from "./fulfillmentDeps";
 import { markOrphanCaptureRefund } from "./orphanCapture";
@@ -239,8 +241,39 @@ async function handleRefundOutcome(
     supabase,
     provider,
     event,
-    "id, status, refund_claimed_at",
+    "id, status, refund_claimed_at, reason",
   );
+  // A shop order is refunded whole, and its refund is the order's: the
+  // database moves the order, the payment and the attempt together.
+  if (match?.reason === "Shop_Purchase") {
+    const shop = await recordShopRefundOutcome(supabase, {
+      transactionId: match.id as string,
+      outcome: event.type === "refund.processed" ? "processed" : "failed",
+      detail: event.type === "refund.failed" ? event.detail : null,
+    });
+    return shop === "error"
+      ? {
+          status: WEBHOOK_ACK_RETRY,
+          body: { error: "Server error" },
+          settled: false,
+        }
+      : { status: WEBHOOK_ACK_OK, body: { received: true }, settled: true };
+  }
+  // A boost or a featured shop is refunded whole, like a shop order.
+  if (match?.reason === "Tool_Purchase") {
+    const tool = await recordToolRefundOutcome(supabase, {
+      transactionId: match.id as string,
+      outcome: event.type === "refund.processed" ? "processed" : "failed",
+      detail: event.type === "refund.failed" ? event.detail : null,
+    });
+    return tool === "error"
+      ? {
+          status: WEBHOOK_ACK_RETRY,
+          body: { error: "Server error" },
+          settled: false,
+        }
+      : { status: WEBHOOK_ACK_OK, body: { received: true }, settled: true };
+  }
   if (!match) {
     // Not an order: one share of a Pay small small plan's refund (each part
     // was its own charge and is refunded on its own)…

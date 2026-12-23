@@ -8,8 +8,10 @@ import {
   useOrganizerOverview,
 } from "@/features/organizer/useOrganizer";
 import { usePlaceDrafts } from "@/features/places/usePlaceDrafts";
+import { SellerShopNavRow } from "@/features/shop/seller/SellerShopNavRow";
 import { ManagingAsCard, TeamNavRow } from "@/features/teams/ManagingAs";
 import { useActingTeams } from "@/features/teams/useTeams";
+import { ToolsNavRow } from "@/features/tools/ToolsNavRow";
 import { useQueryView } from "@/lib/useQueryView";
 import type {
   OrganizerDashboardPeriod,
@@ -417,6 +419,8 @@ function PersonalDashboard() {
             label={t("placeDrafts2", { placeDraftCount: placeDraftCount })}
           />
         ) : null}
+        <SellerShopNavRow />
+        <ToolsNavRow />
         {!current || can("verification.request") ? (
           <NavRow
             href="/(app)/organizer/verification"
@@ -493,6 +497,8 @@ function TeamHub() {
             label={t("placeDrafts2", { placeDraftCount: placeDraftCount })}
           />
         ) : null}
+        <SellerShopNavRow />
+        <ToolsNavRow />
       </View>
     </ScrollView>
   );

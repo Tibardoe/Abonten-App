@@ -38,7 +38,7 @@ export type OwnRow = {
   draftId: string;
 };
 
-/** True when any listing, draft, gallery photo or avatar still uses it. */
+/** True when any listing, draft, gallery photo, avatar, shop or announcement still uses it. */
 export async function isAssetInUse(
   publicId: string,
   except?: OwnRow,
@@ -54,6 +54,34 @@ export async function isAssetInUse(
     }
     const { count, error } = await q;
     // Unsure means in use: never destroy on a failed check.
+    if (error || (count ?? 0) > 0) return true;
+  }
+  // The Shop keeps its pictures in JSON (a product's photos, the copy on
+  // each order line) and the shop's own picture in a column.
+  const shopChecks = [
+    service
+      .from("shop")
+      .select("id", { count: "exact", head: true })
+      .eq("image_public_id", publicId),
+    service
+      .from("shop_product")
+      .select("id", { count: "exact", head: true })
+      // A JSON array is passed as JSON text: given an array, the client
+      // writes a Postgres array literal, which jsonb refuses, and a refused
+      // check counts as "in use" — nothing would ever be cleaned up.
+      .contains("photos", JSON.stringify([{ publicId }])),
+    service
+      .from("shop_order_item")
+      .select("id", { count: "exact", head: true })
+      .contains("photo", { publicId }),
+    // An announcement's photo (business tools).
+    service
+      .from("announcement")
+      .select("id", { count: "exact", head: true })
+      .eq("photo_public_id", publicId),
+  ];
+  for (const check of shopChecks) {
+    const { count, error } = await check;
     if (error || (count ?? 0) > 0) return true;
   }
   return false;

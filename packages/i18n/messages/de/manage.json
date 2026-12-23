@@ -330,7 +330,7 @@
   "payoutReleased": "Auszahlung freigegeben",
   "pending": "Ausstehend",
   "pendingSettlement": "Abrechnung ausstehend",
-  "pendingSettlesAfterEachEvent": "Ausstehend (wird nach jedem Event abgerechnet)",
+  "pendingSettlesAfterEachEvent": "Ausstehend (wird nach jedem Event oder jeder Shop-Bestellung abgerechnet)",
   "periods": {
     "30d": "30 Tage",
     "7d": "7 Tage",
@@ -628,5 +628,7 @@
   "yourEventsNextMore": "{title} · {date} · und {count, plural, one {# weiteres} other {# weitere}}",
   "yourEventsOnNow": "{title} · läuft gerade",
   "yourEventsOnNowMore": "{title} · läuft gerade · und {count, plural, one {# weiteres} other {# weitere}}",
-  "yourEventsOpen": "Deine Events öffnen"
+  "yourEventsOpen": "Deine Events öffnen",
+  "shopSale": "Shop-Verkauf",
+  "shopRefund": "Shop-Erstattung"
 }

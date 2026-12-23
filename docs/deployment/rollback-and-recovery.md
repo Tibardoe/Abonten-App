@@ -4,8 +4,8 @@ purpose: How to undo a bad release on each layer, use the kill switches, and rec
 audience: Engineers, founder
 scope: Vercel, EAS, Supabase, feature flags/kill switches, backups
 status: Approved
-version: 1.3
-lastReviewed: 2026-10-25
+version: 1.4
+lastReviewed: 2026-12-23
 technicalOwner: Engineering (repository owner)
 businessOwner: Abonten Hub founder
 legalReviewRequired: no
@@ -39,6 +39,8 @@ Forward-only: write and apply a new migration that reverts. If data was destroye
 | Sending tickets | Admin › Ticket transfers "Sending tickets switched on"; or `TICKET_TRANSFERS_KILL_SWITCH=true` (web env, redeploy) | Off: no new offers; open ones can still be accepted, declined or taken back. Kill switch: no new offers **or accepting**; declining, taking back and the expiry job still work |
 | Texts when an event moves | `RESCHEDULE_TEXTS_KILL_SWITCH=true` (web env, redeploy) | No text queued or sent; the notice, push and email still go out |
 | Team accounts | Admin › Teams "Team accounts switched on"; or `TEAMS_KILL_SWITCH=true` (web env, redeploy) | Off: no new teams or invitations; members of existing teams can still answer invitations, leave and be removed. Kill switch: also no accepting |
+| The Shop | Admin › Shop › Settings (on, selling, delivery); or `SHOP_KILL_SWITCH=true` (web env, redeploy) | Off: no new shop, product, listing or order; the kill switch stops new orders and payments. Paid orders, refunds and the `shop-dispatch` job go on |
+| Business tools | Admin › Tools › Settings (one row per tool); or `ANNOUNCEMENTS_KILL_SWITCH` / `WAITLIST_KILL_SWITCH` / `PAGE_EXTRAS_KILL_SWITCH` / `PAID_TOOLS_KILL_SWITCH` `=true` (web env, redeploy) | Off: no new announcement or boost / nobody new joins a waiting list (those waiting are still told) / links and questions hidden / no boost or featured shop sold (paid windows run to their end) |
 | Provider transfers (payouts) | Admin › Markets › the market's provider: untick "Automated payouts" (`market_payment_provider.payouts_enabled = false`) | Send-payout action returns 409; manual transfers |
 | Reward notifications | Admin › Rewards › Settings › Notifications switches | Stop reward pushes/emails |
 | Campaign | Pause / wind down in Admin › Field Ops | Stops field work per region |

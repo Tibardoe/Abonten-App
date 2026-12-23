@@ -55,6 +55,8 @@ const LINE_LABEL: Record<OrganizerLedgerTransactionRow["line"], string> = {
   payout_release: "payoutReleased",
   promoter_commission: "promoterCommission",
   promoter_commission_reversal: "promoterCommissionReturned",
+  shop_sale: "shopSale",
+  shop_refund: "shopRefund",
 };
 
 type LedgerFilter = "all" | "sales" | "fees" | "refunds" | "payouts";
@@ -70,9 +72,9 @@ const FILTER_LINES: Record<
   OrganizerLedgerTransactionRow["line"][] | null
 > = {
   all: null,
-  sales: ["ticket_sale"],
+  sales: ["ticket_sale", "shop_sale"],
   fees: ["platform_fee", "promoter_commission", "promoter_commission_reversal"],
-  refunds: ["refund", "refund_release"],
+  refunds: ["refund", "refund_release", "shop_refund"],
   payouts: ["payout", "payout_release"],
 };
 

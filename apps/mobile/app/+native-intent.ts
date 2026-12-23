@@ -65,6 +65,25 @@ export async function redirectSystemPath({
     ) {
       return initial ? "/(app)/(tabs)" : "";
     }
+    // A boost's or a featured shop's payment page hands back
+    // abonten://organizer/tools/purchases?purchase=<id>: the waiting
+    // screen reads it itself, so a running app opens nothing; when the app
+    // was closed in the meantime, it opens the purchases, where the
+    // outcome shows (docs/architecture/business-tools.md).
+    if (
+      parts[0] === "organizer" &&
+      parts[1] === "tools" &&
+      parts[2] === "purchases"
+    ) {
+      const purchase = url.searchParams.get("purchase");
+      if (!initial) return "";
+      return purchase &&
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+          purchase,
+        )
+        ? `/(app)/organizer/tools/purchases?purchase=${purchase}`
+        : "/(app)/organizer/tools/purchases";
+    }
 
     // A shared link can carry the sharer's referral code (?ref=). Remembered
     // for this event's checkout; never delays the navigation.
@@ -159,6 +178,29 @@ export async function redirectSystemPath({
         : "/(app)/balance";
     }
     if (parts[0] === "balance") return "/(app)/balance";
+    // The Shop: an order (the payment return, the order notices, a shared
+    // abontenhub.com/orders/<code>), the orders list, a shop by its slug
+    // and one of its items. Everything is checked by shape only; the
+    // screens ask the API, which applies the programme switch, visibility
+    // and the order's owner.
+    if (parts[0] === "orders") {
+      const code = parts[1] ? decodeURIComponent(parts[1]).toUpperCase() : "";
+      return /^SHP-[23456789A-HJ-NP-Z]{8}$/.test(code)
+        ? `/(app)/orders/${code}`
+        : "/(app)/orders";
+    }
+    if (parts[0] === "shop") {
+      const shopSlug = parts[1] ? decodeURIComponent(parts[1]) : null;
+      const item = parts[3] ? decodeURIComponent(parts[3]) : null;
+      if (!shopSlug || !/^[a-z0-9-]{1,90}$/.test(shopSlug)) {
+        return "/(app)/shop";
+      }
+      if (parts[2] === "item" && item && uuid.test(item)) {
+        return `/(app)/shop/${shopSlug}/item/${item}`;
+      }
+      if (parts[2] === "checkout") return `/(app)/shop/${shopSlug}/cart`;
+      return `/(app)/shop/${shopSlug}`;
+    }
     // Conversation deep links (notification tap / cross-device). The segment
     // is already a conversation id — no lookup needed; RLS gates the screen.
     if (parts[0] === "messages") {

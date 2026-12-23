@@ -55,6 +55,12 @@ export const TEAM_CAPABILITIES = [
    * places. Owners only: the documents speak for the business.
    */
   "verification.request",
+  /** The shop: its details, products, photos and prices. */
+  "shop.manage",
+  /** Accept, prepare, hand over and cancel shop orders. */
+  "orders.fulfil",
+  /** Post news to followers and ticket holders. */
+  "announcements.post",
 ] as const;
 export type TeamCapability = (typeof TEAM_CAPABILITIES)[number];
 
@@ -74,10 +80,18 @@ const ROLE_CAPABILITIES: Record<TeamRole, readonly TeamCapability[]> = {
     "bookings.manage",
     "attendees.view",
     "checkin.scan",
+    "shop.manage",
+    "orders.fulfil",
+    "announcements.post",
   ],
-  content: ["messages.reply", "content.post", "reviews.reply"],
+  content: [
+    "messages.reply",
+    "content.post",
+    "reviews.reply",
+    "announcements.post",
+  ],
   door: ["checkin.scan"],
-  front_desk: ["bookings.manage", "visit.show"],
+  front_desk: ["bookings.manage", "visit.show", "orders.fulfil"],
 };
 
 export function isTeamRole(value: unknown): value is TeamRole {

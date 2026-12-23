@@ -56,26 +56,37 @@ export async function POST(req: Request) {
       });
     }
 
-    // A flyer, an event photo or a place photo goes in the folder of the account the
+    // A flyer, an event photo, a place, shop or announcement photo goes in the folder of the account the
     // listing belongs to: the team's when managing as one (the write then
     // checks the folder against that account), the person's otherwise.
     let folderOwner = auth.user.id;
     if (
       body.kind === "event_flyer" ||
       body.kind === "event_photo" ||
-      body.kind === "place_photo"
+      body.kind === "place_photo" ||
+      body.kind === "shop_photo" ||
+      body.kind === "announcement_photo"
     ) {
       const actor = await mobileActingFor(
         req,
         auth.user.id,
-        body.kind === "place_photo" ? "places.manage" : "events.manage",
+        body.kind === "place_photo"
+          ? "places.manage"
+          : body.kind === "shop_photo"
+            ? "shop.manage"
+            : body.kind === "announcement_photo"
+              ? "announcements.post"
+              : "events.manage",
       );
       if (actor.error) return apiJson(actor.error);
       folderOwner = actor.accountId;
     }
 
     return apiJson(
-      await buildCloudinaryUploadSignature(folderOwner, body.kind),
+      // The rate limit is the person's; the folder the account's.
+      await buildCloudinaryUploadSignature(auth.user.id, body.kind, {
+        folderOwnerId: folderOwner,
+      }),
     );
   } catch (error) {
     logger.error("mobile POST /uploads/signature failed", error);

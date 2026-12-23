@@ -26,14 +26,62 @@ import type {
   SearchResults,
   SearchSuggestionsResponse,
 } from "@abonten/types/searchType";
+import type {
+  ShopBuyerOrder,
+  ShopInsights,
+  ShopManage,
+  ShopOrderHistoryEntry,
+  ShopOrderPage,
+  ShopPage,
+  ShopProductDetail,
+  ShopProductManage,
+  ShopProductPage,
+  ShopProductSaveInput,
+  ShopProductView,
+  ShopProgram,
+  ShopPublic,
+  ShopQuote,
+  ShopSaveInput,
+  ShopSellerHome,
+  ShopSellerOrder,
+} from "@abonten/types/shopType";
 import type { ShowcaseWall } from "@abonten/types/showcaseType";
 import type { InviteTarget, TeamRoleCode } from "@abonten/types/teamType";
 import type { SendTicketTarget } from "@abonten/types/ticketTransferType";
+import type {
+  AnnouncementInput,
+  AnnouncementView,
+  AnnouncementsManage,
+  FeaturedShop,
+  PageExtras,
+  PageExtrasManage,
+  PageFaq,
+  PageLink,
+  PageOwnerKind,
+  SponsoredAnnouncement,
+  ToolPrograms,
+  ToolPurchaseKind,
+  ToolPurchaseOptions,
+  ToolPurchaseView,
+  ToolsOverview,
+  WaitlistEventRow,
+  WaitlistOrganizerView,
+  WaitlistStatus,
+} from "@abonten/types/toolsType";
 import type {
   WeeklyEditionResult,
   WeeklyProgram,
   WeeklyTeaser,
 } from "@abonten/types/weeklyType";
+import type {
+  ShopBrowseQuery,
+  ShopCheckoutBody,
+  ShopPaymentStart,
+  ShopResult,
+  ShopSellerActionBody,
+  ToolNearQuery,
+  ToolPaymentStart,
+} from "./types";
 import type {
   AcceptTeamTermsResult,
   AcceptTicketTransferResult,
@@ -389,6 +437,18 @@ function deviceZoneParam(): string {
   } catch {
     return "";
   }
+}
+
+/** `?countryCode=…&lat=…` for the near-the-reader tool lists. */
+function nearQuery(query: ToolNearQuery): string {
+  const qs = new URLSearchParams();
+  for (const [key, value] of Object.entries(query)) {
+    if (value !== null && value !== undefined && value !== "") {
+      qs.set(key, String(value));
+    }
+  }
+  const tail = qs.toString();
+  return tail ? `?${tail}` : "";
 }
 
 export type ApiClientOptions = {
@@ -1392,12 +1452,22 @@ export function createApiClient(options: ApiClientOptions) {
         target:
           | { kind: "ticket"; checkoutSessionIds: string[] }
           | { kind: "event" | "place" | "spotlight"; checkoutId: string }
-          | { kind: "plan"; planId: string },
+          | { kind: "plan"; planId: string }
+          | { kind: "shop"; shopId: string }
+          | {
+              kind: "tool";
+              toolKind: "announcement_boost" | "shop_feature";
+              subjectId: string;
+            },
       ) {
-        const q = new URLSearchParams({ kind: target.kind });
+        const q = new URLSearchParams({
+          kind: target.kind === "tool" ? target.toolKind : target.kind,
+        });
         if (target.kind === "ticket")
           q.set("ids", target.checkoutSessionIds.join(","));
         else if (target.kind === "plan") q.set("id", target.planId);
+        else if (target.kind === "shop") q.set("id", target.shopId);
+        else if (target.kind === "tool") q.set("id", target.subjectId);
         else q.set("id", target.checkoutId);
         return request<ApiEnvelope<CheckoutPaymentOptions>>(
           `/api/mobile/payments/options?${q.toString()}`,
@@ -3220,11 +3290,395 @@ export function createApiClient(options: ApiClientOptions) {
       },
     },
     /**
+     * The Shop (docs/architecture/shop.md): places and organizers sell
+     * items; buyers order for pickup (with a 6-digit code) or the seller's
+     * own delivery and pay through the usual providers, confirmed through
+     * `payments.verify`. Browsing works signed out. Seller calls act for
+     * the account chosen in "Managing as". Ships switched off:
+     * `program().data.enabled` says whether to show it.
+     */
+    shop: {
+      program() {
+        return request<ShopResult<ShopProgram>>("/api/mobile/shop/program", {
+          method: "GET",
+          auth: true,
+        });
+      },
+      products(query: ShopBrowseQuery = {}) {
+        const qs = new URLSearchParams();
+        for (const [key, value] of Object.entries(query)) {
+          if (value !== null && value !== undefined && value !== "") {
+            qs.set(key, String(value));
+          }
+        }
+        const tail = qs.toString();
+        return request<ShopResult<ShopProductPage>>(
+          `/api/mobile/shop/products${tail ? `?${tail}` : ""}`,
+          { method: "GET", auth: true },
+        );
+      },
+      product(productId: string) {
+        return request<ShopResult<ShopProductDetail>>(
+          `/api/mobile/shop/products/${encodeURIComponent(productId)}`,
+          { method: "GET", auth: true },
+        );
+      },
+      page(slug: string, cursor?: string | null) {
+        const qs = cursor ? `?cursor=${encodeURIComponent(cursor)}` : "";
+        return request<ShopResult<ShopPage>>(
+          `/api/mobile/shop/shops/${encodeURIComponent(slug)}${qs}`,
+          { method: "GET", auth: true },
+        );
+      },
+      /** A place's Shop tab; data null when it has nothing to show. */
+      place(placeId: string) {
+        return request<ShopResult<ShopPage | null>>(
+          `/api/mobile/shop/places/${encodeURIComponent(placeId)}`,
+          { method: "GET", auth: true },
+        );
+      },
+      /** An account's own shop, for its profile; data null when none. */
+      account(accountId: string) {
+        return request<ShopResult<ShopPublic | null>>(
+          `/api/mobile/shop/accounts/${encodeURIComponent(accountId)}`,
+          { method: "GET", auth: true },
+        );
+      },
+      /** An event's Extras, picked up at the event. */
+      eventExtras(eventId: string) {
+        return request<
+          ShopResult<{ items: ShopProductView[]; shops: ShopPublic[] }>
+        >(`/api/mobile/shop/events/${encodeURIComponent(eventId)}`, {
+          method: "GET",
+          auth: true,
+        });
+      },
+      quote(body: Pick<ShopCheckoutBody, "shopId" | "lines" | "fulfilment">) {
+        return request<ShopResult<ShopQuote>>("/api/mobile/shop/quote", {
+          method: "POST",
+          body,
+          auth: true,
+        });
+      },
+      /** Places the order and starts its payment (like `checkout.attempt`). */
+      placeOrder(body: ShopCheckoutBody) {
+        return request<ShopResult<ShopPaymentStart>>(
+          "/api/mobile/shop/orders",
+          {
+            method: "POST",
+            body,
+            auth: true,
+            timeoutMs: 25_000,
+          },
+        );
+      },
+      orders(cursor?: string | null) {
+        const qs = cursor ? `?cursor=${encodeURIComponent(cursor)}` : "";
+        return request<ShopResult<ShopOrderPage<ShopBuyerOrder>>>(
+          `/api/mobile/shop/orders${qs}`,
+          { method: "GET", auth: true },
+        );
+      },
+      order(code: string) {
+        return request<ShopResult<ShopBuyerOrder>>(
+          `/api/mobile/shop/orders/${encodeURIComponent(code)}`,
+          { method: "GET", auth: true },
+        );
+      },
+      payOrder(
+        code: string,
+        body: { paymentMethodId?: string | null; method?: string | null },
+      ) {
+        return request<ShopResult<ShopPaymentStart>>(
+          `/api/mobile/shop/orders/${encodeURIComponent(code)}/pay`,
+          { method: "POST", body, auth: true, timeoutMs: 25_000 },
+        );
+      },
+      cancelOrder(code: string) {
+        return request<ShopResult<ShopBuyerOrder>>(
+          `/api/mobile/shop/orders/${encodeURIComponent(code)}/cancel`,
+          { method: "POST", auth: true },
+        );
+      },
+      reportProblem(code: string, note: string) {
+        return request<ShopResult<ShopBuyerOrder>>(
+          `/api/mobile/shop/orders/${encodeURIComponent(code)}/problem`,
+          { method: "POST", body: { note }, auth: true },
+        );
+      },
+      /** The seller's side, for the account acting ("Managing as"). */
+      manage: {
+        home() {
+          return request<ShopResult<ShopSellerHome>>(
+            "/api/mobile/shop/manage",
+            {
+              method: "GET",
+              auth: true,
+            },
+          );
+        },
+        shop(shopId: string) {
+          return request<ShopResult<ShopManage>>(
+            `/api/mobile/shop/manage/shops/${encodeURIComponent(shopId)}`,
+            { method: "GET", auth: true },
+          );
+        },
+        /** Opens a shop (no shopId) or saves its details. */
+        saveShop(body: ShopSaveInput & { shopId?: string | null }) {
+          return request<ShopResult<ShopManage>>(
+            "/api/mobile/shop/manage/shops",
+            {
+              method: "POST",
+              body,
+              auth: true,
+            },
+          );
+        },
+        setStatus(shopId: string, status: "open" | "paused" | "closed") {
+          return request<ShopResult<ShopManage>>(
+            `/api/mobile/shop/manage/shops/${encodeURIComponent(shopId)}/status`,
+            { method: "POST", body: { status }, auth: true },
+          );
+        },
+        products(shopId: string) {
+          return request<ShopResult<ShopProductManage[]>>(
+            `/api/mobile/shop/manage/shops/${encodeURIComponent(shopId)}/products`,
+            { method: "GET", auth: true },
+          );
+        },
+        /** Adds an item (no productId) or saves one. */
+        saveProduct(
+          shopId: string,
+          body: ShopProductSaveInput & { productId?: string | null },
+        ) {
+          return request<ShopResult<ShopProductManage>>(
+            `/api/mobile/shop/manage/shops/${encodeURIComponent(shopId)}/products`,
+            { method: "POST", body, auth: true },
+          );
+        },
+        reorderProducts(shopId: string, productIds: string[]) {
+          return request<ShopResult<{ count: number }>>(
+            `/api/mobile/shop/manage/shops/${encodeURIComponent(shopId)}/products/order`,
+            { method: "POST", body: { productIds }, auth: true },
+          );
+        },
+        setProductStatus(
+          productId: string,
+          status: "active" | "hidden" | "archived",
+        ) {
+          return request<ShopResult<{ productId: string; status: string }>>(
+            `/api/mobile/shop/manage/products/${encodeURIComponent(productId)}/status`,
+            { method: "POST", body: { status }, auth: true },
+          );
+        },
+        /** The orders a buyer's 6-digit pickup code opens. */
+        pickup(shopId: string, pickupCode: string) {
+          return request<ShopResult<ShopSellerOrder[]>>(
+            `/api/mobile/shop/manage/shops/${encodeURIComponent(shopId)}/pickup`,
+            { method: "POST", body: { pickupCode }, auth: true },
+          );
+        },
+        insights(shopId: string, days?: number) {
+          const qs = days ? `?days=${days}` : "";
+          return request<ShopResult<ShopInsights>>(
+            `/api/mobile/shop/manage/shops/${encodeURIComponent(shopId)}/insights${qs}`,
+            { method: "GET", auth: true },
+          );
+        },
+        orders(
+          query: {
+            shopId?: string | null;
+            view?: "open" | "done" | "all";
+            cursor?: string | null;
+          } = {},
+        ) {
+          const qs = new URLSearchParams();
+          if (query.shopId) qs.set("shopId", query.shopId);
+          if (query.view) qs.set("view", query.view);
+          if (query.cursor) qs.set("cursor", query.cursor);
+          const tail = qs.toString();
+          return request<ShopResult<ShopOrderPage<ShopSellerOrder>>>(
+            `/api/mobile/shop/manage/orders${tail ? `?${tail}` : ""}`,
+            { method: "GET", auth: true },
+          );
+        },
+        order(code: string) {
+          return request<
+            ShopResult<ShopSellerOrder & { history: ShopOrderHistoryEntry[] }>
+          >(`/api/mobile/shop/manage/orders/${encodeURIComponent(code)}`, {
+            method: "GET",
+            auth: true,
+          });
+        },
+        act(code: string, body: ShopSellerActionBody) {
+          return request<ShopResult<ShopSellerOrder>>(
+            `/api/mobile/shop/manage/orders/${encodeURIComponent(code)}/action`,
+            { method: "POST", body, auth: true },
+          );
+        },
+      },
+    },
+    /**
      * Send a ticket to a friend (docs/architecture/ticket-transfers.md). An
      * offer moves the ticket only when the receiver accepts; it then gets a
      * new code. Ships switched off: `list().program.enabled` says whether
      * the caller may send.
      */
+    /**
+     * The business tools (docs/architecture/business-tools.md): the Tools
+     * hub, updates to followers and their boost, waiting lists, page links
+     * and questions, featured shops. Answers use the Shop envelope.
+     */
+    tools: {
+      /** The hub for the account acting ("Managing as"). */
+      overview() {
+        return request<ShopResult<ToolsOverview>>("/api/mobile/tools", {
+          method: "GET",
+          auth: true,
+        });
+      },
+      programs() {
+        return request<ShopResult<ToolPrograms>>("/api/mobile/tools/programs", {
+          method: "GET",
+          auth: true,
+        });
+      },
+      announcements() {
+        return request<ShopResult<AnnouncementsManage>>(
+          "/api/mobile/tools/announcements",
+          { method: "GET", auth: true },
+        );
+      },
+      postAnnouncement(body: AnnouncementInput) {
+        return request<ShopResult<AnnouncementsManage>>(
+          "/api/mobile/tools/announcements",
+          { method: "POST", body, auth: true, timeoutMs: 25_000 },
+        );
+      },
+      deleteAnnouncement(id: string) {
+        return request<ShopResult<AnnouncementsManage>>(
+          `/api/mobile/tools/announcements/${encodeURIComponent(id)}`,
+          { method: "DELETE", auth: true },
+        );
+      },
+      /** The Updates on a profile or a place. */
+      updates(owner: { accountId: string } | { placeId: string }) {
+        const qs =
+          "placeId" in owner
+            ? `placeId=${encodeURIComponent(owner.placeId)}`
+            : `accountId=${encodeURIComponent(owner.accountId)}`;
+        return request<ShopResult<AnnouncementView[]>>(
+          `/api/mobile/tools/updates?${qs}`,
+          { method: "GET", auth: true },
+        );
+      },
+      sponsored(query: ToolNearQuery = {}) {
+        return request<ShopResult<SponsoredAnnouncement[]>>(
+          `/api/mobile/tools/sponsored${nearQuery(query)}`,
+          { method: "GET", auth: true },
+        );
+      },
+      sponsoredClick(boostId: string) {
+        return request<ShopResult<{ ok: true }>>(
+          `/api/mobile/tools/sponsored/${encodeURIComponent(boostId)}/click`,
+          { method: "POST", auth: true },
+        );
+      },
+      waitlist(eventId: string) {
+        return request<ShopResult<WaitlistStatus>>(
+          `/api/mobile/tools/waitlist/${encodeURIComponent(eventId)}`,
+          { method: "GET", auth: true },
+        );
+      },
+      joinWaitlist(eventId: string) {
+        return request<ShopResult<WaitlistStatus>>(
+          `/api/mobile/tools/waitlist/${encodeURIComponent(eventId)}`,
+          { method: "POST", auth: true },
+        );
+      },
+      leaveWaitlist(eventId: string) {
+        return request<ShopResult<WaitlistStatus>>(
+          `/api/mobile/tools/waitlist/${encodeURIComponent(eventId)}`,
+          { method: "DELETE", auth: true },
+        );
+      },
+      /** The organizer's side: upcoming events and how many wait. */
+      waitlists() {
+        return request<ShopResult<WaitlistEventRow[]>>(
+          "/api/mobile/tools/waitlists",
+          { method: "GET", auth: true },
+        );
+      },
+      waitlistEvent(eventId: string) {
+        return request<ShopResult<WaitlistOrganizerView>>(
+          `/api/mobile/tools/waitlists/${encodeURIComponent(eventId)}`,
+          { method: "GET", auth: true },
+        );
+      },
+      pageExtras(ownerKind: PageOwnerKind, ownerId: string) {
+        return request<ShopResult<PageExtras>>(
+          `/api/mobile/tools/page-extras?ownerKind=${ownerKind}&ownerId=${encodeURIComponent(ownerId)}`,
+          { method: "GET", auth: true },
+        );
+      },
+      pageExtrasManage(ownerKind: PageOwnerKind, ownerId: string) {
+        return request<ShopResult<PageExtrasManage>>(
+          `/api/mobile/tools/page-extras/manage?ownerKind=${ownerKind}&ownerId=${encodeURIComponent(ownerId)}`,
+          { method: "GET", auth: true },
+        );
+      },
+      savePageExtras(body: {
+        ownerKind: PageOwnerKind;
+        ownerId: string;
+        links?: PageLink[];
+        faqs?: PageFaq[];
+      }) {
+        return request<ShopResult<PageExtrasManage>>(
+          "/api/mobile/tools/page-extras/manage",
+          { method: "PUT", body, auth: true },
+        );
+      },
+      purchases() {
+        return request<ShopResult<ToolPurchaseView[]>>(
+          "/api/mobile/tools/purchases",
+          { method: "GET", auth: true },
+        );
+      },
+      purchaseOptions(kind: ToolPurchaseKind, subjectId: string) {
+        return request<ShopResult<ToolPurchaseOptions>>(
+          `/api/mobile/tools/purchases/options?kind=${kind}&subjectId=${encodeURIComponent(subjectId)}`,
+          { method: "GET", auth: true },
+        );
+      },
+      /** Starts paying for a boost or a featured shop (not on iOS). */
+      startPurchase(body: {
+        kind: ToolPurchaseKind;
+        subjectId: string;
+        tierId: number;
+        paymentMethodId?: string | null;
+        method?: string | null;
+      }) {
+        return request<ShopResult<ToolPaymentStart>>(
+          "/api/mobile/tools/purchases",
+          { method: "POST", body, auth: true, timeoutMs: 25_000 },
+        );
+      },
+      payPurchase(
+        purchaseId: string,
+        body: { paymentMethodId?: string | null; method?: string | null },
+      ) {
+        return request<ShopResult<ToolPaymentStart>>(
+          `/api/mobile/tools/purchases/${encodeURIComponent(purchaseId)}/pay`,
+          { method: "POST", body, auth: true, timeoutMs: 25_000 },
+        );
+      },
+      featuredShops(query: ToolNearQuery = {}) {
+        return request<ShopResult<FeaturedShop[]>>(
+          `/api/mobile/tools/featured-shops${nearQuery(query)}`,
+          { method: "GET", auth: true },
+        );
+      },
+    },
     ticketTransfers: {
       /** Offers to the caller, the caller's open offers, and the switch. */
       list() {

@@ -329,7 +329,7 @@
   "payoutReleased": "Payout released",
   "pending": "Pending",
   "pendingSettlement": "Pending settlement",
-  "pendingSettlesAfterEachEvent": "Pending (settles after each event)",
+  "pendingSettlesAfterEachEvent": "Pending (settles after each event or shop order)",
   "periods": {
     "30d": "30 days",
     "7d": "7 days",
@@ -628,5 +628,7 @@
   "yourEventsNextMore": "{title} · {date} · and {count, plural, one {# more} other {# more}}",
   "yourEventsOnNow": "{title} · on now",
   "yourEventsOnNowMore": "{title} · on now · and {count, plural, one {# more} other {# more}}",
-  "yourEventsOpen": "Open your events"
+  "yourEventsOpen": "Open your events",
+  "shopSale": "Shop sale",
+  "shopRefund": "Shop refund"
 }

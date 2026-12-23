@@ -1,0 +1,421 @@
+{
+  "navEntry": "Outils",
+  "retry": "Réessayer",
+  "notNow": "Pas maintenant",
+  "checkConnection": "Vérifiez votre connexion et réessayez.",
+  "paid": "Payant",
+  "hub": {
+    "title": "Outils",
+    "heading": "Grandissez avec Abonten",
+    "intro": "Tout ce qui vous aide à toucher plus de monde et à vendre plus, au même endroit. Certains outils sont gratuits ; les outils payants affichent leur prix avant l'achat.",
+    "subject": "vos outils",
+    "couldNotLoad": "Impossible de charger vos outils",
+    "followers": "Abonnés",
+    "upcomingEvents": "Événements à venir",
+    "places": "Lieux",
+    "shops": "Boutiques",
+    "noneTitle": "Aucun outil pour votre rôle ici",
+    "noneBody": "Demandez à un Propriétaire de l'équipe si vous avez besoin de l'un de ses outils."
+  },
+  "group": {
+    "reach": {
+      "title": "Toucher plus de monde",
+      "body": "Montrez vos événements, vos lieux et vos nouvelles à plus de monde."
+    },
+    "sell": {
+      "title": "Vendre plus",
+      "body": "Des moyens de vendre plus de billets et de remplir chaque séance."
+    },
+    "shop": {
+      "title": "Boutique",
+      "body": "Vendez des produits ou présentez votre carte, et suivez vos commandes."
+    },
+    "page": {
+      "title": "Votre page",
+      "body": "Ce que les gens voient quand ils ouvrent votre profil, vos lieux et vos événements."
+    },
+    "insights": {
+      "title": "Savoir où vous en êtes",
+      "body": "Vues, ventes et ce que font vos abonnés."
+    },
+    "money": {
+      "title": "Argent",
+      "body": "Vos gains et vos retraits."
+    },
+    "team": {
+      "title": "Équipe et confiance",
+      "body": "Qui vous aide, et comment les gens savent que c'est bien vous."
+    }
+  },
+  "state": {
+    "on": "Actif",
+    "setup": "À configurer",
+    "off": "Désactivé pour votre compte",
+    "soon": "Bientôt"
+  },
+  "count": {
+    "announcements": "{count, plural, =0 {Aucune nouvelle cette semaine} one {# nouvelle cette semaine} other {# nouvelles cette semaine}}",
+    "waitlist": "{count, plural, =0 {Personne en attente} one {# personne en attente} other {# personnes en attente}}",
+    "shop_orders": "{count, plural, =0 {Aucune commande en cours} one {# commande en cours} other {# commandes en cours}}"
+  },
+  "card": {
+    "feature_event": {
+      "title": "Mettre un événement à la une",
+      "body": "Placez un événement en haut d'Explorer pendant quelques jours."
+    },
+    "feature_place": {
+      "title": "Mettre un lieu à la une",
+      "body": "Placez un lieu en haut d'Explorer pendant quelques jours."
+    },
+    "promote_spotlight": {
+      "title": "Promouvoir un Spotlight",
+      "body": "Montrez l'une de vos vidéos à plus de monde."
+    },
+    "announcements": {
+      "title": "Nouvelles pour vos abonnés",
+      "body": "Dites à vos abonnés ce qui est nouveau. Ils reçoivent un avis, et la nouvelle s'affiche sur votre page."
+    },
+    "announcement_boost": {
+      "title": "Booster une nouvelle",
+      "body": "Montrez une nouvelle comme sponsorisée aux personnes près de chez vous, pas seulement à vos abonnés."
+    },
+    "share_kit": {
+      "title": "Kit de partage",
+      "body": "Affiches, liens et légendes prêts à partager pour chaque événement et chaque lieu."
+    },
+    "promoter_commission": {
+      "title": "Commission des promoteurs",
+      "body": "Reversez aux gens une part des billets qu'ils vendent pour vous."
+    },
+    "promo_codes": {
+      "title": "Codes promo",
+      "body": "Offrez une réduction avec un code de votre choix."
+    },
+    "group_prices": {
+      "title": "Prix de groupe",
+      "body": "Un prix plus bas par billet quand on en achète plusieurs."
+    },
+    "comps": {
+      "title": "Billets offerts",
+      "body": "Offrez des billets à vos invités, artistes et partenaires."
+    },
+    "ticket_plans": {
+      "title": "Payer en plusieurs fois",
+      "body": "Permettez aux acheteurs de payer leurs billets en plusieurs fois avant l'événement."
+    },
+    "waitlist": {
+      "title": "Liste d'attente",
+      "body": "Quand un événement est complet, les gens peuvent attendre et sont prévenus quand des billets reviennent."
+    },
+    "shop": {
+      "title": "Votre boutique",
+      "body": "Vendez des produits à retirer ou avec votre propre livraison."
+    },
+    "shop_orders": {
+      "title": "Commandes de la boutique",
+      "body": "Acceptez, préparez et remettez les commandes."
+    },
+    "shop_feature": {
+      "title": "Mettre votre boutique à la une",
+      "body": "Placez votre boutique dans la rangée À la une de la Boutique."
+    },
+    "menu": {
+      "title": "Carte",
+      "body": "Montrez vos articles et vos prix, avec ou sans commande en ligne."
+    },
+    "page_links": {
+      "title": "Liens sur votre page",
+      "body": "Votre site, vos réseaux sociaux ou WhatsApp sur votre profil et vos lieux."
+    },
+    "page_faqs": {
+      "title": "Questions fréquentes",
+      "body": "Répondez aux questions courantes sur votre profil, vos lieux et vos événements."
+    },
+    "opening_hours": {
+      "title": "Horaires d'ouverture",
+      "body": "Vos horaires et vos dates spéciales, affichés sur la page de votre lieu."
+    },
+    "event_insights": {
+      "title": "Statistiques des événements",
+      "body": "Vues, ventes et entrées pour chaque événement."
+    },
+    "place_insights": {
+      "title": "Statistiques des lieux",
+      "body": "Vues, itinéraires et appels pour chaque lieu."
+    },
+    "shop_insights": {
+      "title": "Statistiques de la boutique",
+      "body": "Commandes, ventes et vos meilleurs articles."
+    },
+    "finances": {
+      "title": "Vos finances",
+      "body": "Ce que vous avez gagné et ce que vous pouvez retirer."
+    },
+    "payouts": {
+      "title": "Retraits",
+      "body": "Envoyez votre argent sur votre compte bancaire ou votre mobile money."
+    },
+    "team": {
+      "title": "Équipe",
+      "body": "Invitez des personnes à vous aider à gérer vos événements et vos lieux."
+    },
+    "verification": {
+      "title": "Vérification de l'entreprise",
+      "body": "Obtenez le badge Vérifié en envoyant les documents de votre entreprise."
+    },
+    "identity": {
+      "title": "Vérification d'identité",
+      "body": "Montrez aux gens qu'une pièce d'identité officielle et un selfie en direct ont été vérifiés."
+    }
+  },
+  "announcements": {
+    "title": "Nouvelles pour vos abonnés",
+    "intro": "Publiez une courte nouvelle. Vos abonnés sont prévenus dans Notifications et par une notification push, et elle s'affiche sur votre page sous Nouvelles.",
+    "subject": "vos nouvelles",
+    "unavailableTitle": "Les nouvelles ne sont pas disponibles",
+    "posted": "Vos nouvelles",
+    "noneTitle": "Aucune nouvelle pour l'instant",
+    "noneBody": "{days, plural, one {Les nouvelles restent sur votre page pendant # jour.} other {Les nouvelles restent sur votre page pendant # jours.}}",
+    "boostHint": "{km, plural, one {Boostez une nouvelle pour la montrer comme sponsorisée aux personnes à moins de # km de vous, pas seulement à vos abonnés.} other {Boostez une nouvelle pour la montrer comme sponsorisée aux personnes à moins de # km de vous, pas seulement à vos abonnés.}}",
+    "boostNotInThisApp": "Booster une nouvelle n'est pas possible dans l'app iPhone."
+  },
+  "composer": {
+    "title": "Nouvelle publication",
+    "followers": "{count, plural, =0 {Vous n'avez pas encore d'abonnés. Votre nouvelle s'affiche sur votre page, et personne n'est prévenu.} one {# abonné sera prévenu.} other {# abonnés seront prévenus.}}",
+    "allowance": "{left, plural, =0 {Plus aucune nouvelle gratuite cette semaine} one {# nouvelle gratuite restante cette semaine} other {# nouvelles gratuites restantes cette semaine}} ({total, plural, one {# par semaine} other {# par semaine}})",
+    "nextFree": "Votre prochaine nouvelle gratuite sera disponible le {date}.",
+    "postAs": "Publier en tant que",
+    "asYourProfile": "Votre profil",
+    "placeholder": "Quoi de neuf ? Une nouvelle date, une soirée spéciale, un plat à la carte…",
+    "bodyLabel": "Votre nouvelle",
+    "counter": "{count, number} / {max, number}",
+    "addPhoto": "Ajouter une photo",
+    "removePhoto": "Retirer la photo",
+    "removePhotoTitle": "Retirer cette photo ?",
+    "photoWhat": "la photo",
+    "photoFailed": "La photo n'a pas pu être envoyée",
+    "addLink": "Lier un événement, un lieu ou un article",
+    "addLinkHint": "Facultatif : les gens pourront l'ouvrir depuis votre nouvelle",
+    "changeLink": "Touchez pour changer ou retirer le lien",
+    "post": "Publier la nouvelle",
+    "posting": "Publication…",
+    "posted": "Nouvelle publiée",
+    "postedBody": "{count, plural, one {# abonné est en train d'être prévenu.} other {# abonnés sont en train d'être prévenus.}}",
+    "postedNoFollowers": "Elle s'affiche sur votre page sous Nouvelles.",
+    "couldNotPost": "Impossible de publier votre nouvelle"
+  },
+  "linkPicker": {
+    "title": "Lier votre nouvelle",
+    "body": "Choisissez l'un de vos événements, lieux ou articles.",
+    "events": "Événements",
+    "places": "Lieux",
+    "items": "Articles",
+    "loading": "Chargement…",
+    "more": "Afficher plus",
+    "noEvents": "Vous n'avez pas encore d'événement à lier.",
+    "noPlaces": "Vous n'avez pas encore de lieu publié à lier.",
+    "noShop": "Vous n'avez pas encore de boutique.",
+    "noItems": "Cette boutique n'a pas encore d'article à lier.",
+    "remove": "Aucun lien"
+  },
+  "item": {
+    "deletedBadge": "Supprimée",
+    "hiddenBadge": "Masquée par Abonten",
+    "boostedBadge": "Boostée",
+    "told": "{count, plural, =0 {Personne n'a été prévenu} one {# abonné prévenu} other {# abonnés prévenus}}",
+    "pushed": "{count, plural, one {# notification push envoyée} other {# notifications push envoyées}}",
+    "opened": "{count, plural, one {# ouverture} other {# ouvertures}}",
+    "onPageUntil": "Sur votre page jusqu'au {date}",
+    "boostUntil": "Sponsorisée jusqu'au {date}",
+    "boostEnded": "Le boost s'est terminé le {date}",
+    "boostStarting": "Le boost commence dès que son paiement est confirmé",
+    "impressions": "{count, plural, one {Vue # fois} other {Vue # fois}}",
+    "clicks": "{count, plural, one {# appui} other {# appuis}}",
+    "boost": "Booster",
+    "delete": "Supprimer",
+    "deleteTitle": "Supprimer cette nouvelle ?",
+    "deleteBody": "Elle disparaît de votre page. Les personnes déjà prévenues gardent leur avis. Une nouvelle supprimée compte toujours dans les nouvelles gratuites de cette semaine.",
+    "deleted": "Nouvelle supprimée",
+    "couldNotDelete": "Impossible de supprimer la nouvelle"
+  },
+  "buy": {
+    "titleBoost": "Booster une nouvelle",
+    "titleFeature": "Mettre votre boutique à la une",
+    "boostFor": "Booster",
+    "featureFor": "Mettre à la une",
+    "boostBody": "Votre nouvelle s'affiche comme carte sponsorisée dans Explorer et Pour vous aux personnes près de chez vous. Un boost n'envoie de notification push à personne.",
+    "featureBody": "Votre boutique s'affiche dans la rangée À la une, en haut de la Boutique, aux personnes qui se trouvent près d'elle.",
+    "subject": "les prix",
+    "couldNotLoad": "Ceci ne peut pas être acheté pour le moment",
+    "missingTitle": "Rien à acheter ici",
+    "missingBody": "Ouvrez ceci depuis l'une de vos nouvelles ou de vos boutiques.",
+    "notInThisApp": "Les boosts et les boutiques à la une ne peuvent pas être achetés dans l'app iPhone.",
+    "activeUntil": "Un achat est déjà en cours ou en attente jusqu'au {date}. Le nouveau commencera à sa fin.",
+    "howLong": "Durée",
+    "days": "{days, plural, one {# jour} other {# jours}}",
+    "daysFor": "{days, plural, one {# jour pour {price}} other {# jours pour {price}}}",
+    "noTiers": "Aucun prix n'est encore fixé pour votre pays.",
+    "waitingForPayment": "Cet achat attend son paiement.",
+    "payWith": "Payer avec",
+    "pay": "Payer {amount}",
+    "payNow": "Payer maintenant",
+    "starting": "Lancement du paiement…",
+    "couldNotStart": "Impossible de lancer le paiement",
+    "noLongerPayableTitle": "Plus rien à payer",
+    "noLongerPayableBody": "Cet achat a été payé, ou il a expiré. Vos achats indiquent où il en est.",
+    "seePurchases": "Voir vos achats",
+    "successBoost": "{days, plural, one {Votre nouvelle est boostée. Elle s'affiche comme sponsorisée près de chez vous pendant # jour.} other {Votre nouvelle est boostée. Elle s'affiche comme sponsorisée près de chez vous pendant # jours.}}",
+    "successFeature": "{days, plural, one {Votre boutique est à la une pendant # jour.} other {Votre boutique est à la une pendant # jours.}}",
+    "successDone": "Terminé"
+  },
+  "purchases": {
+    "title": "Boosts et boutiques à la une",
+    "subject": "vos achats",
+    "couldNotLoad": "Impossible de charger vos achats",
+    "listTitle": "Ce que vous avez acheté",
+    "noneTitle": "Aucun achat pour l'instant",
+    "noneBody": "Les boosts de vos nouvelles et vos boutiques à la une s'affichent ici.",
+    "notInThisApp": "Les boosts et les boutiques à la une ne peuvent pas être achetés dans l'app iPhone. Ceux que vous avez déjà s'affichent ici.",
+    "featureTitle": "Mettre votre boutique à la une",
+    "featureBody": "Montrez votre boutique dans la rangée À la une de la Boutique aux personnes qui se trouvent près d'elle.",
+    "featureShop": "Mettre {shop} à la une",
+    "featureCta": "Choisir la durée",
+    "kind": {
+      "announcement_boost": "Nouvelle boostée",
+      "shop_feature": "Boutique à la une"
+    },
+    "status": {
+      "pending_payment": "En attente de paiement",
+      "paid": "Payé",
+      "expired": "Non payé",
+      "cancelled": "Annulé",
+      "refunded": "Remboursé"
+    },
+    "running": "En cours",
+    "queued": "Commence bientôt",
+    "ended": "Terminé",
+    "daysFor": "{days, plural, one {# jour pour {price}} other {# jours pour {price}}}",
+    "window": "Du {start} au {end}",
+    "bought": "Commandé le {date}",
+    "payNow": "Payer maintenant",
+    "payBy": "Payez avant le {when}.",
+    "lapsed": "Pas payé à temps. Vous pouvez l'acheter à nouveau.",
+    "refundOnItsWay": "Un remboursement est en route.",
+    "refundDone": "Remboursé sur le moyen de paiement utilisé.",
+    "refundDelayed": "Le remboursement a du retard. Abonten s'en occupe."
+  },
+  "page": {
+    "title": "Votre page",
+    "intro": "Ajoutez des liens et répondez aux questions que les gens posent. Ils s'affichent sur votre profil, vos lieux et vos événements.",
+    "offForYou": "Les liens et les questions ne sont pas encore ouverts pour votre compte : les gens ne les verront pas pour le moment.",
+    "subject": "les liens et les questions de cette page",
+    "couldNotLoad": "Impossible de charger cette page",
+    "editing": "En modification",
+    "change": "Changer",
+    "choosePage": "Choisir une page",
+    "pickTitle": "Choisissez une page à modifier",
+    "pickBody": "Choisissez votre profil, l'un de vos lieux ou l'un de vos événements.",
+    "profileGroup": "Profil",
+    "placesGroup": "Lieux",
+    "eventsGroup": "Événements",
+    "yourProfile": "Votre profil",
+    "thisPage": "Cette page",
+    "noPlaces": "Vous n'avez pas encore de lieu.",
+    "noEvents": "Vous n'avez pas encore d'événement.",
+    "linksTitle": "Liens",
+    "linksBody": "{max, plural, one {Jusqu'à # lien : votre site, vos réseaux sociaux ou un numéro WhatsApp.} other {Jusqu'à # liens : votre site, vos réseaux sociaux ou un numéro WhatsApp.}}",
+    "linkNumber": "Lien {number, number}",
+    "linkLabel": "Libellé",
+    "linkLabelPlaceholder": "Notre site",
+    "linkUrl": "Lien",
+    "linkUrlHint": "Un lien qui commence par https://, ou un numéro WhatsApp",
+    "linkUrlPlaceholder": "https://… ou +233 24 000 0000",
+    "addLink": "Ajouter un lien",
+    "linksFull": "{max, plural, one {Vous avez ajouté # lien, le maximum pour une page.} other {Vous avez ajouté # liens, le maximum pour une page.}}",
+    "removeLink": "Retirer ce lien",
+    "linkEmpty": "Remplissez ce lien ou retirez-le.",
+    "linkNeedsLabel": "Donnez un libellé à ce lien.",
+    "linkLabelTooLong": "{max, plural, one {Le libellé ne doit pas dépasser # caractère.} other {Le libellé ne doit pas dépasser # caractères.}}",
+    "linkInvalid": "Utilisez un lien qui commence par https://, ou un numéro WhatsApp.",
+    "faqsTitle": "Questions fréquentes",
+    "faqsBody": "{max, plural, one {Jusqu'à # question avec sa réponse.} other {Jusqu'à # questions avec leurs réponses.}}",
+    "questionNumber": "Question {number, number}",
+    "question": "Question",
+    "questionPlaceholder": "Y a-t-il un parking ?",
+    "answer": "Réponse",
+    "answerPlaceholder": "Oui, il y a un parking gratuit derrière le bâtiment.",
+    "addQuestion": "Ajouter une question",
+    "faqsFull": "{max, plural, one {Vous avez ajouté # question, le maximum pour une page.} other {Vous avez ajouté # questions, le maximum pour une page.}}",
+    "removeQuestion": "Retirer cette question",
+    "questionTooShort": "{min, plural, one {Écrivez une question d'au moins # caractère.} other {Écrivez une question d'au moins # caractères.}}",
+    "answerNeeded": "Écrivez une réponse.",
+    "removeTitle": "Le retirer ?",
+    "remove": "Retirer",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "fixMarked": "Corrigez les champs signalés, puis enregistrez.",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré. C'est maintenant visible sur la page.",
+    "couldNotSave": "Impossible d'enregistrer"
+  },
+  "pageExtras": {
+    "links": "Liens",
+    "questions": "Questions fréquentes",
+    "whatsapp": "WhatsApp"
+  },
+  "updates": {
+    "title": "Nouvelles",
+    "showAll": "{count, plural, one {Afficher la nouvelle} other {Afficher les # nouvelles}}",
+    "showFewer": "Afficher moins",
+    "openLink": "Ouvrir {title}",
+    "sponsored": "Sponsorisé",
+    "sponsoredTitle": "Sponsorisé",
+    "sponsoredBody": "Nouvelles d'organisateurs et de lieux près de chez vous",
+    "sponsoredBy": "Nouvelle sponsorisée de {name}"
+  },
+  "waitlist": {
+    "title": "Rejoindre la liste d'attente",
+    "body": "{minutes, plural, one {Si des billets reviennent, nous vous prévenons. Les premiers de la liste ont # minute d'avance.} other {Si des billets reviennent, nous vous prévenons. Les premiers de la liste ont # minutes d'avance.}}",
+    "onTheList": "Vous êtes sur la liste d'attente",
+    "position": "Vous êtes numéro {position, number} sur la liste. Nous vous prévenons si des billets reviennent.",
+    "waiting": "{count, plural, one {# personne en attente} other {# personnes en attente}}",
+    "join": "Rejoindre la liste d'attente",
+    "signInToJoin": "Connectez-vous pour rejoindre la liste d'attente",
+    "leave": "Quitter la liste d'attente",
+    "joined": "Vous êtes sur la liste d'attente",
+    "joinedBody": "Nous vous prévenons dans Notifications et par une notification push si des billets reviennent.",
+    "left": "Vous avez quitté la liste d'attente",
+    "couldNotJoin": "Impossible de rejoindre la liste d'attente",
+    "couldNotLeave": "Impossible de quitter la liste d'attente"
+  },
+  "waitlists": {
+    "title": "Listes d'attente",
+    "intro": "{people, plural, one {Quand un événement est complet, les gens peuvent rejoindre sa liste d'attente. Quand des billets reviennent, ils sont prévenus dans l'ordre d'inscription : la première personne a {minutes, plural, one {# minute} other {# minutes}} d'avance.} other {Quand un événement est complet, les gens peuvent rejoindre sa liste d'attente. Quand des billets reviennent, ils sont prévenus dans l'ordre d'inscription : les # premières personnes ont {minutes, plural, one {# minute} other {# minutes}} d'avance.}}",
+    "subject": "vos listes d'attente",
+    "unavailableTitle": "Les listes d'attente ne sont pas disponibles",
+    "noneTitle": "Aucun événement à venir",
+    "noneBody": "Vos événements à venir s'affichent ici avec le nombre de personnes en attente.",
+    "soldOut": "Complet",
+    "onSale": "En vente",
+    "waiting": "{count, plural, =0 {Personne en attente} one {# personne en attente} other {# personnes en attente}}",
+    "eventTitle": "Liste d'attente",
+    "peopleWaiting": "{count, plural, one {personne en attente} other {personnes en attente}}",
+    "soldOutBody": "Quand des billets reviennent (un remboursement, une annulation ou des billets que vous ajoutez), toutes les personnes en attente sont prévenues.",
+    "onSaleBody": "Les billets sont en vente, donc personne de nouveau ne peut s'inscrire. Les personnes déjà en attente ont été prévenues quand les billets sont revenus.",
+    "howItWorks": "{people, plural, one {Chaque fois que des billets reviennent, la première personne en attente est prévenue tout de suite et toutes les autres {minutes, plural, one {# minute} other {# minutes}} plus tard.} other {Chaque fois que des billets reviennent, les # premières personnes en attente sont prévenues tout de suite et toutes les autres {minutes, plural, one {# minute} other {# minutes}} plus tard.}}",
+    "releases": "Quand des billets sont revenus",
+    "noReleases": "Aucun billet n'est encore revenu.",
+    "toldEarly": "{count, plural, =0 {Personne prévenu en premier} one {# personne prévenue en premier} other {# personnes prévenues en premier}}",
+    "toldRest": "{count, plural, =0 {Personne d'autre à prévenir} one {# autre prévenue après l'avance} other {# autres prévenues après l'avance}}",
+    "restPending": "Toutes les autres personnes sont prévenues à la fin de l'avance.",
+    "manageEvent": "Ouvrir l'événement"
+  },
+  "featured": {
+    "title": "À la une",
+    "body": "Boutiques près de chez vous",
+    "label": "À la une",
+    "distance": "à {distance}",
+    "open": "Ouvrir {shop}"
+  }
+}

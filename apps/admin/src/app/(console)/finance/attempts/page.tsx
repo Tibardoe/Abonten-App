@@ -36,6 +36,8 @@ const PURPOSE: Record<PaymentAttemptListItem["purpose"], string> = {
   event_promotion: "Event promotion",
   place_promotion: "Place promotion",
   spotlight_promotion: "Spotlight promotion",
+  shop_order: "Shop order",
+  tool_purchase: "Business tool",
   other: "Other",
 };
 
@@ -160,7 +162,16 @@ export default async function PaymentAttemptsPage({
                   ) : null}
                 </Td>
                 <Td>
-                  {a.orderTitle ?? PURPOSE[a.purpose]}
+                  {a.orderHref ? (
+                    <Link
+                      href={a.orderHref}
+                      className="text-primary hover:underline"
+                    >
+                      {a.orderTitle ?? PURPOSE[a.purpose]}
+                    </Link>
+                  ) : (
+                    (a.orderTitle ?? PURPOSE[a.purpose])
+                  )}
                   <div className="text-xs text-muted-foreground">
                     {PURPOSE[a.purpose]}
                     {a.ticketCount ? ` · ${a.ticketCount}` : ""}

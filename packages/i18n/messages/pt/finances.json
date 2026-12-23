@@ -38,7 +38,7 @@
   "finances": "Finanças",
   "financesSection": "Secção de finanças",
   "forEventsThatEndedIn": "+{formatCredit} por eventos que terminaram em {monthOf}",
-  "fundsBecomeAvailable48HoursAfter": "Os fundos ficam disponíveis 48 horas após o fim de cada evento, quando as condições de liquidação estiverem cumpridas.",
+  "fundsBecomeAvailable48HoursAfter": "Os fundos ficam disponíveis 48 horas após o fim de cada evento, ou após a conclusão de cada encomenda da loja, quando as condições de liquidação estiverem cumpridas.",
   "line": {
     "payout": "Pagamento ao organizador",
     "payoutRelease": "Pagamento devolvido",
@@ -47,7 +47,9 @@
     "promoterCommissionReversal": "Comissão de promotor devolvida",
     "refund": "Reembolso",
     "refundRelease": "Reembolso revertido",
-    "ticketSale": "Venda de bilhete"
+    "ticketSale": "Venda de bilhete",
+    "shopSale": "Venda da loja",
+    "shopRefund": "Reembolso da loja"
   },
   "loadMore": "Carregar mais",
   "loading": "A carregar…",
@@ -101,7 +103,8 @@
     "pendingUntilTheEventSettles": "Pendente até o evento ser liquidado",
     "processed": "Processado",
     "processing": "Em processamento",
-    "successful": "Bem-sucedido"
+    "successful": "Bem-sucedido",
+    "pendingUntilTheOrderSettles": "Pendente até a encomenda ser liquidada"
   },
   "submitting": "A enviar…",
   "theFirstTimeOneOfYour": "A primeira vez que um dos seus eventos vender a {uniqueBuyers} pessoas diferentes, recebe {formatCredit}.",
@@ -127,5 +130,6 @@
   "couldnTLoadYourPayouts": "Não foi possível carregar os seus levantamentos.",
   "sending": "A enviar…",
   "aNewCodeIsOnItsWay": "Um novo código está a caminho.",
-  "weLlTextACodeToThis": "Vamos enviar um código por SMS para este número para confirmar que está correto. O número verificado da sua conta não precisa de código."
+  "weLlTextACodeToThis": "Vamos enviar um código por SMS para este número para confirmar que está correto. O número verificado da sua conta não precisa de código.",
+  "viewShop": "Ver loja"
 }

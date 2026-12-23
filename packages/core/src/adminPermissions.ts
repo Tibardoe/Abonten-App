@@ -115,6 +115,11 @@ export const ADMIN_PERMISSION_KEYS: AdminPermissionKey[] = [
   "social.manage",
   "showcase.view",
   "showcase.edit",
+  "shop.view",
+  "shop.review",
+  "shop.manage",
+  "tools.view",
+  "tools.manage",
 ];
 
 const MODERATOR: AdminPermissionKey[] = [
@@ -151,6 +156,9 @@ const MODERATOR: AdminPermissionKey[] = [
   "social.manage",
   "showcase.view",
   "showcase.edit",
+  "shop.view",
+  "shop.review",
+  "tools.view",
 ];
 
 const FINANCE_ADMIN: AdminPermissionKey[] = [
@@ -186,6 +194,10 @@ const FINANCE_ADMIN: AdminPermissionKey[] = [
   "plans.configure",
   "transfers.view",
   "transfers.configure",
+  "shop.view",
+  "shop.manage",
+  "tools.view",
+  "tools.manage",
 ];
 
 const SUPPORT_ADMIN: AdminPermissionKey[] = [
@@ -215,6 +227,8 @@ const SUPPORT_ADMIN: AdminPermissionKey[] = [
   "transfers.view",
   "teams.view",
   "showcase.view",
+  "shop.view",
+  "tools.view",
 ];
 
 const ANALYST: AdminPermissionKey[] = [
@@ -375,7 +389,9 @@ export const STEP_UP_PERMISSIONS: AdminPermissionKey[] = [
   "plans.configure",
   "transfers.configure",
   "teams.configure",
+  "shop.manage",
   "teams.manage",
+  "tools.manage",
 ];
 
 export const STEP_UP_MAX_AGE_MS = 10 * 60 * 1000; // 10 minutes

@@ -4,6 +4,8 @@ import {
   useDismissRecommendation,
   useRecommendations,
 } from "@/features/alerts/useAlerts";
+import { useExploreLocation } from "@/features/discovery/ExploreLocationProvider";
+import { SponsoredRow } from "@/features/tools/SponsoredRow";
 import { api } from "@/lib/api";
 import { useQueryView } from "@/lib/useQueryView";
 import { buildCloudinaryUrl } from "@abonten/core/cloudinaryUrl";
@@ -130,6 +132,7 @@ export default function ForYou() {
 
   const router = useRouter();
   const recs = useRecommendations();
+  const { area } = useExploreLocation();
   const dismiss = useDismissRecommendation();
   const items = recs.data ?? [];
   // "No picks yet" is only ever said for an answer the server gave.
@@ -147,6 +150,12 @@ export default function ForYou() {
         keyExtractor={(i) => i.id}
         contentContainerClassName="gap-3 p-4 pb-16"
         refreshControl={<Refresher onRefresh={() => recs.refetch()} />}
+        ListHeaderComponent={
+          <SponsoredRow
+            location={area ? { lat: area.lat, lng: area.lng } : null}
+            className="-mx-4"
+          />
+        }
         renderItem={({ item }) => (
           <PickRow item={item} onDismiss={() => dismiss.mutate(item)} />
         )}

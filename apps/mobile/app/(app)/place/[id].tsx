@@ -36,6 +36,12 @@ import type { ReviewSubject } from "@/features/reviews/useReviewSubject";
 import { PlaceCheckInSheet } from "@/features/rewards/PlaceCheckInSheet";
 import { useCheckIn } from "@/features/rewards/usePlaceVisits";
 import { useRewardsProgram } from "@/features/rewards/useRewards";
+import { PlaceShopSection } from "@/features/shop/buyer/PlaceShopSection";
+import {
+  PageFaqSection,
+  PageLinksSection,
+} from "@/features/tools/PageExtrasSections";
+import { UpdatesSection } from "@/features/tools/UpdatesSection";
 import { setPendingRedirect } from "@/lib/authRedirect";
 import { isNotFoundError } from "@/lib/queryErrors";
 import { placeShareUrl } from "@/lib/share";
@@ -681,6 +687,9 @@ export default function PlaceDetailScreen() {
             </View>
           ) : null}
 
+          {/* The place's own links (Tools › Your page) */}
+          <PageLinksSection ownerKind="place" ownerId={place.id} />
+
           {/* Opening hours, then the special dates of the next month */}
           {place.openingHours.length > 0 || upcomingSpecial.length > 0 ? (
             <View className="gap-2">
@@ -761,6 +770,12 @@ export default function PlaceDetailScreen() {
             </View>
           ) : null}
 
+          {/* Shop or menu (docs/architecture/shop.md) */}
+          <PlaceShopSection placeId={place.id} />
+
+          {/* What the place told its followers (business-tools.md) */}
+          <UpdatesSection owner={{ placeId: place.id }} />
+
           {/* Photos */}
           {place.photos.length > 0 ? (
             <View className="gap-2">
@@ -774,6 +789,9 @@ export default function PlaceDetailScreen() {
             publisherId={place.id}
             className="-mx-4"
           />
+
+          {/* Questions people ask (Tools › Your page) */}
+          <PageFaqSection ownerKind="place" ownerId={place.id} />
 
           {/* Reviews: a summary and the top few; "See all" opens the rest. */}
           <ReviewsPreviewSection subject={reviewSubject} />

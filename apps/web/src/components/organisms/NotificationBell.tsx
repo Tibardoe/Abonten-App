@@ -17,6 +17,7 @@ import { ACTING_KEY } from "@/teams/useActingContext";
 import { actionUnreachable } from "@/utils/actionUnreachable";
 import { buildCloudinaryUrl } from "@abonten/core/cloudinaryUrl";
 import { getRelativeTime } from "@abonten/core/dateFormatter";
+import { opensAsOwnAccount } from "@abonten/core/notifications/ownAccountNotice";
 import type { NotificationType } from "@abonten/types/notificationType";
 import type { PaginatedResult } from "@abonten/types/pagination";
 import {
@@ -238,9 +239,9 @@ export default function NotificationBell({
     if (href && teamId) {
       const switched = await setActingTeam({ teamId }).catch(actionUnreachable);
       if (switched.status === 200) await queryClient.resetQueries();
-    } else if (href && notification.data?.kind === "payout") {
-      // The person's own money opens their own Finances, even while they
-      // are managing as a team.
+    } else if (href && opensAsOwnAccount(notification.data?.kind)) {
+      // The person's own money or shop opens their own Finances or shop,
+      // even while they are managing as a team.
       const acting = queryClient.getQueryData<{ current?: unknown } | null>(
         ACTING_KEY,
       );

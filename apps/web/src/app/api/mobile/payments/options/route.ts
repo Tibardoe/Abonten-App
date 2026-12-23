@@ -15,6 +15,9 @@ const PROMOTION_KINDS = new Set(["event", "place", "spotlight"]);
 // GET /api/mobile/payments/options?kind=ticket&ids=<session>,<session>
 // GET /api/mobile/payments/options?kind=event|place|spotlight&id=<checkoutId>
 // GET /api/mobile/payments/options?kind=plan&id=<planId>   (Pay small small)
+// GET /api/mobile/payments/options?kind=shop&id=<shopId>    (a shop order)
+// GET /api/mobile/payments/options?kind=announcement_boost|shop_feature&id=<subjectId>
+//     (a business tool: the boosted announcement or the featured shop)
 //
 // The ways this buyer can pay for one order: the order's market decides the
 // methods (card, bank transfer, USSD, Apple Pay…), and each saved wallet
@@ -43,6 +46,14 @@ export async function GET(req: Request) {
       const id = url.searchParams.get("id");
       if (!id) return apiJson({ status: 400, message: tr("idIsRequired") });
       target = { kind: "plan", planId: id };
+    } else if (kind === "shop") {
+      const id = url.searchParams.get("id");
+      if (!id) return apiJson({ status: 400, message: tr("idIsRequired") });
+      target = { kind: "shop", shopId: id };
+    } else if (kind === "announcement_boost" || kind === "shop_feature") {
+      const id = url.searchParams.get("id");
+      if (!id) return apiJson({ status: 400, message: tr("idIsRequired") });
+      target = { kind: "tool", toolKind: kind, subjectId: id };
     } else if (PROMOTION_KINDS.has(kind)) {
       const id = url.searchParams.get("id");
       if (!id) return apiJson({ status: 400, message: tr("idIsRequired") });
